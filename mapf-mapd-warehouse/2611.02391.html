@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Late Autumn: LLM Agents Specialize a General Multi-Robot Planner for One Warehouse | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2611.02391.en.html" lang="en">English</a></nav>
+  <h1>Late Autumn: LLM Agents Specialize a General Multi-Robot Planner for One Warehouse</h1>
+<p class="meta">Late Autumn: LLMエージェントによる単一倉庫向け汎用マルチロボットプランナーの特化化</p>
+  <div class="meta">Yimin Tang, Han Zhang, Shao-Hung Chan, Erdem Bıyık, Sven Koenig, Jingkai Chen<br>採択先: 未取得 ・ 2026-11-02 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2611.02391v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2611.02391v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arxiv.2611.02391" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip">公開日 2026-11-02</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 1</span><span class="chip">関連度 2</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> LLMコーディングエージェントが、汎用的なマルチロボットプランナーを特定の倉庫レイアウトに合わせて自律的に最適化し、スループットを22%から60%向上させられることを示しました。</div>
+<section class="qa"><h2>どんなもの？</h2><p>実際の倉庫運営において、多くの拠点で一つの汎用的なマルチロボットプランナーが使用されています。これは、専門家が各拠点ごとにプランナーを微調整することが困難であるためです。本研究では、LLMエージェントが自律的な研究プロセスを通じて、特定のサイトの特性（バイアス）を利用して、汎用的なプランナーをそのサイト専用に特化させ、スループットを向上させられるかを調査しています。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、LLMエージェントが既存のMAPF（マルチエージェント経路計画）メカニズム（回廊出口の優先順位付け、ローカルガイダンス、ロールアウトなど）を自律的に再発見できることを示した点にあります。また、エージェントが生成したコードの変更が小さく、専門家によるレビューが可能であること、そして最適化されたプランナーが未知のシード値に対しても高い性能を維持することを実証しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>研究では、タスク割り当てとMAPFを組み合わせた「ITA-LaCAM」というライフロング・プランナーを対象としています。エージェントはCORALフレームワークを使用し、コードの読み取り、編集、ビルド、テスト、評価のループを自律的に実行します。評価には、シミュレーション環境でのスループットを指標としたスコアが用いられ、選択バイアスを排除するために未知のシード値を用いた検証も行われています。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>6つの異なるキャンペーン（モデル、ハーネス、知識設定の組み合わせ）を実施し、スループットの向上を検証しました。結果として、スループットは22%から60%向上し、その効果は未知のシード値でも維持されました。また、コードの変更履歴を分析することで、エージェントによる修正がコミット単位でレビュー可能であることを確認しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本研究の限界として、シミュレーション環境での検証に留まっており、実機ロボットへの展開はまだ行われていないことが挙げられます。また、エージェントはスループットのみを最適化対象としており、タスクの遅延やエネルギー消費といった他の指標は考慮されていません。将来的な展望として、専門家はアルゴリズムの手動調整から、現実の問題を反映した洞察力のある指標や高速なシミュレータの設計へと役割をシフトさせることが期待されます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>倉庫ロボットシステムは、タスク割り当てと衝突のない経路計画を継続的に行う必要があります。これはNP困難な問題であり、大規模なフリートに対しては、PIBTやLaCAMのような高速な準最適解を求めるプランナーが不可欠です。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>汎用的なプランナーは多くのサイトで利用されますが、特定のサイトのレイアウトに最適化されていないため、潜在的な性能向上の余地があります。しかし、専門家がすべてのサイトに対して個別にチューニングを行うことは、エンジニアリングコストの観点から現実的ではありません。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>エージェントは、計算リソースを余らせている既存のプランナーの計算時間を活用して、より高度な探索（ロールアウトなど）を行うようなコード変更を行います。また、特定の幾何学的構造（回廊など）に合わせた優先順位付けルールを導入することで、局所的な衝突を回避し、全体の効率を高めます。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験では、691個の自由セル、19の通路、8のステーションレーンを持つ既存の倉庫レイアウトをモデル化したグリッドグラフを使用しました。比較対象として、チューニングされていないベースライン（スループット1.230）を用い、複数のLLMモデル（Opus, Claude, GPT-6等）を用いて最適化を行いました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>最も優れたキャンペーン（Opus/paper）は、スループットを1.973まで向上させ、ベースラインから60%の改善を達成しました。改善されたコードは、1ステップあたりの変更が中央値27行と小さく、専門家によるレビューが容易な形式で提供されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>LLMエージェントは、エンジニアリングコストを抑えつつ、サイト固有の特性をスループットの向上に変換できる強力なツールとなり得ます。これにより、専門家はアルゴリズムの微調整ではなく、より高次なシミュレーション環境や評価指標の設計に集中できるようになります。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本研究の結果はシミュレーションに基づくものであり、実機での検証は行われていません。また、エージェントが生成したパッチの中には、計算時間を100倍以上に増大させるものも含まれており、計算コストとのトレードオフが存在します。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、LLMエージェントが単なるコード生成ツールではなく、特定のドメインにおいてアルゴリズムを自律的に研究・最適化できる「AI研究者」として機能する可能性を示唆しています。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチロボットの経路計画、LLMによるソフトウェアエンジニアリング、および自律的なアルゴリズム最適化に関心のある研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-11-29
+  </footer>
+</div>
+</body>
+</html>

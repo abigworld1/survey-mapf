@@ -12771,6 +12771,41 @@
       "url": "http://arxiv.org/abs/2412.17993v1",
       "venue": ""
     },
+    "doi:10.48550/arxiv.2501.10812": {
+      "added": "2026-11-29",
+      "added_at": "2026-11-29T06:33:14.489237",
+      "arxiv_id": "2501.10812",
+      "authors": [
+        "Patrick Scheffe",
+        "Julius Kahle",
+        "Bassam Alrifaee"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2025-01-18",
+      "doi": "10.48550/arXiv.2501.10812",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2501.10812.html",
+      "file_en": "mapf-mapd-warehouse/2501.10812.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2501.10812v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Graph Coloring to Reduce Computation Time in Prioritized Planning",
+      "title_en": "Graph Coloring to Reduce Computation Time in Prioritized Planning",
+      "title_ja": "優先順位付き計画における計算時間短縮のためのグラフ彩色法",
+      "tldr": "優先順位付き計画（PP）において、エージェント間の相互作用をグラフ彩色問題にマッピングすることで、計算レベル（最長パス）を最小化し、マルチエージェント経路計画の計算時間を大幅に短縮する手法を提案します。",
+      "tldr_en": "The paper proposes a method to minimize computation levels in prioritized planning by mapping the agent interaction problem to a graph coloring problem, thereby significantly reducing the computation time for multi-agent path finding.",
+      "url": "http://arxiv.org/abs/2501.10812v1",
+      "venue": ""
+    },
     "doi:10.48550/arxiv.2501.13200": {
       "added": "2026-09-18",
       "added_at": "2026-09-18T08:23:38.604087",
@@ -13519,6 +13554,44 @@
       "tldr": "本研究は、コーディングエージェントに調整方策のソースコードそのものを反復的に探索させ、高スループットな生涯マルチエージェント経路探索（LMAPF）アルゴリズムを発見する方法を示す。二つの事例で人手設計の解を上回り、倉庫向け方策については、明示された仮定の下で衝突回避と有限時間の進捗が保証される。",
       "tldr_en": "This paper proposes searching directly over coordination-policy source code with coding agents rather than only hand-designing heuristics or training opaque neural policies. Across two case studies, the workflow produced policies that exceeded strong engineered baselines and, in the warehouse case, came with collision-free and finite-progress guarantees under stated assumptions.",
       "url": "http://arxiv.org/abs/2610.25946v2",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2611.02391": {
+      "added": "2026-11-29",
+      "added_at": "2026-11-29T06:15:59.219532",
+      "arxiv_id": "2611.02391",
+      "authors": [
+        "Yimin Tang",
+        "Han Zhang",
+        "Shao-Hung Chan",
+        "Erdem Bıyık",
+        "Sven Koenig",
+        "Jingkai Chen"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 1,
+      "date": "2026-11-02",
+      "doi": "10.48550/arxiv.2611.02391",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2611.02391.html",
+      "file_en": "mapf-mapd-warehouse/2611.02391.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.02391v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Late Autumn: LLM Agents Specialize a General Multi-Robot Planner for One Warehouse",
+      "title_en": "Late Autumn: LLM Agents Specialize a General Multi-Robot Planner for One Warehouse",
+      "title_ja": "Late Autumn: LLMエージェントによる単一倉庫向け汎用マルチロボットプランナーの特化化",
+      "tldr": "LLMコーディングエージェントが、汎用的なマルチロボットプランナーを特定の倉庫レイアウトに合わせて自律的に最適化し、スループットを22%から60%向上させられることを示しました。",
+      "tldr_en": "LLM coding agents can autonomously specialize a general multi-robot planner for a specific warehouse layout, increasing throughput by 22% to 60%.",
+      "url": "http://arxiv.org/abs/2611.02391v1",
       "venue": ""
     },
     "doi:10.48550/arxiv.2611.07528": {
