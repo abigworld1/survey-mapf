@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Simultaneous Computation with Multiple Prioritizations in Multi-Agent Motion Planning | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2501.10781.en.html" lang="en">English</a></nav>
+  <h1>Simultaneous Computation with Multiple Prioritizations in Multi-Agent Motion Planning</h1>
+<p class="meta">マルチエージェント・モーションプランニングにおける複数優先順位の同時計算</p>
+  <div class="meta">Patrick Scheffe, Julius Kahle, Bassam Alrifaee<br>採択先: Journal of Artificial Intelligence Research, Vol. 86, 2026 ・ 2025-01-18 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2501.10781v2" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2501.10781v2" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1613/jair.1.20870" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip venue">採択先 Journal of Artificial Intelligence Research, Vol. 86, 2026</span><span class="chip">公開日 2025-01-18</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 2</span><span class="chip basis-fulltext">本文(ar5iv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(ar5iv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 優先順位付きプランニングにおいて、複数の優先順位に基づく計算を同時に行うことで、計算コストを抑えつつ最適な優先順位に近い解を効率的に得る手法を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）やマルチエージェント・モーションプランニング（MAMP）において、エージェントの優先順位（prioritization）は解の質に決定的な影響を与えます。従来の優先順位付きプランニング（PP）は計算効率に優れていますが、適切な優先順位を見つけるためにヒューリスティックに頼るか、あるいは反復計算を行う必要があり、計算コストや汎用性の問題がありました。本研究は、限られた計算時間内で、複数の優先順位を同時に計算することで、この課題に対処します。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、ドメイン固有の知識に依存せず、複数の優先順位を同時に計算できる汎用的なアルゴリズムを提案した点にあります。この手法は、既存の最先端手法と比較して、計算時間の増加を最小限に抑えながら、最適に近い優先順位を達成できることを示しました。また、実環境に近いサイバーフィジカル・モビリティ・ラボでの実験を通じて、リアルタイムでの実行可能性を実証しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法は、エージェントが複数の異なる優先順位に基づいて同時に計算を行うメカニズムに基づいています。具体的には、エージェントのクラス数と同じ数の優先順位を同時に探索します。各エージェントは、自身の予測軌道と計画問題のコストを通信し、ネットワーク全体のコストを最小化する優先順位を選択します。このプロセスは、再帰的に実行可能な解を維持しつつ、計算リソースの空き時間を活用して実行されます。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>評価は、コネクテッド・アンド・オートメーション・ビークル（CAV）のマルチエージェント・モーションプランニングの文脈で行われました。最大20台の車両を含む道路ネットワークのシミュレーション、および10台の車両を用いたサイバーフィジカル・モビリティ・ラボでの実機実験が実施されました。比較対象として、頂点番号に基づく優先順位、ランダムな優先順位、衝突回数に基づくヒューリスティック、グラフ彩色を用いた手法などの5つの既存アルゴリズムが用いられました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本手法の利点は、計算時間の増加がわずかであり、ドメインに依存しない汎用性があることです。一方で、エージェントのクラス数が増えると、通信コストがクラス数に比例して増加するというトレードオフが存在します。また、通信環境（LANかWLANかなど）が通信負荷に影響を与える可能性が示唆されています。今後の課題として、過去の解の質に基づいた優先順位の選択アルゴリズムの検討や、より大規模なエージェント数での検証が挙げられます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント経路計画（MAPF）は、グラフ上の頂点とエッジを用いてエージェントの移動をモデル化する問題です。エージェント間の衝突を避けつつ、ネットワーク全体のコストを最小化することが目的となります。優先順位付きプランニングは、エージェントを順番に計画することで計算量を削減しますが、優先順位の付け方によって解の存在（完全性）や質が大きく左右されるという性質を持っています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>MAPFはNP困難な問題であり、中央集権的なアプローチは計算コストが非常に高くなります。一方、優先順位付きプランニングは効率的ですが、適切な優先順位を見つけるための計算コストや、ヒューリスティックの汎用性の欠如が課題となっています。特に、動的な環境や複雑な制約を持つモーションプランニングにおいては、リアルタイムでの最適な優先順位決定が極めて困難です。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>本論文では、並列化可能な優先順位の要件を定義し、複数の優先順位を同時に計算するためのアルゴリズムを提示しています。エージェントは、自身の計算待ち時間を利用して、他の優先順位に基づく計画を並行して実行します。これにより、逐次的に複数の優先順位を試すよりも大幅に効率的な探索が可能になります。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験では、運動学的単一トラックモデルに基づく運動プリミティブを用いたモンテカルロ木探索が使用されました。車両は道路ネットワーク上で移動し、相互作用する車両同士は「結合（coupling）」として定義されます。評価指標には、ネットワーク全体のコストの正規化値と、計算時間が用いられました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>実験の結果、提案手法は最先端の手法を上回る解の質を達成し、最適に近い優先順位を導き出しました。計算時間の増加は、エージェントのクラス数に比例する程度の軽微なものでした。また、10台の車両を用いた実機実験において、リアルタイムでの動作が確認されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>複数の優先順位を同時に計算するアプローチは、計算効率と解の質のバランスにおいて優れた性能を示しました。この手法は、ドメインに依存しない汎用的なものであり、他のマルチエージェント計画問題への応用も期待されます。計算リソースと通信帯域のトレードオフを考慮することで、実用的なリアルタイム制御への統合が可能です。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>エージェントのクラス数が増加すると、探索可能な優先順位の組み合わせが爆発的に増加するため、最適な優先順位を見つける難易度が上がります。また、通信負荷がエージェントのクラス数に比例して増大するため、通信リソースが制限されている環境では注意が必要です。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、自律走行車などのリアルタイム性が求められるマルチエージェントシステムにおいて、計算コストを抑えつつ高いパフォーマンスを実現するための重要なフレームワークを提供します。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント・ロボティクス、自律走行車の交通管理、およびリアルタイムの分散型計画アルゴリズムを研究するエンジニアや研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(ar5iv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-11-30
+  </footer>
+</div>
+</body>
+</html>

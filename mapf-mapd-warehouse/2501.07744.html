@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CBS with Continuous-Time Revisit | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2501.07744.en.html" lang="en">English</a></nav>
+  <h1>CBS with Continuous-Time Revisit</h1>
+<p class="meta">連続時間におけるCBSの再検討</p>
+  <div class="meta">Andy Li, Zhe Chen, Danial Harabor, Mor Vered<br>採択先: 未取得 ・ 2025-01-13 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2501.07744v4" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2501.07744v4" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip">公開日 2025-01-13</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 6</span><span class="chip">関連度 2</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、連続時間マルチエージェント経路計画（MAPF）における主要な最適解法であるContinuous-Time Conflict-Based Search (CCBS) が、理論的に不完全（incomplete）であることを証明し、その原因となるモデルの曖昧さと制約の不備を明らかにしています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）は、複数のエージェントが衝突を避けながら目的地へ到達する経路を計画する問題です。従来のMAPFは離散的な時間・空間モデルを扱ってきましたが、近年ではエージェントが連続的な時間内で動作する「連続時間MAPF (MAPF-CT)」への拡張が注目されています。CCBSは、このMAPF-CT問題を最適に解くための基盤的なアルゴリズムとして広く利用されてきました。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、CCBSが理論的に不完全であることを数学的に示した点にあります。具体的には、待機動作（wait motion）に関する解釈の違いが、解の不備（unsoundness）や探索の不完全性（incompleteness）を招くことを証明しました。また、待機時間を固定値に制限した「離散時間版（MAPF-DT）」が最適解を保持して解けることを示し、理論的な境界線を明確にしました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>著者らは、CCBSにおける待機動作の扱いについて2つの解釈（Motion ConstraintsとVertex Range Constraints）を定義し、それぞれが理論的欠陥を持つことを分析しました。Motion Constraints解釈では、連続的な待機時間の選択肢により探索空間が非可算無限となり、探索が終了しない可能性を指摘しました。Vertex Range Constraints解釈では、制約が実行可能な解を排除してしまう「不健全性（unsoundness）」を証明しました。さらに、これらを改善する「Shift Constraint」を提案し、その限界についても検証を行いました。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>本論文は、理論的な反例（counter-examples）と数学的な証明を用いてCCBSの欠陥を検証しています。既存のCCBSベースのアルゴリズム（SMT-CCBS、Bypass、Biclique Constraintsなど）が、本研究の指摘する問題に同様に影響を受けることを論理的に示しています。また、離散時間モデル（MAPF-DT）との比較を通じて、問題の複雑さがどこから生じるのかを明らかにしています。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>研究の限界として、連続時間における任意の待機時間を許容するモデル（MAPF-CT）が最適に解けるかどうかは依然として未解決の課題であることが挙げられます。また、数値的な実装上の問題（浮動小数点数による誤差など）が、ソルバーの再現可能な評価を困難にしている点についても議論されています。今後の展望として、新しい制約メカニズムの導入や、根本的に新しいアルゴリズムアプローチの必要性が示唆されています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>従来のMAPFは、グリッド上の離散的なステップを前提としていましたが、実世界のロボット制御や倉庫管理では、連続的な時間経過が重要となります。CCBSは、高レベルの制約木探索と低レベルの最短経路計画（SIPP）を組み合わせた手法として、連続時間領域における標準的な最適解法とされてきました。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>CCBSは、連続的な時間領域において、衝突を回避するための「制約」をどのように定義し、どのように探索空間を分割すべきかという根本的な問題を抱えています。特に、エージェントがその場で「待機」する場合、その待機時間は連続的な値を取り得るため、従来の離散的な探索手法をそのまま適用することが困難です。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>論文では、待機動作が「特定の期間の移動」として扱われる場合と、「頂点での滞在範囲」として扱われる場合の2つの解釈を厳密に区別しています。前者は探索空間の爆発を、後者は解の欠落を招くことが示されています。また、制約によって衝突を回避しようとする試みが、新たな衝突間隔を生み出すという性質も指摘されています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>本論文は数値実験ではなく、理論的な解析と反例の提示に重点を置いています。CCBSの各解釈における数学的な証明を通じて、アルゴリズムの健全性と完全性が保証されないことを示しています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>CCBSのMotion Constraints解釈は、非可算無限の待機時間の選択肢により、探索が終了しない（不完全である）ことが示されました。Vertex Range Constraints解釈は、実行可能な解を排除してしまう（不健全である）ことが示されました。結果として、CCBSおよびその派生アルゴリズムは、連続時間MAPFにおいて最適性を保証できないことが結論付けられました。</p></section>
+<section class="secsum"><h3>結論</h3><p>CCBSは連続時間MAPFの重要なアルゴリズムですが、現在の定義では理論的な完全性を欠いています。待機時間を単位時間（unit-time）に制限した離散時間モデルであれば最適解を得ることが可能ですが、完全な連続時間モデルの最適解法については、新たなアプローチが必要です。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本研究は、CCBSの理論的な不備を指摘することに特化しており、連続時間MAPFを解くための具体的な新しいアルゴリズムを提案するものではありません。また、数値的な実装における誤差の問題については、理論的な議論の範囲内に留まっています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>この研究は、MAPFコミュニティにおける理論的な混乱を解消し、既存のソルバーの性能評価における誤解を正す上で極めて重要です。最適性を前提としたアルゴリズムが、実は最適性を保証していない可能性を指摘した点は、研究の基盤を揺るがす重要な知見です。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント経路計画の理論家、連続時間におけるロボットの衝突回避を研究する専門家、およびMAPFソルバーの理論的限界を理解しようとする研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-11-30
+  </footer>
+</div>
+</body>
+</html>

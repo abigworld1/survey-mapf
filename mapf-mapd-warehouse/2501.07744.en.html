@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CBS with Continuous-Time Revisit | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2501.07744.html" lang="ja">日本語</a></nav>
+  <h1>CBS with Continuous-Time Revisit</h1>
+<p class="meta">Revisiting Conflict-Based Search with Continuous Time</p>
+  <div class="meta">Andy Li, Zhe Chen, Danial Harabor, Mor Vered<br>Venue: Unknown ・ 2025-01-13 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2501.07744v4" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2501.07744v4" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">Recent paper</span><span class="chip venue">Venue Unknown</span><span class="chip">Published 2025-01-13</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 6</span><span class="chip">Relevance 2</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper proves that Conflict-Based Search with Continuous Time (CCBS), a foundational optimal solver for continuous-time MAPF, is theoretically incomplete due to the uncountably infinite state space and unsound constraint definitions.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Multi-Agent Path Finding (MAPF) involves planning collision-free paths for multiple agents. While classical MAPF operates in discrete time and space, Continuous-Time MAPF (MAPF-CT) allows agents to move and wait in continuous time, making it more realistic for robotics and warehouse management. CCBS has been widely adopted as the primary optimal algorithm for solving MAPF-CT.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors demonstrate that CCBS is theoretically flawed, specifically showing it is either unsound or incomplete depending on how wait motions are interpreted. They identify that the original CCBS formulation leads to an uncountably infinite search space or the elimination of valid solutions. Furthermore, they distinguish MAPF-CT from a solvable discrete-time variant (MAPF-DT), clarifying the theoretical landscape of the field.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The study analyzes two interpretations of wait motions in CCBS: Motion Constraints and Vertex Range Constraints. For Motion Constraints, they prove that the existence of uncountably many possible wait durations makes the search space unmanageable. For Vertex Range Constraints, they provide a counter-example showing that valid solutions are discarded, rendering the algorithm unsound. They also introduce &#x27;Shift Constraints&#x27; to attempt to bridge this gap and evaluate their effectiveness.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The paper relies on formal mathematical proofs and theoretical counter-examples rather than empirical benchmarks. They analyze the implications of their findings on existing CCBS-based enhancements, such as SMT-CCBS and Biclique Constraints. The authors also compare the continuous-time model with the discrete-time variant (MAPF-DT) to show where the complexity arises.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The authors discuss how the ambiguity in modeling wait actions has caused confusion in the MAPF community. They note that while MAPF-DT is optimally solvable, the general MAPF-CT remains an open question regarding optimality. They also highlight practical challenges, such as numerical inconsistencies in implementation, and suggest that solvers should be treated as suboptimal in practice to avoid misleading claims.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Classical MAPF is NP-hard and typically modeled on discrete grids. CCBS was introduced to extend the successful Conflict-Based Search (CBS) framework to continuous time, utilizing Safe Interval Path Planning (SIPP) at the low level to handle temporal constraints.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The core problem is that continuous time introduces a continuous range of possible wait durations. This creates a fundamental tension: if you try to constrain specific time intervals, you might miss the optimal solution (incompleteness) or accidentally block a valid path (unsoundness).</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The paper distinguishes between &#x27;Motion Constraints&#x27; (treating waiting as a motion with a specific duration) and &#x27;Vertex Range Constraints&#x27; (treating waiting as a period of staying at a vertex). It also introduces the concept of &#x27;Shift Constraints&#x27; to try and resolve conflicts without losing optimality, but finds that these can still lead to termination failures.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>No numerical experiments are conducted; the work is purely theoretical, using formal logic and mathematical analysis to expose the flaws in the CCBS framework.</p></section>
+<section class="secsum"><h3>Results</h3><p>The analysis reveals that CCBS is not a complete optimal solver for MAPF-CT. The Motion Constraints interpretation leads to an infinite expansion of the search tree, while the Vertex Range Constraints interpretation is unsound as it eliminates feasible solutions. The paper concludes that the current theoretical foundation for CCBS is insufficient for guaranteeing optimality in continuous time.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>CCBS, despite its popularity, fails to provide the optimality guarantees it claims for the general continuous-time MAPF problem. The authors suggest that the community needs to agree on a feasible model and potentially develop entirely new paradigms to solve the continuous-time problem optimally.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The paper does not propose a new optimal solver for the general MAPF-CT problem, leaving the question of its solvability open. It also focuses on the theoretical aspects, leaving practical numerical issues for future investigation.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work is critical for the MAPF research community as it corrects a fundamental misunderstanding regarding the theoretical properties of the most widely used continuous-time solver. It sets a new standard for how completeness and optimality should be verified in continuous-time planning.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent path finding, continuous-time motion planning, and theoretical computer science applied to robotics.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-11-30
+  </footer>
+</div>
+</body>
+</html>

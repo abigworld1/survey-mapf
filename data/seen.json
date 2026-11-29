@@ -6962,6 +6962,42 @@
       "url": "http://arxiv.org/abs/2501.02803v1",
       "venue": ""
     },
+    "arxiv:2501.07744": {
+      "added": "2026-11-30",
+      "added_at": "2026-11-30T06:32:29.500123",
+      "arxiv_id": "2501.07744",
+      "authors": [
+        "Andy Li",
+        "Zhe Chen",
+        "Danial Harabor",
+        "Mor Vered"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 6,
+      "date": "2025-01-13",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2501.07744.html",
+      "file_en": "mapf-mapd-warehouse/2501.07744.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2501.07744v4",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "CBS with Continuous-Time Revisit",
+      "title_en": "Revisiting Conflict-Based Search with Continuous Time",
+      "title_ja": "連続時間におけるCBSの再検討",
+      "tldr": "本論文は、連続時間マルチエージェント経路計画（MAPF）における主要な最適解法であるContinuous-Time Conflict-Based Search (CCBS) が、理論的に不完全（incomplete）であることを証明し、その原因となるモデルの曖昧さと制約の不備を明らかにしています。",
+      "tldr_en": "This paper proves that Conflict-Based Search with Continuous Time (CCBS), a foundational optimal solver for continuous-time MAPF, is theoretically incomplete due to the uncountably infinite state space and unsound constraint definitions.",
+      "url": "http://arxiv.org/abs/2501.07744v4",
+      "venue": ""
+    },
     "arxiv:2501.14568": {
       "added": "2026-09-15",
       "added_at": "2026-09-15T08:44:01.625716",
@@ -12146,6 +12182,41 @@
       "tldr": "強化学習と探索ベースのプランニングを統合し、Lifelong Multi-Agent Path Finding (MAPF) における動的な優先順位割り当てを最適化するフレームワーク「RL-RH-PP」を提案する。Transformerベースのアテンション機構を用いてエージェント間の時空間的な相互作用をモデル化し、高密度な倉庫環境において既存手法を上回るスループットと高い汎化性能を実現する。",
       "url": "http://arxiv.org/abs/2603.23838v1",
       "venue": "Journal of Artificial Intelligence Research, Vol. 85, Article 28. Publication date: March 2026"
+    },
+    "doi:10.1613/jair.1.20870": {
+      "added": "2026-11-30",
+      "added_at": "2026-11-30T06:16:47.044368",
+      "arxiv_id": "2501.10781",
+      "authors": [
+        "Patrick Scheffe",
+        "Julius Kahle",
+        "Bassam Alrifaee"
+      ],
+      "basis": "fulltext(ar5iv)",
+      "citations": 0,
+      "date": "2025-01-18",
+      "doi": "10.1613/jair.1.20870",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2501.10781.html",
+      "file_en": "mapf-mapd-warehouse/2501.10781.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2501.10781v2",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Simultaneous Computation with Multiple Prioritizations in Multi-Agent Motion Planning",
+      "title_en": "Simultaneous Computation with Multiple Prioritizations in Multi-Agent Motion Planning",
+      "title_ja": "マルチエージェント・モーションプランニングにおける複数優先順位の同時計算",
+      "tldr": "優先順位付きプランニングにおいて、複数の優先順位に基づく計算を同時に行うことで、計算コストを抑えつつ最適な優先順位に近い解を効率的に得る手法を提案しています。",
+      "tldr_en": "The paper proposes a method to simultaneously compute multiple prioritizations in multi-agent planning to achieve near-optimal solution quality with minimal computational overhead.",
+      "url": "http://arxiv.org/abs/2501.10781v2",
+      "venue": "Journal of Artificial Intelligence Research, Vol. 86, 2026"
     },
     "doi:10.1613/jair.1.21183": {
       "added": "2026-08-09",
