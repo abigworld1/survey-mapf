@@ -6897,6 +6897,41 @@
       "url": "https://doi.org/10.1109/ICRA55743.2025.11127445",
       "venue": "ICRA 2025"
     },
+    "arxiv:2412.15908": {
+      "added": "2026-12-01",
+      "added_at": "2026-12-01T06:15:47.025767",
+      "arxiv_id": "2412.15908",
+      "authors": [
+        "He Jiang",
+        "Muhan Lin",
+        "Jiaoyang Li"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2024-12-20",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2412.15908.html",
+      "file_en": "mapf-mapd-warehouse/2412.15908.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2412.15908v2",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Speedup Techniques for Switchable Temporal Plan Graph Optimization",
+      "title_en": "Speedup Techniques for Switchable Temporal Plan Graph Optimization",
+      "title_ja": "切り替え可能な時間的計画グラフ最適化のための高速化技術",
+      "tldr": "本論文は、マルチエージェント経路計画（MAPF）における遅延への耐性を高めるための「切り替え可能な時間的計画グラフ（STPG）」の最適化において、既存のアルゴリズムを大幅に高速化する「Improved GSES (IGSES)」を提案しています。",
+      "tldr_en": "This paper introduces Improved GSES (IGSES), which significantly accelerates the optimization of Switchable Temporal Plan Graphs (STPG) in Multi-Agent Path Finding (MAPF) using four key speedup techniques.",
+      "url": "http://arxiv.org/abs/2412.15908v2",
+      "venue": ""
+    },
     "arxiv:2501.02770": {
       "added": "2026-09-19",
       "added_at": "2026-09-19T08:01:49.622459",
@@ -12809,6 +12844,40 @@
       "tldr": "Lifelong Multi-Agent Path Finding (LMAPF) において、全エージェントが同時に目的地に到達しなければならないという従来のMAPFの制約が、解の存在を妨げる不一致を引き起こす問題を解決するため、目的地を一度でも通過すればよいとする Transient MAPF (TMAPF) を提案する。TMAPFを用いることで、ターゲットが限定された高密度な環境において、従来のMAPFを用いる手法よりも高いスループットを実現できる。",
       "url": "http://arxiv.org/abs/2412.04256v1",
       "venue": ""
+    },
+    "doi:10.48550/arxiv.2412.13359": {
+      "added": "2026-12-01",
+      "added_at": "2026-12-01T06:29:47.480774",
+      "arxiv_id": "2412.13359",
+      "authors": [
+        "Jingtian Yan",
+        "Jiaoyang Li"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 20,
+      "date": "2024-12-17",
+      "doi": "10.48550/arXiv.2412.13359",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2412.13359.html",
+      "file_en": "mapf-mapd-warehouse/2412.13359.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2412.13359v1",
+      "reading_value": 5,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Multi-Agent Motion Planning For Differential Drive Robots Through Stationary State Search",
+      "title_en": "Multi-Agent Motion Planning For Differential Drive Robots Through Stationary State Search",
+      "title_ja": "定常状態探索を用いた差動駆動ロボットのためのマルチエージェント動作計画",
+      "tldr": "本論文は、差動駆動ロボットの運動学的制約（回転と移動の分離）を考慮した、高精度で実行可能なマルチエージェント動作計画（MAMP）のための3段階フレームワーク「MASS」を提案しています。",
+      "tldr_en": "This paper introduces MASS, a three-level framework that integrates MAPF-based planning with stationary state search to generate kinodynamically feasible plans for differential drive robots.",
+      "url": "http://arxiv.org/abs/2412.13359v1",
+      "venue": "AAAI Conference on Artificial Intelligence 2024"
     },
     "doi:10.48550/arxiv.2412.17993": {
       "added": "2026-08-25",
