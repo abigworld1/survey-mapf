@@ -10371,6 +10371,41 @@
       "url": "http://arxiv.org/abs/2611.33793v1",
       "venue": ""
     },
+    "arxiv:2611.38760": {
+      "added": "2026-12-02",
+      "added_at": "2026-12-02T06:17:18.201404",
+      "arxiv_id": "2611.38760",
+      "authors": [
+        "Abhishek Seetharamu",
+        "Badrikanath Praharaj",
+        "Lakshmi Prasad Seetharamu",
+        "Sreeram M. V"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-11-28",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2611.38760.html",
+      "file_en": "mapf-mapd-warehouse/2611.38760.en.html",
+      "matched_keywords": [
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.38760",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 4,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Beyond Sum-of-Costs: Plan-Space Sampling for Execution-Time Optimization in MAPF",
+      "title_en": "Beyond Sum-of-Costs: Plan-Space Sampling for Execution-Time Optimization in MAPF",
+      "title_ja": "Sum-of-Costsを超えて：MAPFにおける実行時間最適化のためのプラン空間サンプリング",
+      "tldr": "本論文は、従来のSum-of-Costs（SoC）最適化では無視されがちな回転動作やエージェント間の干渉を考慮した、実行時間最適化のための新しいMAPFアルゴリズム「EA-LNS」を提案しています。",
+      "tldr_en": "The paper proposes Execution-Aware Large Neighborhood Search (EA-LNS), an anytime algorithm that optimizes MAPF execution time by considering rotations and agent dependencies through an analytical model.",
+      "url": "https://arxiv.org/abs/2611.38760",
+      "venue": "the Sampling-Based Optimization in Robotics Workshop, held in conjunction with Robotics: Science and Systems (RSS) 2026"
+    },
     "doi:10.1007/978-3-031-68416-6_18": {
       "added": "2026-10-13",
       "added_at": "2026-10-13T11:26:08.148914",
@@ -11183,6 +11218,41 @@
       "tldr": "複数マニピュレータのリアルタイム経路計画において、事前計算された疎なグラフと、エッジ評価を最小化する新しい低レベル探索アルゴリズムLEA*を組み合わせたConflict-Based Lazy Search (CBLS) を提案する。",
       "url": "http://arxiv.org/abs/2607.04124v1",
       "venue": "IEEE/ASME Transactions on Mechatronics(TMECH) 2026"
+    },
+    "doi:10.1109/tro.2025.3567476": {
+      "added": "2026-12-02",
+      "added_at": "2026-12-02T06:32:51.056949",
+      "arxiv_id": "2411.01707",
+      "authors": [
+        "Jingtao Tang",
+        "Zining Mao",
+        "Hang Ma"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2024-11-03",
+      "doi": "10.1109/TRO.2025.3567476",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2411.01707.html",
+      "file_en": "mapf-mapd-warehouse/2411.01707.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2411.01707v3",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Large-Scale Multirobot Coverage Path Planning on Grids With Path Deconfliction",
+      "title_en": "Large-Scale Multirobot Coverage Path Planning on Grids With Path Deconfliction",
+      "title_ja": "グリッド上における経路衝突を回避する大規模マルチロボット被覆経路計画",
+      "tldr": "本論文は、不完全なグリッド構造や非一様なコストを持つ環境において、大規模なマルチロボット被覆経路計画（MCPP）を効率的に解くための新しいフレームワークを提案しています。",
+      "tldr_en": "This paper proposes a novel framework for large-scale multi-robot coverage path planning (MCPP) on grids, capable of handling incomplete grid structures, non-uniform costs, and inter-robot conflicts.",
+      "url": "http://arxiv.org/abs/2411.01707v3",
+      "venue": "IEEE Transactions on Robotics, vol. 41, pp. 3348-3367, 2025"
     },
     "doi:10.1609/aaai.v35i13.17341": {
       "added": "2026-08-31",

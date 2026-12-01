@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beyond Sum-of-Costs: Plan-Space Sampling for Execution-Time Optimization in MAPF | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2611.38760.en.html" lang="en">English</a></nav>
+  <h1>Beyond Sum-of-Costs: Plan-Space Sampling for Execution-Time Optimization in MAPF</h1>
+<p class="meta">Sum-of-Costsを超えて：MAPFにおける実行時間最適化のためのプラン空間サンプリング</p>
+  <div class="meta">Abhishek Seetharamu, Badrikanath Praharaj, Lakshmi Prasad Seetharamu, Sreeram M. V<br>採択先: the Sampling-Based Optimization in Robotics Workshop, held in conjunction with Robotics: Science and Systems (RSS) 2026 ・ 2026-11-28 ・ source: arxiv</div>
+  <div class="links"><a href="https://arxiv.org/abs/2611.38760" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2611.38760" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip venue">採択先 the Sampling-Based Optimization in Robotics Workshop, held in conjunction with Robotics: Science and Systems (RSS) 2026</span><span class="chip">公開日 2026-11-28</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 4</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、従来のSum-of-Costs（SoC）最適化では無視されがちな回転動作やエージェント間の干渉を考慮した、実行時間最適化のための新しいMAPFアルゴリズム「EA-LNS」を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）において、従来の最適化指標であるSum-of-Costs（SoC）は、実際のロボットの実行時間を正確に反映できないという課題があります。実際の実行時間は、経路の長さだけでなく、ロボットの回転動作や、アクション依存グラフ（ADG）に起因するエージェント間の待ち時間（ブロッキング）に大きく依存します。既存の最適化手法には、回転を考慮するがスケーラビリティに欠ける「最適回転考慮型プランナー」と、スケーラブルだが実行時間を無視する「SoCベースの anytime 手法」という二極化が存在します。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、実行時間を直接的な目的関数として扱う anytime 修復アルゴリズム「EA-LNS」の提案です。EA-LNSは、解析的なADG完了時間推定値を用いてプラン空間をサンプリングすることで、スケーラビリティを維持しつつ実行時間を最適化します。実験により、EA-LNSがオープンなマップでは最適回転考慮型プランナーと同等の性能を示し、混雑した倉庫レイアウトではそれを大幅に上回る性能を発揮することを証明しました。また、混雑時において解析的な推定値が楽観的になりすぎる傾向があることも明らかにしました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>EA-LNSは、各エージェントの軌道を「前進動作」と「その場での回転動作」のプリミティブに展開し、それらをノードとする重み付き実行グラフ（ADG）を構築します。エージェント間の干渉は、共有スペースでの経路順序を規定するType-2エッジとしてモデル化されます。各アクションには、定加速プロファイルに基づく移動時間と固定レートの回転時間が割り当てられます。EA-LNSは、このADGにおける最長パス（完了時間）を評価指標として、大規模近傍探索（LNS）を用いてエージェントの経路を繰り返し修復します。最終的な評価には、高精度なキネマティック・ダイナミック・シミュレータであるSMARTを使用します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>4つのMovingAIマップ（random, warehouse, room, maze）を用い、最大50エージェントの規模で評価を行いました。比較対象として、最適回転考慮型プランナー（turn-cost CBS）および、同等の計算予算を持つSoCベースのMAPF-LNS2を使用しました。評価指標には、SMARTシミュレータによる平均実行時間（AET）を採用しています。345のペアインスタンスを用いた検証の結果、EA-LNSはMAPF-LNS2と比較して平均19%から53%のAET削減を実現しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>EA-LNSは、回転コストの削減が支配的なオープンなマップでは最適解に到達し、エージェント間の干渉（Type-2依存関係）が支配的な混雑した倉庫マップでは、最適プランナーを凌駕する性能を示しました。これは、最適プランナーがグラフ上の目的関数を最小化することに特化しているのに対し、EA-LNSは干渉を緩和するように経路を再構成できるためです。一方で、混雑時にはADGに基づく解析的な推定値が実際の実行時間よりも短く見積もられる「楽観的なバイアス」が生じることが確認されました。今後の課題として、このバイアスを補正するための周期的な厳密な目的関数チェックや、干渉の大きいエージェントを重点的に扱う学習済みポリシーの導入が挙げられています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFは、複数のエージェントが衝突を避けながら目的地に到達する経路を求める問題です。従来の研究では、経路の総コスト（SoC）の最小化が一般的でしたが、実世界のロボット運用においては、旋回動作による遅延や、狭い場所での待ち時間が実行時間に大きな影響を与えます。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>既存のMAPFアルゴリズムには、実行時間の最適化において「スケーラビリティ」と「実行精度」の間にトレードオフが存在します。回転コストを厳密に考慮する手法は計算量が爆発し、大規模なチームには適用できませんが、計算効率の高い手法は回転や干渉による遅延を無視してしまいます。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>アクション依存グラフ（ADG）を用いた実行時間の解析的モデル化、Type-1（単一エージェント内）およびType-2（エージェント間）エッジによる依存関係の定義、およびLNSによるプラン空間のサンプリングが技術的な核となります。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>MovingAIの4つの異なる環境（ランダム、倉庫、部屋、迷路）において、エージェント数を増やしながら、SMARTシミュレータを用いたAETの比較実験を実施しました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>EA-LNSは、すべてのマップにおいてMAPF-LNS2よりも優れたAETを達成しました。特に倉庫マップでは、最適回転考慮型プランナーが解を見つけられないエージェント数においても、EA-LNSは高い実行効率を維持し、最適解を上回る結果を出しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>EA-LNSは、解析的な実行時間推定を用いることで、大規模なMAPF問題においても、回転コストとエージェント間の干渉の両方を考慮した実行時間の最適化を可能にしました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>混雑した環境下では、ADGに基づく推定値が実際の実行時間を過小評価する傾向（楽観的バイアス）があることが示されました。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、離散的な経路コストの最適化から、実世界のロボットの物理的な動作特性を考慮した実行時間の最適化へと、MAPFのパラダイムを拡張する重要な知見を提供します。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>大規模なロボットチームの効率的な経路計画を研究するロボティクス研究者や、実機への適用を視野に入れたMAPFアルゴリズムの開発者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-02
+  </footer>
+</div>
+</body>
+</html>
