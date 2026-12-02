@@ -10406,6 +10406,43 @@
       "url": "https://arxiv.org/abs/2611.38760",
       "venue": "the Sampling-Based Optimization in Robotics Workshop, held in conjunction with Robotics: Science and Systems (RSS) 2026"
     },
+    "arxiv:2612.01756": {
+      "added": "2026-12-03",
+      "added_at": "2026-12-03T06:14:36.604985",
+      "arxiv_id": "2612.01756",
+      "authors": [
+        "Yuxuan Wang",
+        "Zhouxing Su",
+        "Mao Luo",
+        "Ye Gao",
+        "Zhipeng Lv"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-01",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.01756.html",
+      "file_en": "mapf-mapd-warehouse/2612.01756.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.01756v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Adaptive Resource Pricing for Multi-Agent Path Finding via Space-Time Resource Competition",
+      "title_en": "Adaptive Resource Pricing for Multi-Agent Path Finding via Space-Time Resource Competition",
+      "title_ja": "時空間リソース競合によるマルチエージェント経路計画のための適応的リソース価格設定",
+      "tldr": "衝突をリソースの過負荷としてモデル化する時空間リソース競合フレームワークに基づき、価格設定を通じてエージェントの経路を適応的に再計画するMAPF-ARPを提案します。",
+      "tldr_en": "The paper introduces MAPF-ARP, an algorithm that models vertex, edge, and target conflicts as overloaded resources and uses adaptive pricing to guide agents toward collision-free, high-quality paths.",
+      "url": "http://arxiv.org/abs/2612.01756v1",
+      "venue": "AAAI 2027"
+    },
     "doi:10.1007/978-3-031-68416-6_18": {
       "added": "2026-10-13",
       "added_at": "2026-10-13T11:26:08.148914",
@@ -10603,6 +10640,42 @@
       "tldr": "マルチエージェント経路探索（MAPF）の計算複雑性を克服するため、機械学習（ML）を環境表現、経路計画、および実行の全プロセスに統合する最新の研究動向を包括的に調査する。",
       "url": "https://doi.org/10.1109/ACCESS.2024.3392305",
       "venue": "IEEE Access"
+    },
+    "doi:10.1109/cec69861.2026.11727209": {
+      "added": "2026-12-03",
+      "added_at": "2026-12-03T06:29:35.285846",
+      "arxiv_id": "2611.40491",
+      "authors": [
+        "Haruto Ando",
+        "Yoshiki Nogata",
+        "Tomohiro Harada",
+        "Fumito Uwano"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-11-30",
+      "doi": "10.1109/CEC69861.2026.11727209",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2611.40491.html",
+      "file_en": "mapf-mapd-warehouse/2611.40491.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.40491v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Multi-Objective Multi-Agent Path Finding Based on Two-Stage Evolutionary Algorithms",
+      "title_en": "Multi-Objective Multi-Agent Path Finding Based on Two-Stage Evolutionary Algorithms",
+      "title_ja": "2段階進化アルゴリズムに基づく多目的マルチエージェント経路計画",
+      "tldr": "大規模な多目的マルチエージェント経路計画（MOMAPF）において、スケーラビリティと解の多様性を両立させるため、単一エージェントの最適化と集合の洗練を分離した2段階進化アルゴリズム（TSE-MOMAPF）を提案し、従来手法を上回る性能を実証しました。",
+      "tldr_en": "The proposed TSE-MOMAPF framework overcomes scalability issues in multi-objective multi-agent path finding by using a two-stage evolutionary approach that balances solution diversity and computational efficiency in large-scale scenarios.",
+      "url": "http://arxiv.org/abs/2611.40491v1",
+      "venue": "2026 IEEE Congress on Evolutionary Computation (CEC)"
     },
     "doi:10.1109/codit66093.2025.11321711": {
       "added": "2026-09-15",

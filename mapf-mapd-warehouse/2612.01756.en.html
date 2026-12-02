@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adaptive Resource Pricing for Multi-Agent Path Finding via Space-Time Resource Competition | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2612.01756.html" lang="ja">日本語</a></nav>
+  <h1>Adaptive Resource Pricing for Multi-Agent Path Finding via Space-Time Resource Competition</h1>
+
+  <div class="meta">Yuxuan Wang, Zhouxing Su, Mao Luo, Ye Gao, Zhipeng Lv<br>Venue: AAAI 2027 ・ 2026-12-01 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.01756v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2612.01756v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">Influential paper</span><span class="chip venue">Venue AAAI 2027</span><span class="chip">Published 2026-12-01</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 0</span><span class="chip">Relevance 5</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> The paper introduces MAPF-ARP, an algorithm that models vertex, edge, and target conflicts as overloaded resources and uses adaptive pricing to guide agents toward collision-free, high-quality paths.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Multi-Agent Path Finding (MAPF) aims to find collision-free paths for multiple agents while minimizing total travel time. However, a persistent trade-off exists between solution quality and runtime scalability. Optimal methods often become computationally expensive as agent interactions increase, while scalable methods like prioritized planning often yield suboptimal solutions.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors introduce the Space-time Resource Competition (SRC) framework, which treats vertex, edge, and target conflicts as overloaded resources. Building on this, they propose Adaptive Resource Pricing (MAPF-ARP), which avoids fixed agent-level priorities in favor of adaptive resource-level guidance. This approach allows the algorithm to resolve conflicts by increasing the cost of overloaded resources, encouraging agents to detour or wait.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>MAPF-ARP operates by iteratively selecting overloaded resources and increasing their auction costs. When a resource is overloaded, the affected agents are removed and replanned in a random order under the updated cost structure. To prevent stagnation, the algorithm applies perturbations and scales up resource costs. The underlying pathfinding mechanism utilizes Space-time A* to search on a time-indexed graph.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The method was evaluated on 750 instances across six representative maps (including empty, random, and warehouse environments) from the MovingAI MAPF benchmark. Performance was measured using success rates, average runtime, and Sum of Costs (SOC) under a 30-second cutoff. Additionally, the anytime performance was tested by using MAPF-ARP as an initialization for Large-Neighborhood Search (LNS) under 60s and 300s budgets.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The results demonstrate that MAPF-ARP provides a superior starting point for LNS refinement, significantly reducing the delay compared to standalone LNS. The approach balances speed and quality effectively. However, the paper notes that future work is needed to investigate adaptive price schedules for highly congested instances and tighter integration between resource pricing and LNS selection.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>MAPF is a critical component in applications like warehouse robotics and aircraft ground operations, where rapid and efficient motion planning is essential.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The core problem is the NP-hard nature of MAPF, which makes it difficult to achieve both high solution quality and low runtime in large-scale, highly interactive scenarios.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The SRC framework models three resource types: vertices, edges, and targets, each with unit capacity. Conflicts are treated as resource overloads that incur an auction cost, forcing agents to choose between paying the cost or taking a longer, cheaper path.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted on an Intel Xeon Gold 6133 CPU using a single thread, comparing MAPF-ARP against LaCAM2, EECBS, PP, and PIBT+.</p></section>
+<section class="secsum"><h3>Results</h3><p>MAPF-ARP achieved the best overall solution quality in feasible-solution generation, with an average runtime of 5.8s. Compared to the best quality-oriented LNS under a 60s budget, MAPF-ARP was 10.3 times faster and reduced delay by 24.7%. When given equal budgets, refining MAPF-ARP solutions with LNS reduced delay by 35.3% at 60s and 20.3% at 300s.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>MAPF-ARP effectively balances solution-generation speed and quality, providing a strong coordinated configuration that facilitates efficient subsequent refinement.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The paper does not address the optimal adaptive price schedules for extremely high-congestion scenarios or the optimal integration of pricing with LNS selection.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work provides a scalable and efficient framework for large-scale MAPF, bridging the gap between fast heuristic-based methods and high-quality search-based methods.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers and practitioners working on large-scale multi-robot coordination, warehouse automation, and anytime path planning algorithms.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-03
+  </footer>
+</div>
+</body>
+</html>
