@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CSDO: Enhancing Efficiency and Success in Large-Scale Multi-Vehicle Trajectory Planning | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2405.20858.html" lang="ja">日本語</a></nav>
+  <h1>CSDO: Enhancing Efficiency and Success in Large-Scale Multi-Vehicle Trajectory Planning</h1>
+
+  <div class="meta">Yibin Yang, Shaobing Xu, Xintao Yan, Junkai Jiang, Jianqiang Wang, Heye Huang<br>Venue: IEEE Robotics and Automation Letters ・ 2024-05-31 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2405.20858v2" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2405.20858v2" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arXiv.2405.20858" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">Recent paper</span><span class="chip venue">Venue IEEE Robotics and Automation Letters</span><span class="chip">Published 2024-05-31</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 16</span><span class="chip">Relevance 2</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> CSDO is an efficient algorithm for large-scale multi-vehicle trajectory planning that achieves high success rates and low latency by combining centralized priority-based searching with decentralized optimization.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Multi-Vehicle Trajectory Planning (MVTP) involves generating collision-free trajectories for multiple agents from their current positions to predefined goals in an unstructured environment while minimizing travel time. As the number of agents increases, the non-convex constraints associated with collision avoidance grow exponentially, making it difficult to find feasible solutions. A critical challenge in large-scale scenarios is the efficient exploration of various homotopy classes, which represent different topological ways to navigate around obstacles and other agents.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The primary contribution of this work is the seamless adaptation of priority-based search methods from the Multi-Agent Path Finding (MAPF) domain to complex, non-holonomic MVTP problems. This allows for efficient exploration of feasible homotopy classes. Additionally, the authors propose a hierarchical framework that separates the high-level search for a coarse initial guess from the low-level decentralized refinement process.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The CSDO framework operates in two main stages. First, a centralized priority-based searching phase uses a discretized state space and a simplified kinematic model to identify a coarse initial guess (a specific homotopy class). Second, a decentralized Sequential Quadratic Programming (SQP) refinement process is employed, where inter-vehicle constraints are decomposed and sent to individual vehicles. Each vehicle then solves a local QP problem to smooth its trajectory and resolve minor collisions while adhering to linearized kinematic constraints.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The effectiveness of CSDO was validated through extensive simulations on 50m imes 50m and 100m imes 100m maps, including both random and room-like obstacle configurations. The experiments involved varying the number of agents from 5 to 100 to test scalability in high-density scenarios. Results showed that CSDO outperforms existing methods like SCC, Fast-ASCO, and PP in terms of success rate and runtime, achieving up to a 95% success rate in complex scenarios within approximately one second. Real-world experiments with three vehicles also demonstrated that CSDO provides similar solution quality to existing methods but with significantly reduced computation time.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>While CSDO demonstrates superior performance in large-scale scenarios, the authors note that the centralized searching phase is the dominant factor in total runtime. The study identifies several areas for future work, including striking a better balance between solution quality and runtime using state-of-the-art MAPF algorithms, developing solutions that are robust to tracking errors, and extending the framework to handle dynamic and intensive traffic participants.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Traditional MVTP approaches often fall into two categories: centralized methods that treat all vehicles as a single high-dimensional agent, and distributed methods that treat other vehicles as moving obstacles. Centralized methods struggle with the curse of dimensionality in large-scale problems, while distributed methods often fail to find feasible solutions in highly congested environments due to local minima or lack of global coordination.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The core problem addressed is the computational intractability of MVTP in large-scale, high-density environments. The non-convex nature of collision avoidance constraints makes the search for feasible homotopy classes extremely difficult, as many potential paths are blocked by other agents or obstacles, requiring an efficient way to navigate the topological space of possible trajectories.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The method utilizes a discretization process involving state discretization (position and yaw angle) and kinematic model discretization. The high-level search employs a priority-based search (PBS) algorithm adapted for non-holonomic constraints. For the low-level refinement, the non-linear kinematic equations are linearized to formulate a Quadratic Programming (QP) problem that can be solved efficiently in a decentralized manner.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>The experimental setup included 2,100 test instances across various map sizes and agent counts. Performance was measured using success rate, runtime, and makespan. Comparisons were made against Seq-CL-CBS (SCC), Fast-ASCO, and a prioritized planning (PP) approach. Real-world validation was conducted in 15m and 20m square areas using differential GNSS for vehicle positioning and a PID/Pure Pursuit controller for tracking.</p></section>
+<section class="secsum"><h3>Results</h3><p>In 50m imes 50m random scenarios, CSDO achieved a success rate of up to 95% with a runtime of approximately one second, significantly outperforming SCC and Fast-ASCO in high-density settings. In real-world experiments, CSDO maintained solution quality comparable to CL-CBS while reducing the runtime from 17.4 seconds to 0.623 seconds in a 15m map.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The paper concludes that CSDO is an efficient and effective algorithm for large-scale MVTP. By decoupling the search for homotopy classes from the precise trajectory optimization, the method achieves high success rates and rapid computation times, making it suitable for practical large-scale multi-vehicle coordination.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The paper explicitly mentions that the runtime is dominated by the centralized searching phase. Additionally, the current implementation focuses on static obstacles and does not yet account for dynamic agents or tracking errors in the optimization loop.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This research is significant for the development of autonomous multi-robot systems, such as warehouse automation and cooperative parking, where multiple vehicles must navigate complex, crowded environments efficiently and reliably.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent path finding, large-scale trajectory optimization, non-holonomic motion planning, and autonomous vehicle coordination.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-04
+  </footer>
+</div>
+</body>
+</html>

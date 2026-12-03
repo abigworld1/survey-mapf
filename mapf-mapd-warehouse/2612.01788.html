@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Joint SAGIN Resource Allocation and Multi-Agent Path Finding for Digital-Twin-Supported Remote Robotic Applications | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2612.01788.en.html" lang="en">English</a></nav>
+  <h1>Joint SAGIN Resource Allocation and Multi-Agent Path Finding for Digital-Twin-Supported Remote Robotic Applications</h1>
+<p class="meta">デジタルツイン支援型リモートロボットアプリケーションのための統合SAGINリソース割り当てとマルチエージェント経路探索</p>
+  <div class="meta">Irem Bor-Yaliniz, Arman Dogru, Georges Kaddoum<br>採択先: 未取得 ・ 2026-12-01 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.01788v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2612.01788v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arxiv.2612.01788" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip">公開日 2026-12-01</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 4</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、宇宙・空中・地上統合ネットワーク（SAGIN）において、デジタルツインを用いたマルチエージェント経路探索（PANAMA）の精度を向上させるため、優先度を考慮したリソース割り当てと情報の鮮度（AoI）を統合したフレームワークを提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>リモートロボットミッションでは、地上インフラが限られた環境下で、計算リソースの確保とタイムリーな協調動作が不可欠です。本研究では、ドローン基地局（Drone-BS）と低軌道（LEO）衛星を用いたSAGIN環境を対象としています。この環境では、通信・伝搬・計算の遅延が、ロボットのタスク完了や協調に必要な情報の鮮度に悪影響を及ぼす可能性があります。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、PANAMAの優先度を計算リソースにマッピングする優先度認識型リソース割り当て（PARA）の提案です。また、情報の鮮度（AoI）と、FoV（視野）内での優先度不整合（priority-inconsistency）を関連付けた新しい評価指標を定義しました。これにより、遅延した情報が協調決定に与える影響を定量化することに成功しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法では、まずPANAMAの優先度を、アプリケーションの順序を維持しつつ、計算資源への重みへと変換するマッピング関数を導入します。次に、Drone-BSとクラウドのCPU割り当てを決定するための混合整数非線形計画問題（MINLP）を定式化し、解析的な解を導出します。さらに、情報の鮮度を測定するために、ソース時刻に基づくAoIモデルを採用し、FoV内でのエッジ・スワップ（優先度の入れ替わり）が発生する衝突イベントに限定した優先度不整合指標を定義しています。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>シミュレーションでは、16台のロボットを用いたシナリオで、提案手法の有効性を検証しています。評価指標として、平均遅延、通信エネルギーコスト、およびAoIに関連するエラー率を使用しています。実験の結果、PARAはDrone-BSの運用寿命を延ばしつつ、遅延の増加に伴う協調コストを推定できることが示されました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本研究の限界として、PARAの最適解はCVXの内部点法を用いてヒューリスティックに解かれている点が挙げられます。また、現在のモデルは決定論的なシナリオを前提としており、確率的な優先度の変動については考慮されていません。今後の課題として、AoIを直接考慮したスケジューリングや、デジタルツインの同期問題の解決が挙げられます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント経路探索（MAPF）は、複数のロボットが衝突を避けながら目的地に到達するための重要な技術です。PANAMAは、各ロボットが視野内の他者の意図を把握することで非対称な観測を行う手法です。SAGINは、衛星、ドローン、地上端末を統合することで、広域かつ過酷な環境での通信・計算基盤を提供します。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>SAGIN環境における通信・計算遅延は、デジタルツインが計算するロボットの状態を古くさせ、結果としてロボットが誤った協調決定を下すリスクを生みます。特に、情報の鮮度（AoI）が低下し、かつその情報の不整合がロボットの視野（FoV）内で優先度の逆転を引き起こす場合、衝突などの安全上の問題に直結します。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>優先度を維持しつつ計算資源の割り当てを最適化するための、境界付きマッピング関数（bounded mapping）の導入。通信遅延と計算遅延の両方を考慮した、エンドツーエンドのAoIモデルの構築。FoV内での優先度不整合を定量化する、AoI重み付きのセマンティック・エラー指標の定義。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>16台のロボットを用いたシミュレーションを実施。Drone-BSのみ、クラウドのみ、および提案する適応型配置（adaptive placement）の3つの構成を比較。パラメータとして、通信レート、計算容量、および決定待ち時間（decision-waiting budget）を変化させて評価。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>PARAは、Drone-BSのエネルギー消費を抑えつつ、運用寿命を向上させました。また、適応型配置は、固定的な配置と比較して、FoV内での優先度不整合の累積エラー数を大幅に減少させました。さらに、PARAは、Drone-BSのみまたはクラウドのみの構成では不可能な条件下でも、タスクの実行可能性（feasibility）を拡大させることが示されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本論文は、SAGIN環境におけるデジタルツイン支援型ロボット協調のための、通信・計算・協調を統合したフレームワークを提示しました。情報の鮮度と協調の正確性の間のトレードオフを明らかにし、リソース割り当てが単なる遅延短縮だけでなく、協調の安全性（衝突リスクの低減）に直結することを示しました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>PARAの最適化における計算コストと、ヒューリスティックな解法への依存。確率的な優先度変化や、動的なネットワークトポロジーの変化に対する頑健性の検証不足。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>リモートロボットミッションにおける、通信インフラが不安定な環境での安全な協調動作を実現するための理論的・実践的な基盤を提供します。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>ロボット工学、通信ネットワーク、デジタルツイン、およびマルチエージェントシステムの研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-04
+  </footer>
+</div>
+</body>
+</html>

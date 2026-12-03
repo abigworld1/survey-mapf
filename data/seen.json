@@ -12794,6 +12794,44 @@
       "url": "http://arxiv.org/abs/2404.03554v1",
       "venue": ""
     },
+    "doi:10.48550/arxiv.2405.20858": {
+      "added": "2026-12-04",
+      "added_at": "2026-12-04T06:34:37.074491",
+      "arxiv_id": "2405.20858",
+      "authors": [
+        "Yibin Yang",
+        "Shaobing Xu",
+        "Xintao Yan",
+        "Junkai Jiang",
+        "Jianqiang Wang",
+        "Heye Huang"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 16,
+      "date": "2024-05-31",
+      "doi": "10.48550/arXiv.2405.20858",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2405.20858.html",
+      "file_en": "mapf-mapd-warehouse/2405.20858.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2405.20858v2",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "CSDO: Enhancing Efficiency and Success in Large-Scale Multi-Vehicle Trajectory Planning",
+      "title_en": "CSDO: Enhancing Efficiency and Success in Large-Scale Multi-Vehicle Trajectory Planning",
+      "title_ja": "CSDO: 大規模マルチ車両軌道計画における効率性と成功率の向上",
+      "tldr": "CSDOは、集中型探索と分散型最適化を組み合わせることで、大規模かつ高密度な環境下でのマルチ車両軌道計画（MVTP）における解の発見効率と成功率を大幅に向上させるアルゴリズムです。",
+      "tldr_en": "CSDO is an efficient algorithm for large-scale multi-vehicle trajectory planning that achieves high success rates and low latency by combining centralized priority-based searching with decentralized optimization.",
+      "url": "http://arxiv.org/abs/2405.20858v2",
+      "venue": "IEEE Robotics and Automation Letters"
+    },
     "doi:10.48550/arxiv.2406.10827": {
       "added": "2026-09-02",
       "added_at": "2026-09-02T06:04:07.877279",
@@ -14085,6 +14123,40 @@
       "tldr": "TAKTフレームワークは、離散的な格子上の計画を連続的な動的実行可能な軌道へと変換する手法を提案し、大規模なロボット群のリアルタイムな衝突回避を実現します。",
       "tldr_en": "The TAKT framework enables real-time collision-free trajectory planning for large robot fleets by converting discrete lattice plans into dynamically feasible continuous trajectories via closed-form convolutions.",
       "url": "http://arxiv.org/abs/2611.29548v1",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2612.01788": {
+      "added": "2026-12-04",
+      "added_at": "2026-12-04T06:17:56.318942",
+      "arxiv_id": "2612.01788",
+      "authors": [
+        "Irem Bor-Yaliniz",
+        "Arman Dogru",
+        "Georges Kaddoum"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-01",
+      "doi": "10.48550/arxiv.2612.01788",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.01788.html",
+      "file_en": "mapf-mapd-warehouse/2612.01788.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.01788v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 4,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Joint SAGIN Resource Allocation and Multi-Agent Path Finding for Digital-Twin-Supported Remote Robotic Applications",
+      "title_en": "Joint SAGIN Resource Allocation and Multi-Agent Path Finding for Digital-Twin-Supported Remote Robotic Applications",
+      "title_ja": "デジタルツイン支援型リモートロボットアプリケーションのための統合SAGINリソース割り当てとマルチエージェント経路探索",
+      "tldr": "本論文は、宇宙・空中・地上統合ネットワーク（SAGIN）において、デジタルツインを用いたマルチエージェント経路探索（PANAMA）の精度を向上させるため、優先度を考慮したリソース割り当てと情報の鮮度（AoI）を統合したフレームワークを提案しています。",
+      "tldr_en": "This paper proposes a cross-layer framework for SAGIN-based remote robot coordination, integrating priority-aware resource allocation with an information-freshness model to mitigate coordination errors caused by latency.",
+      "url": "http://arxiv.org/abs/2612.01788v1",
       "venue": ""
     },
     "doi:10.5220/0014248800004052": {
