@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Optimal Multilayered Motion Planning for Multiple Differential Drive Mobile Robots with Hierarchical Prioritization (OM-MP) | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2405.07043.html" lang="ja">日本語</a></nav>
+  <h1>Optimal Multilayered Motion Planning for Multiple Differential Drive Mobile Robots with Hierarchical Prioritization (OM-MP)</h1>
+
+  <div class="meta">Zong Chen, Songyuan Fa, Yiqun Li<br>Venue: Unknown ・ 2024-05-11 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2405.07043v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2405.07043v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arxiv.2405.07043" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-important">Influential paper</span><span class="chip venue">Venue Unknown</span><span class="chip">Published 2024-05-11</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 1</span><span class="chip">Relevance 2</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> The paper proposes OM-MP, a hierarchical optimization framework that transforms Multi-Agent Path Finding (MAPF) into Multi-Agent Trajectory Planning (MATP) to enable efficient, collision-free motion for multiple differential drive robots in dynamic environments.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>In modern warehousing and manufacturing, autonomous multi-robot systems are essential for efficient logistics and material handling. However, coordinating multiple robots in intricate and dynamic environments poses significant challenges, particularly in avoiding collisions while maintaining high efficiency. Traditional Multi-Agent Path Finding (MAPF) often struggles with the continuous motion constraints of robots and the need for real-time adaptation to dynamic obstacles. This research addresses the need for a seamless transition from discrete path planning to continuous trajectory optimization in multi-robot systems.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The primary contribution is the introduction of the OM-MP framework, which integrates a global planner and a local planner through a hierarchical prioritization strategy. The authors introduce the Augmented Graph Search (AGS) algorithm to accelerate global path finding and utilize Control Barrier Functions (CBFs) combined with an oblique cylindrical obstacle bounding box for local collision avoidance. Furthermore, the framework incorporates a replanning mechanism and a priority-based path trace weight system to prevent deadlocks and improve task optimality. This approach offers superior scalability and flexibility compared to existing methods like Conflict-Based Search (CBS) and Enhanced CBS (ECBS).</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The OM-MP framework employs a two-layer architecture. The upper layer (Global Planner) uses the AGS algorithm to generate concise global paths for each robot and performs dynamic replanning when conflicts are detected. The lower layer (Local Planner) solves a Nonlinear Programming (NLP) problem using the Ipopt solver to generate feasible local trajectories. This local optimization considers kinematic constraints, collision avoidance via CBFs, and path tracking. To maintain computational efficiency, the local planner uses a locally aware-communication circle, meaning robots only consider the trajectories of others within a specific radius, and the optimization is performed at a high frequency (20 Hz).</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The effectiveness of OM-MP was validated through both simulations and real-world experiments. Simulations were conducted in a ROS environment across two scenarios: a standard warehouse and a scenario with random obstacles. Results showed that the computation time scales efficiently as the number of robots increases from 1 to 32. Real-world experiments were performed using three mobile robots equipped with Jetson NX and laptops, demonstrating the framework&#x27;s ability to handle complex queuing and replanning scenarios in a physical environment.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The proposed method provides a significant advantage over CBS-based methods by eliminating the need for long pre-computation times, allowing robots to start moving immediately and fine-tune their paths in real-time. The hierarchical structure allows for high-frequency local control while maintaining global coordination. However, the authors note a limitation: in extreme scenarios involving multiple intersections requiring queuing, the replanning algorithm may cause robots to oscillate between intersections, potentially deviating from the global optimum. The paper acknowledges that these rare, extreme cases were not thoroughly analyzed.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Autonomous multi-robot systems are increasingly deployed in sectors like e-commerce and logistics to automate goods transportation and material handling. The seamless operation of these systems depends on their ability to navigate complex environments without collisions while optimizing for time and energy.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>Traditional MAPF approaches often focus on discrete grid-based pathfinding, which does not inherently account for the continuous kinematic constraints of differential drive robots. Additionally, as the number of robots increases, the computational complexity of global coordination becomes a bottleneck, making it difficult to react to dynamic changes in real-time.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>Key technical elements include the use of Augmented Graph Search (AGS) for rapid path generation, NURBS curves for path smoothing, and Control Barrier Functions (CBFs) for safety-critical local control. The framework also utilizes an oblique cylindrical obstacle bounding box in the time domain to represent obstacles more accurately during trajectory optimization.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted using C++ in a ROS environment on a PC with an AMD Ryzen 5600X CPU. Simulation scenarios included a 500x300 pixel warehouse map (25m x 15m) and a random obstacle environment. Real-world testing was performed at HUST using mobile robots to demonstrate the framework&#x27;s practical applicability.</p></section>
+<section class="secsum"><h3>Results</h3><p>Simulation results in Table III demonstrate that the total solving time increases nearly linearly with the number of robots, proving high scalability. The framework successfully managed robot interactions, including scenarios where higher-priority robots forced lower-priority ones to wait or decelerate, ensuring overall task completion without collisions.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>OM-MP is a robust framework for multi-robot trajectory planning that bridges the gap between high-level pathfinding and low-level control. By utilizing a hierarchical prioritization and a dual-layer optimization scheme, it achieves high efficiency, scalability, and real-time adaptability. The method is well-suited for complex, dynamic environments like automated warehouses and could be extended to intelligent connected vehicles.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The study identifies that in highly complex queuing scenarios at multiple intersections, the replanning mechanism might lead to oscillatory behavior, which could prevent the system from reaching a true global optimum. The authors state that these specific edge cases were not the primary focus of the current analysis.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work is significant because it moves beyond static pathfinding to real-time, kinematically-aware trajectory optimization for multiple agents. It provides a practical solution for scaling multi-robot systems in industrial settings where dynamic obstacles and real-time responsiveness are critical.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers and engineers working on multi-agent systems, autonomous mobile robot navigation, hierarchical control, and real-time trajectory optimization.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-05
+  </footer>
+</div>
+</body>
+</html>

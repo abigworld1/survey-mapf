@@ -6595,6 +6595,42 @@
       "url": "http://arxiv.org/abs/2404.19518v1",
       "venue": "IJCAI2024"
     },
+    "arxiv:2405.01772": {
+      "added": "2026-12-05",
+      "added_at": "2026-12-05T06:34:04.186534",
+      "arxiv_id": "2405.01772",
+      "authors": [
+        "Yorai Shaoul",
+        "Rishi Veerapaneni",
+        "Maxim Likhachev",
+        "Jiaoyang Li"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2024-05-02",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2405.01772.html",
+      "file_en": "mapf-mapd-warehouse/2405.01772.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2405.01772v4",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Unconstraining Multi-Robot Manipulation: Enabling Arbitrary Constraints in ECBS with Bounded Sub-Optimality",
+      "title_en": "Unconstraining Multi-Robot Manipulation: Enabling Arbitrary Constraints in ECBS with Bounded Sub-Optimality",
+      "title_ja": "制約を解き放つマルチロボット操作：有界部分最適性を維持したECBSにおける任意制約の有効活用",
+      "tldr": "本論文は、理論的な完全性と有界部分最適性を維持しつつ、任意の不完全な制約を導入できる「Generalized ECBS」を提案し、効率性と保証のトレードオフを解消します。",
+      "tldr_en": "The paper proposes Generalized ECBS, an algorithm that allows the use of arbitrary, potentially incomplete constraints in conflict-based search while maintaining completeness and bounded sub-optimality.",
+      "url": "http://arxiv.org/abs/2405.01772v4",
+      "venue": "SoCS 2024"
+    },
     "arxiv:2405.17794": {
       "added": "2026-09-03",
       "added_at": "2026-09-03T06:04:09.861625",
@@ -12792,6 +12828,41 @@
       "title": "No Panacea in Planning: Algorithm Selection for Suboptimal Multi-Agent Path Finding",
       "tldr": "劣最適解を許容するマルチエージェント経路探索（MAPF）において、実行時間と解の品質のトレードオフを考慮したアルゴリズム選択の課題を扱う。学習指標と最適化目的の不一致や、特徴量に応じた適切な前処理の重要性を明らかにした。",
       "url": "http://arxiv.org/abs/2404.03554v1",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2405.07043": {
+      "added": "2026-12-05",
+      "added_at": "2026-12-05T06:18:35.075542",
+      "arxiv_id": "2405.07043",
+      "authors": [
+        "Zong Chen",
+        "Songyuan Fa",
+        "Yiqun Li"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 1,
+      "date": "2024-05-11",
+      "doi": "10.48550/arxiv.2405.07043",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2405.07043.html",
+      "file_en": "mapf-mapd-warehouse/2405.07043.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2405.07043v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Optimal Multilayered Motion Planning for Multiple Differential Drive Mobile Robots with Hierarchical Prioritization (OM-MP)",
+      "title_en": "Optimal Multilayered Motion Planning for Multiple Differential Drive Mobile Robots with Hierarchical Prioritization (OM-MP)",
+      "title_ja": "階層的優先順位付けを用いた複数差動駆動モバイルロボットのための最適多層運動計画 (OM-MP)",
+      "tldr": "本論文は、MAPFをMATPへと変換し、グローバルプランナーとローカルプランナーを組み合わせた階層的最適化フレームワーク「OM-MP」を提案することで、動的な環境下での複数ロボットの効率的な経路計画と軌道生成を実現します。",
+      "tldr_en": "The paper proposes OM-MP, a hierarchical optimization framework that transforms Multi-Agent Path Finding (MAPF) into Multi-Agent Trajectory Planning (MATP) to enable efficient, collision-free motion for multiple differential drive robots in dynamic environments.",
+      "url": "http://arxiv.org/abs/2405.07043v1",
       "venue": ""
     },
     "doi:10.48550/arxiv.2405.20858": {
