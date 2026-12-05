@@ -6521,6 +6521,42 @@
       "url": "http://arxiv.org/abs/2403.13421v3",
       "venue": ""
     },
+    "arxiv:2404.15137": {
+      "added": "2026-12-06",
+      "added_at": "2026-12-06T06:16:56.934553",
+      "arxiv_id": "2404.15137",
+      "authors": [
+        "Yu Wu",
+        "Rishi Veerapaneni",
+        "Jiaoyang Li",
+        "Maxim Likhachev"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2024-04-23",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2404.15137.html",
+      "file_en": "mapf-mapd-warehouse/2404.15137.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2404.15137v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "From Space-Time to Space-Order: Directly Planning a Temporal Planning Graph by Redefining CBS",
+      "title_en": "From Space-Time to Space-Order: Directly Planning a Temporal Planning Graph by Redefining CBS",
+      "title_ja": "時空間から空間順序へ：CBSの再定義による時間計画グラフの直接的な計画",
+      "tldr": "本論文は、ロボットの実行遅延に対する堅牢性を高めるため、従来の時空間パスの事後処理ではなく、空間的な訪問順序を直接最適化して時間計画グラフ（TPG）を生成する「Space-Order CBS」を提案しています。",
+      "tldr_en": "This paper proposes Space-Order CBS (SO-CBS), a novel algorithm that directly plans a Temporal Planning Graph (TPG) by optimizing spatial visitation orders, resulting in reduced coordination and increased robustness to execution delays compared to traditional space-time planning.",
+      "url": "http://arxiv.org/abs/2404.15137v1",
+      "venue": ""
+    },
     "arxiv:2404.16379": {
       "added": "2026-10-07",
       "added_at": "2026-10-07T09:24:14.038944",
@@ -12828,6 +12864,41 @@
       "title": "No Panacea in Planning: Algorithm Selection for Suboptimal Multi-Agent Path Finding",
       "tldr": "劣最適解を許容するマルチエージェント経路探索（MAPF）において、実行時間と解の品質のトレードオフを考慮したアルゴリズム選択の課題を扱う。学習指標と最適化目的の不一致や、特徴量に応じた適切な前処理の重要性を明らかにした。",
       "url": "http://arxiv.org/abs/2404.03554v1",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2404.05223": {
+      "added": "2026-12-06",
+      "added_at": "2026-12-06T06:32:11.769591",
+      "arxiv_id": "2404.05223",
+      "authors": [
+        "Yimin Tang",
+        "Sven Koenig",
+        "Jiaoyang Li"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 8,
+      "date": "2024-04-08",
+      "doi": "10.48550/arXiv.2404.05223",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2404.05223.html",
+      "file_en": "mapf-mapd-warehouse/2404.05223.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2404.05223v2",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "ITA-ECBS: A Bounded-Suboptimal Algorithm for the Combined Target-Assignment and Path-Finding Problem",
+      "title_en": "ITA-ECBS: A Bounded-Suboptimal Algorithm for the Combined Target-Assignment and Path-Finding Problem",
+      "title_ja": "ITA-ECBS: 結合ターゲット割り当ておよび経路計画問題のための有界劣最適アルゴリズム",
+      "tldr": "本論文は、ターゲット割り当てと経路計画を同時に行うTAPF問題に対し、ITA-CBSをベースとした初の有界劣最適アルゴリズム「ITA-ECBS」を提案し、既存のECBS-TAよりも高速であることを示しています。",
+      "tldr_en": "The paper introduces ITA-ECBS, the first bounded-suboptimal algorithm for the Combined Target-Assignment and Path-Finding (TAPF) problem based on ITA-CBS, which outperforms the existing ECBS-TA in most cases.",
+      "url": "http://arxiv.org/abs/2404.05223v2",
       "venue": ""
     },
     "doi:10.48550/arxiv.2405.07043": {

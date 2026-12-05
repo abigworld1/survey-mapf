@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From Space-Time to Space-Order: Directly Planning a Temporal Planning Graph by Redefining CBS | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2404.15137.html" lang="ja">日本語</a></nav>
+  <h1>From Space-Time to Space-Order: Directly Planning a Temporal Planning Graph by Redefining CBS</h1>
+
+  <div class="meta">Yu Wu, Rishi Veerapaneni, Jiaoyang Li, Maxim Likhachev<br>Venue: Unknown ・ 2024-04-23 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2404.15137v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2404.15137v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">Influential paper</span><span class="chip venue">Venue Unknown</span><span class="chip">Published 2024-04-23</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 0</span><span class="chip">Relevance 2</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper proposes Space-Order CBS (SO-CBS), a novel algorithm that directly plans a Temporal Planning Graph (TPG) by optimizing spatial visitation orders, resulting in reduced coordination and increased robustness to execution delays compared to traditional space-time planning.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Most Multi-Agent Path Finding (MAPF) methods compute space-time paths that require agents to be at specific locations at discretized timesteps. In real-world robotics, execution delays and velocity variations make following these rigid timesteps infeasible, often leading to collisions. While current approaches translate these paths into Temporal Planning Graphs (TPGs) to allow for flexible execution, they do so as a post-processing step. This means the coordination requirements are fixed once the space-time paths are determined, preventing the optimization of agent-to-agent coordination during the initial planning phase.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors introduce a novel theoretical perspective that views a TPG as a set of space-visitation order paths rather than a set of edges. Based on this, they propose Space-Order CBS (SO-CBS), which directly plans a TPG by defining unique constraints and redefining conflicts. This approach allows for the explicit minimization of coordination (Type-2 edges) during the planning process. The result is a TPG that requires less communication and is significantly more robust to real-time execution delays.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The proposed SO-CBS algorithm treats a TPG as a collection of paths where agents visit locations in relative orders (e.g., 1st vs 2nd) instead of specific timestamps. The method defines vertex criteria (Start and Target criteria) and coordination costs to guide the search. The low-level planner searches for space-order paths that minimize the number of coordination instances. The authors also introduce two improvements: &#x27;Avoiding Inversions&#x27; to resolve cycles and &#x27;Negative Orders&#x27; to reduce the total number of Type-2 edges by allowing slightly longer paths that facilitate smoother execution.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The effectiveness of SO-CBS was validated on six different maps using suboptimality and a 2-minute timeout. The method was compared against ECBS-POST (ECBS with TPG post-processing) and SL-CBS. Evaluation metrics included the number of Type-2 edges and the number of unique agent pairs requiring coordination. To test robustness, the researchers simulated execution with 5% of agents experiencing 20% random delays of 100 timesteps each, averaging results over 1000 simulation seeds.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The results demonstrate that SO-CBS significantly reduces coordination metrics, reducing Type-2 edges by 30-90% on large maps. The method shows superior robustness to delays, with execution time improvements of up to 30% in certain scenarios. However, the paper notes that SO-CBS can struggle with small numbers of agents and may produce TPGs with unnecessary waiting. The authors suggest that future work could integrate TPG post-processing techniques like MCP or BTPG into the planning process to further decrease communication overhead.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Multi-Agent Path Finding (MAPF) is essential for scalable robotics in warehouses and drone swarms. Traditional space-time planning assumes unit velocity and perfect execution, which fails in real-world environments where delays are inevitable.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The core problem is that planning space-time paths first and then converting them to TPGs is suboptimal because the coordination is locked in by the initial space-time constraints, preventing the planner from finding more efficient, less-coordinated orderings.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The paper redefines TPG vertices as space-visitation order paths and introduces specific constraints to ensure valid start and target conditions. It shifts the optimization objective from minimizing time to minimizing the number of Type-2 edges (coordination instances).</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted on various map sizes and agent counts. The study compared the relative order version of SO-CBS against baselines, focusing on coordination reduction and robustness to simulated delays.</p></section>
+<section class="secsum"><h3>Results</h3><p>SO-CBS consistently outperformed ECBS-POST in reducing both the total number of Type-2 edges and the number of coordinating agent pairs. The advantage of SO-CBS becomes more pronounced as the duration of execution delays increases.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The study concludes that directly planning via space-visitation orders is a viable and superior method for generating robust TPGs that minimize agent coordination.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The authors identify potential issues with scalability for very small agent counts and the potential for inefficient paths containing unnecessary waits.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work provides a foundation for more robust multi-agent coordination in real-world robotic systems where timing is unpredictable.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent path finding, robotic swarm coordination, and robust motion planning.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-06
+  </footer>
+</div>
+</body>
+</html>
