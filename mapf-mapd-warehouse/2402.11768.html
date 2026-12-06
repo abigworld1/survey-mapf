@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Targeted Parallelization of Conflict-Based Search for Multi-Robot Path Planning | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2402.11768.en.html" lang="en">English</a></nav>
+  <h1>Targeted Parallelization of Conflict-Based Search for Multi-Robot Path Planning</h1>
+<p class="meta">マルチロボット経路計画におけるConflict-Based Searchのターゲット並列化</p>
+  <div class="meta">Teng Guo, Jingjin Yu<br>採択先: IEEE International Conference on Robotics and Automation 2024 ・ 2024-02-19 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2402.11768v2" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2402.11768v2" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1109/ICRA55743.2025.11128488" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip venue">採択先 IEEE International Conference on Robotics and Automation 2024</span><span class="chip">公開日 2024-02-19</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 2</span><span class="chip">関連度 2</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本研究は、ロボットの相互作用の強さに応じて並列化戦略を使い分ける「ターゲット並列化」により、Conflict-Based Search (CBS) の性能を向上させる手法を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチロボット経路計画 (MRPP) は、多くのロボットが衝突せずにスタートからゴールへ移動する経路を決定するNP困難な問題です。既存の逐次的な計算手法は、ロボット数や環境の複雑さが増すと計算効率の限界に直面します。特に、ロボットが密集して強い相互作用を持つケースや、大規模で相互作用が疎なケースでは、計算のボトルネックが異なります。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、問題の性質（ロボットの相互作用の強さ）に基づいて2つの異なる並列化戦略を導入した点にあります。具体的には、密集した小規模環境向けの分散型並列アルゴリズム「DP-ECBS」と、大規模で疎な環境向けの「PB-ECBS」を提案しました。これにより、従来の逐次的なECBSやEECBSと比較して、成功率と実行時間の両面で大幅な改善を実現しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法は、問題の特性に応じて2つの戦略を使い分けます。第一に、ロボットが密集しノード展開が爆発的に増加する「強相関」なケースでは、複数の枝を同時に探索する分散型並列ECBS (DP-ECBS) を適用し、解の発見確率を高めます。第二に、大規模で相互作用が少ない「弱相関」なケースでは、ノード展開と衝突解決を加速させる「Parallel Bypass-augmented ECBS (PB-ECBS)」を適用します。PB-ECBSは、時間窓を用いた並列衝突チェックにより、計算負荷を効率的に分散させます。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>評価は、8コア16スレッドのIntel Core i7-6900K CPU環境下で、C++を用いて実施されました。実験では、強相関な設定（orz201d、random-32-32-20、空のマップ）と、弱相関な大規模設定（Shanghai-0-256）の2つのシナリオで、ECBS、EECBS、LaCAMと比較を行いました。結果として、DP-ECBSは強相関設定において成功率と実行時間の両方で既存手法を上回り、PB-ECBSは大規模設定においてECBS比で約10倍の高速化を達成しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本手法の利点は、マップサイズやロボット密度が事前に判明している実環境において、適切な戦略を即座に選択できる点にあります。しかし、DP-ECBSは疎なインスタンスでは効果が薄く、PB-ECBSは保守的なサブオプティマリティ境界を持つ密集したインスタンスでは効率が低下するというトレードオフが存在します。また、大規模かつ強相関なインスタンスは依然として困難であり、相関の強さを定量的に判断する理論的枠組みの欠如が今後の課題として挙げられています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MRPPは、倉庫自動化、自律走行車、農業、スウォームロボティクスなど、多岐にわたる実社会のアプリケーションにおいて極めて重要です。CBS（Conflict-Based Search）とその派生形であるECBSは、境界付き部分最適性を保証しつつ効率的に解を求める代表的なアルゴリズムです。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>MRPPの最適解探索はNP困難であり、ロボット間の衝突を回避するための探索空間は指数関数的に増大します。従来の逐次的なアルゴリズムでは、計算リソースを十分に活用できず、大規模または高密度な問題において解の発見に時間がかかりすぎるという課題があります。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>DP-ECBSでは、共有オープンリストのロックによるオーバーヘッドを避けるため、分散型の並列探索を採用しています。PB-ECBSでは、ハッシュマップを用いた衝突チェックと、スレッドごとに時間窓を割り当てる手法により、計算の並列性を高めています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験では、異なる構造を持つ3つのマップ（orz201d、random-32-32-20、空のマップ）を用いた強相関シナリオと、Shanghai-0-256マップを用いた大規模シナリオが用いられました。比較対象には、標準的なECBS、改良版のEECBS、およびLaCAMが含まれます。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>強相関シナリオにおいて、DP-ECBSは追加のヒューリスティックなしで、ECBSやEECBSよりも高い成功率と短い実行時間を示しました。大規模シナリオでは、PB-ECBSは4000台のロボットを約20秒で解決し、ECBSと比較して約10倍の高速化を実現しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本研究は、問題の特性に応じたターゲット並列化が、MRPPの計算効率と解の質を向上させる有効な手段であることを示しました。提案手法は、実用的なアプリケーションにおいて、計算リソースを最大限に活用するための有望なアプローチを提供します。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>提案手法は、相関の強さに応じた戦略の切り替えを前提としていますが、相関の強さを正確に判定する理論的指標は確立されていません。また、大規模かつ非常に密度の高い問題に対しては、依然として計算コストが非常に高いという課題が残っています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>MRPPの効率化は、物流や自動運転などの大規模なロボットシステムの実装において、スループットとリアルタイム性を確保するために不可欠な要素です。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチロボットシステムの経路計画アルゴリズムを研究する専門家、および大規模なロボット群の制御を扱うエンジニアに推奨されます。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-07
+  </footer>
+</div>
+</body>
+</html>

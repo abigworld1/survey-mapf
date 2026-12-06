@@ -10811,6 +10811,40 @@
       "url": "http://arxiv.org/abs/2508.06767v1",
       "venue": "GC Workshops"
     },
+    "doi:10.1109/icra55743.2025.11128488": {
+      "added": "2026-12-07",
+      "added_at": "2026-12-07T06:29:42.495841",
+      "arxiv_id": "2402.11768",
+      "authors": [
+        "Teng Guo",
+        "Jingjin Yu"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 2,
+      "date": "2024-02-19",
+      "doi": "10.1109/ICRA55743.2025.11128488",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2402.11768.html",
+      "file_en": "mapf-mapd-warehouse/2402.11768.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2402.11768v2",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Targeted Parallelization of Conflict-Based Search for Multi-Robot Path Planning",
+      "title_en": "Targeted Parallelization of Conflict-Based Search for Multi-Robot Path Planning",
+      "title_ja": "マルチロボット経路計画におけるConflict-Based Searchのターゲット並列化",
+      "tldr": "本研究は、ロボットの相互作用の強さに応じて並列化戦略を使い分ける「ターゲット並列化」により、Conflict-Based Search (CBS) の性能を向上させる手法を提案しています。",
+      "tldr_en": "This paper proposes a targeted parallelization strategy for Conflict-Based Search (CBS) that adapts to the intensity of robot interactions to improve solution discovery and computational efficiency.",
+      "url": "http://arxiv.org/abs/2402.11768v2",
+      "venue": "IEEE International Conference on Robotics and Automation 2024"
+    },
     "doi:10.1109/icra55743.2025.11128836": {
       "added": "2026-08-28",
       "added_at": "2026-08-28T06:04:00.504974",
@@ -11000,6 +11034,44 @@
       "title": "Multi-agent Path Finding for Mixed Autonomy Traffic Coordination",
       "tldr": "自動運転車（CAV）と手動運転車（HDV）が混在する環境において、HDVの反応を予測してCAVの経路を計画するBK-PBSを提案し、衝突回避と走行遅延の低減を実現した。",
       "url": "http://arxiv.org/abs/2409.03881v1",
+      "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024"
+    },
+    "doi:10.1109/iros58592.2024.10802095": {
+      "added": "2026-12-07",
+      "added_at": "2026-12-07T06:14:01.998989",
+      "arxiv_id": "2403.15946",
+      "authors": [
+        "Yanlin Zhou",
+        "Manshi Limbu",
+        "Gregory J. Stein",
+        "Xuan Wang",
+        "Daigo Shishika",
+        "Xuesu Xiao"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 7,
+      "date": "2024-03-23",
+      "doi": "10.1109/IROS58592.2024.10802095",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2403.15946.html",
+      "file_en": "mapf-mapd-warehouse/2403.15946.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2403.15946v3",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Team Coordination on Graphs: Problem, Analysis, and Algorithms",
+      "title_en": "Team Coordination on Graphs: Problem, Analysis, and Algorithms",
+      "title_ja": "グラフ上でのチーム協調：問題、分析、およびアルゴリズム",
+      "tldr": "本論文は、リスクのあるエッジを通過する際にロボット同士が支援し合う「リスクのあるエッジを伴うグラフ上でのチーム協調（TCGRE）」問題を定式化し、そのNP困難性を証明した上で、最適性と効率性のバランスが異なる3つのアルゴリズムを提案しています。",
+      "tldr_en": "This paper formulates the Team Coordination on Graphs with Risky Edges (TCGRE) problem, proves its NP-hardness via reduction from 3D matching, and proposes three algorithms balancing optimality and efficiency.",
+      "url": "http://arxiv.org/abs/2403.15946v3",
       "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024"
     },
     "doi:10.1109/iros58592.2024.10802597": {
