@@ -6414,6 +6414,41 @@
       "url": "http://arxiv.org/abs/2401.05860v2",
       "venue": "AAMAS 2024"
     },
+    "arxiv:2402.08772": {
+      "added": "2026-12-08",
+      "added_at": "2026-12-08T06:19:13.331470",
+      "arxiv_id": "2402.08772",
+      "authors": [
+        "Yu Quan Chong",
+        "Jiaoyang Li",
+        "Katia Sycara"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2024-02-13",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2402.08772.html",
+      "file_en": "mapf-mapd-warehouse/2402.08772.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2402.08772v3",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Optimal Task Assignment and Path Planning using Conflict-Based Search with Precedence and Temporal Constraints",
+      "title_en": "Optimal Task Assignment and Path Planning using Conflict-Based Search with Precedence and Temporal Constraints",
+      "title_ja": "先行関係および時間的制約を伴うConflict-Based Searchを用いた最適なタスク割り当てと経路計画",
+      "tldr": "本論文は、タスクの実行順序（先行関係）や期限（時間的制約）を考慮しつつ、エージェントへのタスク割り当てと衝突のない経路計画を同時に行う新しいアルゴリズム「CBS-TA-PTC」を提案しています。",
+      "tldr_en": "This paper proposes CBS-TA-PTC, an algorithm that simultaneously performs task assignment and collision-free path planning while adhering to precedence and temporal constraints to maximize a user-defined objective.",
+      "url": "http://arxiv.org/abs/2402.08772v3",
+      "venue": ""
+    },
     "arxiv:2403.07559": {
       "added": "2026-11-23",
       "added_at": "2026-11-23T06:22:21.306831",
@@ -12837,6 +12872,41 @@
       "tldr": "倉庫内でのピックアップおよび配送タスクにおいて、衝突のない経路を構築するMAPFアプローチと、環境状態から意思決定を学習するMARLアプローチの性能を比較し、エージェント数や動的な環境への適応性を評価した。",
       "url": "https://www.semanticscholar.org/paper/b0fbd6a075d0a80b431b794fa5c8d0653952ec04",
       "venue": "EAI Endorsed Transactions on AI and Robotics"
+    },
+    "doi:10.48550/arxiv.2312.16106": {
+      "added": "2026-12-08",
+      "added_at": "2026-12-08T06:35:04.261879",
+      "arxiv_id": "2312.16106",
+      "authors": [
+        "Thayne T. Walker",
+        "Nathan R. Sturtevant",
+        "Ariel Felner"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 4,
+      "date": "2023-12-26",
+      "doi": "10.48550/arXiv.2312.16106",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2312.16106.html",
+      "file_en": "mapf-mapd-warehouse/2312.16106.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2312.16106v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Clique Analysis and Bypassing in Continuous-Time Conflict-Based Search",
+      "title_en": "Clique Analysis and Bypassing in Continuous-Time Conflict-Based Search",
+      "title_ja": "連続時間衝突ベース探索におけるクリーク解析とバイパス手法",
+      "tldr": "本論文は、連続時間マルチエージェント経路計画（MAPF）における対称性を解消するための新しい手法を提案し、既存の最先端手法を統計的に有意に上回る性能向上を実現しました。",
+      "tldr_en": "This paper introduces symmetry-breaking enhancements for Continuous-Time Conflict-Based Search (CCBS), achieving statistically significant performance improvements in solving large-scale continuous-time MAPF problems.",
+      "url": "http://arxiv.org/abs/2312.16106v1",
+      "venue": "Adaptive Agents and Multi-Agent Systems"
     },
     "doi:10.48550/arxiv.2401.03630": {
       "added": "2026-09-06",

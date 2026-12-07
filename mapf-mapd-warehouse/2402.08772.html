@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Optimal Task Assignment and Path Planning using Conflict-Based Search with Precedence and Temporal Constraints | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2402.08772.en.html" lang="en">English</a></nav>
+  <h1>Optimal Task Assignment and Path Planning using Conflict-Based Search with Precedence and Temporal Constraints</h1>
+<p class="meta">先行関係および時間的制約を伴うConflict-Based Searchを用いた最適なタスク割り当てと経路計画</p>
+  <div class="meta">Yu Quan Chong, Jiaoyang Li, Katia Sycara<br>採択先: 未取得 ・ 2024-02-13 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2402.08772v3" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2402.08772v3" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip">公開日 2024-02-13</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 2</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、タスクの実行順序（先行関係）や期限（時間的制約）を考慮しつつ、エージェントへのタスク割り当てと衝突のない経路計画を同時に行う新しいアルゴリズム「CBS-TA-PTC」を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>従来のマルチエージェント経路計画（MAPF）は、エージェントを始点から終点まで衝突なく移動させることに焦点を当てていましたが、現実世界の複雑なタスク（製造現場での組み立て順序や期限など）で不可欠な「タスクの実行順序」や「特定の時間枠内での実行」といった制約を考慮できていませんでした。また、タスクがどのエージェントに割り当てられるべきかという割り当て問題や、ユーザーが定義する報酬の最大化といった目的関数の定義も欠落していました。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、タスク割り当て、経路計画、およびユーザー定義の目的関数を統合した「TAPF-PTC（Precedence and Temporal Constraintsを伴うタスク割り当てと経路計画）」問題の定式化です。また、これら全ての制約を同時に満たす経路を生成する「CBS-TA-PTC」アルゴリズムを提案し、既存の強化学習（MARL）手法や従来のTAPF手法よりも、複雑な爆弾解体タスクにおいて効率的に解を導出できることを示しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法であるCBS-TA-PTCは、Conflict-Based Search (CBS) を拡張したものです。まず、タスクが膨大な場合には、ユーザー定義のヒューリスティック（例：期限が短い順）に基づいてタスクをサブタスクに分割する「Task Partitioning」を行います。次に、各サブタスクに対して、タスク割り当ての組み合わせを列挙し、各割り当てに対して衝突のない経路を探索する2段階の構造を持ちます。この際、絶対的な時間範囲制約、目標間の時間範囲制約、および先行関係制約をすべて考慮し、ユーザーが定義した報酬（RLの報酬関数に基づく）を最大化するように最適化を行います。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>爆弾解体という、先行関係（色の順番）と時間制約（カウントダウンと導火線）を持つ非常に困難な環境を用いて検証を行いました。実験では、3人のエージェントがMinecraft風のマップ上で、爆弾の爆発を防ぎながら全てのタスクを完了させる設定を用いました。評価指標として、MARL（マルチエージェント強化学習）および適応型TAPF手法と比較し、CBS-TA-PTCがこれらの手法よりも効率的に解を生成できることを確認しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>CBS-TA-PTCは、タスク割り当ての組み合わせを列挙するプロセスにおいて、サブタスク内の爆弾数が増えると計算時間が指数関数的に増加するという限界があります。これは、最適な報酬を持つ割り当てを優先的に探索するために、割り当ての列挙を衝突解決よりも前に行う設計に起因しています。また、本手法はタスク分割を行うため、不完全かつ準最適な解となる可能性があります。今後の展望として、CBS-TA-PTCで生成した軌跡をMARLの模倣学習の教師データとして利用するなどの、強化学習との組み合わせが挙げられています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント経路計画（MAPF）は、エージェントを始点から終点まで衝突なく移動させる問題であり、物流や輸送などで応用されています。Conflict-Based Search (CBS) は、この問題に対する完全かつ最適な2段階のアルゴリズムとして知られています。一方で、現実のタスクでは、あるアクションが完了した後に次のアクションを行うといった「先行関係」や、特定の時間内に完了しなければならない「時間的制約」が重要となります。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>従来のMAPFは、エージェントの移動のみを最適化対象としており、タスクの実行時間や、タスク間の依存関係、およびそれらがもたらす報酬の最大化を考慮していませんでした。これにより、実世界の製造プロセスや複雑なミッションにおいて、経路は最適でもタスクの実行順序や期限を守れないという問題が生じていました。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>本論文では、先行関係制約を「アクションの開始または完了時刻」に基づいて定義し、絶対的な時間範囲制約と目標間の時間範囲制約を導入しています。また、タスク割り当ての探索において、報酬を最大化する割り当てを優先的に検討することで、衝突が発生しにくい経路を効率的に見つけるための戦略を採用しています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験環境は、Forest, Village, Desertの3つの領域からなるグラフ構造で構成され、各領域には約40のノードが存在します。エージェントは爆弾の色の順序（例：RGB）に従って解体作業を行う必要があり、カウントダウンタイマーや爆発を防ぐための導火線タイマーといった時間的制約が課せられています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>実験の結果、CBS-TA-PTCは、時間制約が厳しい条件下においても、MARLや従来のTAPF手法と比較して、爆弾解体タスクをより効率的に解決できることが示されました。特に、時間制約（秒単位のステップ）が厳しくなるにつれ、単純な衝突回避のみを行う手法（CBS-TA）では解を見つけられなくなるのに対し、提案手法は高い成功率を維持しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本論文は、タスク割り当て、経路計画、先行関係、および時間的制約を統合した新しいフレームワークを提案しました。提案されたCBS-TA-PTCは、複雑な制約を持つ実世界のタスクにおいて、既存の手法よりも効率的に最適な解を生成できることが実証されました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>タスク割り当ての組み合わせ爆発が主な計算上の制約であり、サブタスク内のタスク数が増えると実行時間が急激に増大します。また、タスク分割アルゴリズムの性質上、厳密な最適解ではなく準最適な解を返す可能性があります。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、単なる「移動」の最適化から、実世界の「業務遂行」の最適化へとMAPFの適用範囲を広げた点において重要です。製造業や物流における複雑な依存関係を持つタスクの自動化において、極めて実用的な枠組みを提供しています。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェントシステムにおける複雑なタスクスケジューリング、先行関係や時間制約を伴う経路計画、および強化学習と古典的な探索アルゴリズムの統合に関心のある研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-08
+  </footer>
+</div>
+</body>
+</html>
