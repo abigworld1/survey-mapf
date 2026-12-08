@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2612.10390.html" lang="ja">日本語</a></nav>
+  <h1>A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints</h1>
+
+  <div class="meta">Viraj Parimi, Brian C. Williams<br>Venue: AAAI 2027 ・ 2026-12-07 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.10390v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2612.10390v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">Influential paper</span><span class="chip venue">Venue AAAI 2027</span><span class="chip">Published 2026-12-07</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 0</span><span class="chip">Relevance 5</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> The authors propose a scalable configuration-search framework for MAPF with precedence constraints (MAPF-PC) that achieves high coverage and optimality by introducing precedence donation and augmented configurations.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Multi-Agent Path Finding with Precedence Constraints (MAPF-PC) requires agents to visit ordered goal sequences while satisfying arbitrary acyclic dependencies among goals. Existing solvers like CBS-PC provide completeness and optimality but are limited to dozens of agents, while PBS-PC reaches hundreds of agents but sacrifices both guarantees. Current scalable MAPF methods do not transfer directly to MAPF-PC because an agent&#x27;s movement is dependent on task progress, and an agent blocked by precedence constraints may be unable to resolve the blockage itself.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The paper introduces &#x27;augmented configurations&#x27; that incorporate task progress into the state space. It proposes &#x27;precedence donation,&#x27; a mechanism that propagates priority through the dependency graph to agents that own the blocking goals. Based on this, the authors introduce three planners: PIBT-PC (fast and incomplete), LaCAM-PC (complete), and LaCAM*-PC (anytime and eventually optimal), and release a benchmark of over 5,000 fixed-assignment instances.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The framework uses an augmented configuration space where each state includes a progress vector denoting the length of the completed goal prefix for each agent. PIBT-PC is a fast online solver that uses precedence donation to resolve dependencies. LaCAM-PC embeds PIBT-PC within a lazy configuration search to achieve completeness, and LaCAM*-PC retains and rewires the explored configuration graph to provide anytime improvement and eventual optimality.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The methods were evaluated on 5,020 standard MAPF-PC instances across 14 maps, as well as a stress suite with up to 6,000 agents and 12,000 goals. LaCAM*-PC solved 91.7% of the standard instances within 30 seconds, significantly outperforming CBS-PC (2.6%) and PBS-PC (24.0%). The LaCAM variants maintain solution quality within 3% of the sum of loss of the baseline solvers on common successful instances.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The study suggests that performance is limited by the interaction of goal-sequence length, precedence density, and map structure rather than just the number of agents. While precedence donation significantly improves the coverage of PIBT-PC, its effect on the complete LaCAM-PC is primarily in reducing search effort. LaCAM*-PC provides anytime improvement, with 79% of successful runs improving the first incumbent within 30 seconds, though the magnitude of improvement decreases over time.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Multi-Agent Path Finding (MAPF) is a fundamental problem in coordinating robot fleets in environments like automated warehouses. In many real-world scenarios, tasks are not independent; for example, a component must be delivered before another robot can install it, creating precedence constraints.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>In MAPF-PC, an agent&#x27;s ability to move is tied to its task progress and the progress of other agents due to precedence constraints. This creates complex dependencies where an agent might be blocked by another agent that is waiting to complete a goal that is itself blocked by a third agent&#x27;s task.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The core technical innovation is the &#x27;precedence donation&#x27; mechanism, which propagates priority through the dependency graph to agents holding blocking goals. Additionally, the use of an admissible temporal bound based on precedence delays helps reduce search effort in the LaCAM variants.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted on 5,020 fixed-assignment instances across 12 maps for the main comparison, and a stress suite of 5,000+ instances for scalability testing. The evaluation compared the proposed methods against CBS-PC and PBS-PC using success rate, search time, and sum of loss as metrics.</p></section>
+<section class="secsum"><h3>Results</h3><p>LaCAM*-PC solved 91.7% of the standard instances within 30 seconds, compared to 2.6% for CBS-PC and 24.0% for PBS-PC. The methods also demonstrated extreme scalability, handling up to 6,000 agents and 12,000 goals, which is more than an order of magnitude beyond the previously reported MAPF-PC frontier.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The authors developed a scalable configuration-based framework for MAPF-PC that balances completeness, optimality, and scalability. By extending configuration search with task progress and precedence-aware priority propagation, they achieved state-of-the-art performance on large-scale, dependency-heavy problems.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The effectiveness of the solvers is sensitive to the interaction of goal-sequence length, precedence density, and map structure. The paper notes that coverage is limited by these factors rather than just the team size, suggesting that successor generation should adapt to these structures.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work provides a scalable solution for complex multi-robot coordination problems where task dependencies are a core component, making it highly relevant for large-scale warehouse automation.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent coordination, scalable path planning, and robotic task execution under temporal or precedence constraints.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-09
+  </footer>
+</div>
+</body>
+</html>

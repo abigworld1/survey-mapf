@@ -10550,6 +10550,78 @@
       "url": "http://arxiv.org/abs/2612.01756v1",
       "venue": "AAAI 2027"
     },
+    "arxiv:2612.10390": {
+      "added": "2026-12-09",
+      "added_at": "2026-12-09T06:17:30.372955",
+      "arxiv_id": "2612.10390",
+      "authors": [
+        "Viraj Parimi",
+        "Brian C. Williams"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-07",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.10390.html",
+      "file_en": "mapf-mapd-warehouse/2612.10390.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.10390v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints",
+      "title_en": "A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints",
+      "title_ja": "先行制約付きマルチエージェント経路計画におけるスケーラブルな構成探索フレームワーク",
+      "tldr": "先行制約を持つマルチエージェント経路計画（MAPF-PC）において、タスクの進捗状況を考慮した「先行制約の寄付（precedence donation）」を導入することで、数千規模のエージェントに対応可能なスケーラブルな探索フレームワークを提案しています。",
+      "tldr_en": "The authors propose a scalable configuration-search framework for MAPF with precedence constraints (MAPF-PC) that achieves high coverage and optimality by introducing precedence donation and augmented configurations.",
+      "url": "http://arxiv.org/abs/2612.10390v1",
+      "venue": "AAAI 2027"
+    },
+    "arxiv:2612.10429": {
+      "added": "2026-12-09",
+      "added_at": "2026-12-09T06:36:50.121501",
+      "arxiv_id": "2612.10429",
+      "authors": [
+        "Elijah Lewis",
+        "Andy Li",
+        "Yue Zhang",
+        "Graeme Gange",
+        "Daniel Harabor",
+        "Peter J. Stuckey"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-07",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.10429.html",
+      "file_en": "mapf-mapd-warehouse/2612.10429.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.10429v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 4,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Symmetry Reasoning for Lazy Conflict-Based Search in Multi-Agent Path Finding",
+      "title_en": "Symmetry Reasoning for Lazy Conflict-Based Search in Multi-Agent Path Finding",
+      "title_ja": "マルチエージェント経路探索におけるLazy Conflict-Based Searchのための対称性推論",
+      "tldr": "本論文は、Lazy Conflict-Based Search (Lazy-CBS) に「長方形」「ターゲット」「コリドー」の3種類の対称性制約を導入することで、最適マルチエージェント経路探索 (MAPF) の性能を大幅に向上させる手法を提案しています。",
+      "tldr_en": "This paper introduces symmetry breaking constraints (rectangle, target, and corridor) into Lazy Conflict-Based Search (Lazy-CBS) to significantly improve optimal multi-agent path finding performance.",
+      "url": "http://arxiv.org/abs/2612.10429v1",
+      "venue": "AAAI 2027"
+    },
     "doi:10.1007/978-3-031-68416-6_18": {
       "added": "2026-10-13",
       "added_at": "2026-10-13T11:26:08.148914",

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Symmetry Reasoning for Lazy Conflict-Based Search in Multi-Agent Path Finding | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2612.10429.html" lang="ja">日本語</a></nav>
+  <h1>Symmetry Reasoning for Lazy Conflict-Based Search in Multi-Agent Path Finding</h1>
+
+  <div class="meta">Elijah Lewis, Andy Li, Yue Zhang, Graeme Gange, Daniel Harabor, Peter J. Stuckey<br>Venue: AAAI 2027 ・ 2026-12-07 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.10429v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2612.10429v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">Recent paper</span><span class="chip venue">Venue AAAI 2027</span><span class="chip">Published 2026-12-07</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 0</span><span class="chip">Relevance 4</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper introduces symmetry breaking constraints (rectangle, target, and corridor) into Lazy Conflict-Based Search (Lazy-CBS) to significantly improve optimal multi-agent path finding performance.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Multi-Agent Path Finding (MAPF) involves finding collision-free paths for multiple agents on a graph. While Conflict-Based Search (CBS) is a standard optimal approach, its performance degrades when agents repeatedly encounter similar families of conflicts, leading to an exponential explosion in the search space. Existing symmetry reasoning techniques for CBS are designed for local constraint trees and cannot be directly applied to Lazy-CBS, which requires constraints to be globally valid across the entire search space.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors propose Lazy-CBS-RTC, which integrates three types of symmetry reasoning—rectangle, target, and corridor—directly into the Lazy-CBS framework using global constraints. Unlike prior work that relies on local subtree semantics, the proposed constraints are valid regardless of the current search branch. This approach solves 26,101 more instances than the baseline Lazy-CBS and achieves state-of-the-art performance on several challenging MAPF domains, including empty, random, and warehouse maps.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The method involves encoding geometric symmetries as reusable symbolic constraints within a constraint programming solver (GEAS). Rectangle symmetry is handled via barrier disjunctions that prevent agents from crossing a rectangular area in incompatible directions. Target symmetry is addressed using cost-guarded persistent barriers that prevent agents from entering a goal vertex occupied by a stationary agent. Corridor symmetry is managed through ordering selectors with exit-time thresholds, ensuring agents traverse narrow passages in a valid sequence. These constraints are integrated into the Lazy Clause Generation (LCG) framework, allowing failure explanations to be reused globally.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The proposed Lazy-CBS-RTC was evaluated on 53,000 standard MAPF benchmark instances across various map families. The researchers compared the solver against the original Lazy-CBS and two state-of-the-art solvers: CBSH2-RTC-CHBP and BCP2-MAPF. Results demonstrate that Lazy-CBS-RTC solves 45,588 instances optimally, outperforming the baseline Lazy-CBS by 26,101 instances and achieving superior performance in the warehouse and random domains.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The study demonstrates that treating symmetries as global constraints effectively mitigates the problem of redundant conflict resolution. However, the authors note that the current implementation lacks sparse map representation for very large maps, which may lead to memory issues. Additionally, the method does not yet address temporal symmetries, which the authors identify as a direction for future work to improve performance on large-scale maps.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>MAPF is a fundamental problem in robotics and logistics where multiple agents must move from start to goal vertices without colliding. Conflict-Based Search (CBS) is a two-level optimal algorithm that resolves conflicts by adding constraints. Lazy-CBS improves upon this by using a single lazy clause generation model instead of an explicit constraint tree, which can exponentially reduce search time.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>A major bottleneck in optimal MAPF is the presence of symmetry, where different path combinations lead to the same fundamental conflict. In standard CBS, symmetry reasoning is local to a specific branch of the constraint tree. In Lazy-CBS, constraints must be globally valid to be effective, creating a challenge in formulating symmetry reasoning that works within the LCG framework.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The technical core of the paper is the formulation of three global encodings: rectangle, target, and corridor symmetries. These encodings allow the solver to learn from the geometric reason for a failure rather than just the specific vertex or edge conflict. By providing these explanations to the LCG solver, the algorithm can revise high-level decisions like path costs or thresholds more efficiently.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted on AMD EPYC Milan servers with 64 CPU cores and 128 GB of RAM. The evaluation used the standard 33-map benchmark set, testing various agent counts in increments of five. The performance was measured by the number of instances solved optimally within a 180-second time limit across different map types like City, Empty, Game, Maze, Random, Room, and Warehouse.</p></section>
+<section class="secsum"><h3>Results</h3><p>Lazy-CBS-RTC solved 45,588 instances, which is 790 fewer than the strongest reported CBS variant but 26,101 more than the baseline Lazy-CBS. It achieved new state-of-the-art results in the Warehouse domain (15,034 instances) and the Random domain. Furthermore, for unsolved instances, the method provided the best valid lower bounds in 2,152 cases, outperforming BCP2-MAPF and plain Lazy-CBS.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The paper concludes that integrating symmetry reasoning into Lazy-CBS via global constraints is a highly effective strategy for optimal MAPF. The proposed Lazy-CBS-RTC solver is highly competitive with the best-known algorithms and significantly improves the ability to solve complex, high-agent-count problems. This work provides a new milestone for optimal MAPF solving in various practical domains.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The implementation&#x27;s reliance on non-sparse map representations limits its scalability to extremely large maps. The current formulation also does not account for temporal symmetries, which could further optimize the search in certain scenarios.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This research is important because it addresses a fundamental limitation in optimal multi-agent pathfinding: the exponential growth of the search space due to symmetric conflicts. By providing a way to reason about these symmetries globally, the authors enable much more efficient solving of large-scale, real-world MAPF problems.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent pathfinding, experts in constraint programming and SAT/SMT solving, and engineers developing optimal motion planning algorithms for multi-robot systems.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-09
+  </footer>
+</div>
+</body>
+</html>

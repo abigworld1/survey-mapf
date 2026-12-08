@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Symmetry Reasoning for Lazy Conflict-Based Search in Multi-Agent Path Finding | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2612.10429.en.html" lang="en">English</a></nav>
+  <h1>Symmetry Reasoning for Lazy Conflict-Based Search in Multi-Agent Path Finding</h1>
+<p class="meta">マルチエージェント経路探索におけるLazy Conflict-Based Searchのための対称性推論</p>
+  <div class="meta">Elijah Lewis, Andy Li, Yue Zhang, Graeme Gange, Daniel Harabor, Peter J. Stuckey<br>採択先: AAAI 2027 ・ 2026-12-07 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.10429v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2612.10429v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip venue">採択先 AAAI 2027</span><span class="chip">公開日 2026-12-07</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 4</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、Lazy Conflict-Based Search (Lazy-CBS) に「長方形」「ターゲット」「コリドー」の3種類の対称性制約を導入することで、最適マルチエージェント経路探索 (MAPF) の性能を大幅に向上させる手法を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路探索 (MAPF) において、エージェント間の衝突を回避する最適な経路を求める問題は、エージェント数が増えると計算量が爆発的に増加します。従来のConflict-Based Search (CBS) は、衝突が発生するたびに制約ツリーを分岐させることで問題を解決しますが、特定の幾何学的パターン（長方形、ターゲット、狭い通路など）において、本質的に同じ衝突を何度も繰り返し解く必要が生じ、計算効率が著しく低下します。既存の対称性推論手法は、制約ツリーの特定の枝に対してのみ有効な局所的な性質を持っており、Lazy-CBSのようなグローバルな制約モデルには直接適用できないという課題がありました。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、Lazy-CBSの枠組みにおいて、検索の特定の枝に依存せず、問題全体に対して有効な「グローバルな対称性制約」を導入した点にあります。具体的には、長方形 (Rectangle)、ターゲット (Target)、コリドー (Corridor) の3つの対称性を、制約プログラミングソルバー (GEAS) 上で再利用可能なシンボリック制約としてエンコードする手法を提案しました。これにより、従来のLazy-CBSと比較して、53,000件の標準的なベンチマークにおいて26,101件もの追加のインスタンスを最適解として解くことに成功しました。また、Empty、Random、Warehouseといった主要なドメインにおいて、既存の最先端手法を上回る性能を達成しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法であるLazy-CBS-RTCは、Lazy Clause Generation (LCG) を用いた制約プログラミングアプローチを採用しています。長方形対称性に対しては、領域を横断する経路を制限する「バリア（障壁）の選言」を用いて、幾何学的な理由に基づく失敗を学習します。ターゲット対称性に対しては、特定の地点に留まるエージェントを保護する「コストガード付きの永続的バリア」を導入し、ターゲットへの進入を効率的に制限します。コリドー対称性については、通路の出口における通過時刻の閾値を用いた「順序セレクタ」を導入することで、狭い通路での対向するエージェントの順序を制御します。これらの制約は、低レベルの失敗説明（explanation）を通じてLCGソルバーに渡され、検索プロセス全体で再利用されます。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>評価は、Sternらによる標準的な33種類のマップを用いた53,000件のMAPFベンチマークインスタンスで行われました。比較対象として、従来のLazy-CBS、および最先端のCBS系ソルバーであるCBSH2-RTC-CHBP (CBSH2) とBCP2-MAPFが含まれています。実験の結果、Lazy-CBS-RTCは、既存の最強のCBSバリアントよりも790件少ない解決数に留まるものの、ベースラインのLazy-CBSよりも26,101件多く問題を解決しました。特に、Warehouseドメインでは、既存の最先端手法を大きく上回る性能を示しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本手法は、幾何学的な対称性をグローバルな制約として扱うことで、局所的な衝突の繰り返し回避に有効であることを示しました。しかし、マップのサイズが非常に大きくなると、現在の実装ではスパースな表現（疎な表現）が使用できないというメモリ上の制約が示唆されています。また、本研究では時間的な対称性（temporal symmetries）の除去については言及しておらず、今後の課題として挙げられています。さらに、より一般的な長方形対称性への拡張も、将来的な研究の方向性として示されています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFは、グラフ上のエージェントが衝突せずに目的地に到達する経路を求める問題です。CBSは、高レベルの衝突検出と低レベルの経路探索を組み合わせた標準的な最適解法ですが、衝突の組み合わせが指数関数的に増える場合に計算コストが急増します。Lazy-CBSは、制約ツリーの代わりに制約プログラミングを用いることで、この問題を緩和しようとする手法です。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>エージェントが特定の幾何学的構造（長方形、ターゲット、コリドー）において衝突を繰り返す際、従来のCBSでは個々の衝突に対して個別に制約を追加するため、探索空間が爆発的に増大します。Lazy-CBSでは、これらの制約が特定の探索枝に限定されない「グローバルな有効性」を持つ必要があるため、既存の対称性推論手法をそのまま適用できないことが問題となります。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>本論文では、幾何学的な衝突パターンを、制約プログラミングにおける再利用可能なシンボリック制約として定式化しています。具体的には、バリアの選言、コストガード付きバリア、および出口時刻の閾値を用いた順序制約という3つの新しいエンコーディングを導入しています。これにより、低レベルの経路探索における失敗が、単なる頂点衝突ではなく、幾何学的な構造に基づいた「説明」として高レベルのソルバーに伝達されます。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>AMD EPYC Milanサーバー（64コア、128GB RAM）を使用し、180秒のタイムアウト設定で実験を行いました。評価は、エージェント数を5人ずつ増やしながら、Empty、Random、Warehouse、City、Game、Maze、Roomの各マップファミリーに対して実施されました。比較対象には、最新のMIPベースのソルバーであるBCP2-MAPFも含まれています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>Lazy-CBS-RTCは、45,588件のインスタンスを最適解として解きました。これは、既存の最先端手法であるBCP2-MAPF（46,368件）に迫る数値であり、他のすべての比較対象（CBSH2, LCBS, Plain Lazy-CBS）を上回る結果となりました。特に、Warehouseドメインでは15,034件を解き、他の手法を圧倒しました。また、解けなかったインスタンスに対しても、他の手法より優れた下界（Lower Bound）を算出できることが示されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本論文は、Lazy-CBSに幾何学的な対称性推論を統合することで、MAPFの最適解探索における新たな到達点を示しました。提案された3つの対称性制約は、計算効率を劇的に向上させ、特に大規模で複雑なマップにおいて顕著な効果を発揮します。これは、制約プログラミングと幾何学的推論を組み合わせたアプローチの有効性を証明するものです。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>現在の実装では、マップのサイズが大きくなるとスパースな表現が利用できなくなるというメモリ制限があります。また、時間的な対称性の処理は含まれておらず、大規模なマップでのさらなる高速化には、時間軸方向の対称性除去が必要であるとされています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、MAPFの最適解探索における計算爆発の主要因の一つである「対称性による冗長な探索」を、グローバルな制約として解決した点において極めて重要です。これにより、より多くのエージェントを、より複雑な環境で、より高速に最適解として解くことが可能になります。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント経路探索（MAPF）の研究者、制約プログラミングを用いた最適化問題を扱う専門家、およびロボットの衝突回避アルゴリズムを開発するエンジニアに推奨されます。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-09
+  </footer>
+</div>
+</body>
+</html>

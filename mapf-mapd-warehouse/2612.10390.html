@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2612.10390.en.html" lang="en">English</a></nav>
+  <h1>A Scalable Configuration-Search Framework for Multi-Agent Path Finding with Precedence Constraints</h1>
+<p class="meta">先行制約付きマルチエージェント経路計画におけるスケーラブルな構成探索フレームワーク</p>
+  <div class="meta">Viraj Parimi, Brian C. Williams<br>採択先: AAAI 2027 ・ 2026-12-07 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.10390v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2612.10390v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip venue">採択先 AAAI 2027</span><span class="chip">公開日 2026-12-07</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 5</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 先行制約を持つマルチエージェント経路計画（MAPF-PC）において、タスクの進捗状況を考慮した「先行制約の寄付（precedence donation）」を導入することで、数千規模のエージェントに対応可能なスケーラブルな探索フレームワークを提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>従来のMAPF-PCは、エージェントが順序付けられた目標シーケンスを訪問し、目標間に非循環的な依存関係（先行制約）がある状況を扱います。既存の完全性を保証する手法（CBS-PC）は数十台のエージェント規模に留まり、スケーラブルな手法（PBS-PC）は解の保証を犠牲にするという課題がありました。また、既存のMAPF向けスケーラブル手法は、タスクの進捗が移動の制約に直接影響するMAPF-PCにはそのまま適用できないという問題があります。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、タスクの進捗状況を状態に組み込んだ「拡張された構成（augmented configurations）」の概念を導入したことです。また、依存関係グラフを通じて優先度を伝播させる「先行制約の寄付」メカニズムを提案し、これによりPIBT-PC、LaCAM-PC、LaCAM*-PCという3つの新しいプランナーを実現しました。さらに、5,000件以上の大規模なベンチマークセットを公開し、従来手法を大幅に上回るスケーラビリティを実証しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法は、エージェントの目標達成状況を示す進捗ベクトルを状態に加えた「拡張された構成」を探索します。PIBT-PCは、優先度継承を拡張した「先行制約の寄付」を用いて、衝突を回避しながらオンラインで迅速に解を生成します。LaCAM-PCは、このPIBT-PCを遅延構成探索（lazy configuration search）に組み込むことで完全性を確保し、LaCAM*-PCは探索済みのグラフを保持・再配線（rewire）することで、逐次的な解の改善と最終的な最適性を実現します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>5,020件の標準的なMAPF-PCインスタンス（14種類のマップ、最大1,000エージェント）を用いて評価を行いました。実験の結果、LaCAM*-PCは30秒以内の実行で91.7%のインスタンスを解決し、CBS-PC（2.6%）やPBS-PC（24.0%）を圧倒しました。また、最大6,000エージェント、12,000目標という極めて大規模な倉庫環境のインスタンスにおいても、高いスケーラビリティを示しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>提案手法の性能は、目標シーケンスの長さ、先行制約の密度、およびマップ構造の相互作用によって制限されることが示唆されています。LaCAM*-PCは、最初の解が見つかった後も継続的に解を改善する能力（anytime improvement）を持っていますが、改善の幅は実行時間とともに減少する傾向にあります。また、先行制約の寄付はPIBT-PCのカバー率を劇的に向上させますが、LaCAM-PCのような完全な探索を行う場合には、探索の効率化には寄与するものの、カバー率への影響は限定的であることが示されました。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント経路計画（MAPF）は、衝突を避けながら複数のエージェントを目標地点へ導く問題です。実世界のロボット運用では、ある部品の配送が完了してから組み立てを開始するといった、タスク間の依存関係（先行制約）が不可欠です。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>MAPF-PCでは、エージェントが特定の順序で目標を達成する必要があり、あるエージェントの目標達成が他のエージェントの移動を妨げる「デッドロック」に近い状況が発生し得ます。従来のMAPFアルゴリズムは、エージェントの移動がタスクの進捗（どの目標を達成済みか）に依存することを考慮していません。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>「先行制約の寄付」は、依存関係グラフを通じて、ブロックを引き起こしている目標を持つエージェントに優先度を伝播させる仕組みです。また、STN（Simple Temporal Network）を用いた時間的境界の導入により、探索の効率化を図っています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>14種類の4連結グリッドマップを使用し、エージェント数、目標シーケンスの深さ、先行制約の構造を変化させた5,020件の固定割り当てインスタンスで検証しました。比較対象として、完全性と最適性を備えたCBS-PCと、スケーラビリティに特化したPBS-PCを使用しました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>LaCAM*-PCは、標準的なベンチマークにおいて91.7%の成功率を達成し、CBS-PCの2.6%を大きく上回りました。また、解の質（sum of loss）においても、既存の最適解手法に近い性能を維持しつつ、大規模な問題に対してもスケーラブルであることが確認されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本研究は、先行制約を持つMAPFにおいて、構成探索パラダイムを拡張することで、高いスケーラビリティと完全性を両立できることを示しました。提案されたフレームワークは、従来のMAPF-PCの限界を1桁以上拡大し、大規模なロボットフリートの調整に適用可能です。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>提案手法の性能は、目標シーケンスの長さや先行制約の密度、マップの構造に強く依存します。特に、制約が非常に複雑な場合、探索空間が爆発的に増加する可能性があります。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、タスクの依存関係が複雑な自動倉庫などの実社会のロボットシステムにおいて、大規模なエージェント群を効率的に制御するための理論的・実践的な基盤を提供します。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>大規模なマルチロボットシステムの経路計画、先行制約を伴うタスクスケジューリング、およびスケーラブルな構成探索アルゴリズムの研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-09
+  </footer>
+</div>
+</body>
+</html>
