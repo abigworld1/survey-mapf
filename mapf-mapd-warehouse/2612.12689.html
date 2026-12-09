@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Distributed Local Guidance for High-Performance MAPF | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2612.12689.en.html" lang="en">English</a></nav>
+  <h1>Distributed Local Guidance for High-Performance MAPF</h1>
+<p class="meta">高パフォーマンスMAPFのための分散型ローカルガイダンス</p>
+  <div class="meta">Haruki Watanabe, Keisuke Okumura<br>採択先: 未取得 ・ 2026-12-08 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.12689v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2612.12689v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip">公開日 2026-12-08</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 5</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、大規模なマルチエージェント経路計画（MAPF）において、高精度な「ローカルガイダンス（LG）」の計算コストを、空間的な分割と並列処理によって大幅に削減する「分散型ローカルガイダンス（DLG）」を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）において、PIBTやLaCAMのような構成ベースのプランナーは、高密度な環境で効率的な解を見つけるために「ガイダンス」を利用します。特に、各エージェントの周囲に時空間的な手がかりを与える「ローカルガイダンス（LG）」は、渋滞を緩和し解の質を劇的に向上させますが、その構築には多大な計算コストがかかるという課題があります。この計算負荷は、プランナーが本来持つ超軽量な計画能力を損なわせ、大規模な環境やリアルタイム制御への適用を困難にします。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、LGの構築プロセスを幾何学的に分割し、並列化する「分散型ローカルガイダンス（DLG）」という新しいパラダイムを導入したことです。DLGは、エージェントを複数のサブグループに分割し、各グループに対して独立してLGを並列計算することで、解の質を維持したまま実行時間を大幅に短縮します。これにより、大規模なMAPFインスタンスにおいても、高精度かつ高速な計画が可能になります。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>DLGは、まずエージェントを相互に排他的な空間的なサブグループに分割します。次に、各グループに対して、ウィンドウ化された優先順位付き計画（windowed prioritised planning）とソフト衝突ペナルティを用いて、時空間ガイダンスを独立して、かつマルチスレッドで並列に構築します。各リファインメント（洗練）ラウンドの終了時には、グループ間の協調性を維持するために同期処理を行い、最終的に統合されたガイダンスをプランナーに提供します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>評価は、one-shotおよびlifelong MAPFの両方の設定で行われ、Mac Studio（20コア）上で実施されました。比較対象として、LGなしのvanilla LaCAM、LGありのLaCAM、およびlifelong版のLLLGが用いられています。実験の結果、DLGはLGと同等の解の質（Sum-of-Costsやスループット）を維持しつつ、エージェント数が増加するにつれて、vanilla LGと比較して大幅な実行時間の短縮を実現しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>DLGの利点は、エージェント数やマップサイズが大きくなるほど顕著になりますが、小規模なインスタンスでは効果が限定的であるというトレードオフがあります。また、グループ間の同期を省略すると、協調性が低下して解の質が悪化し、結果として全体の計画時間が長くなる可能性があることが示されました。本手法は、LaCAMの探索メカニズム自体は変更しないため、理論的な完全性を維持できるという利点があります。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFは、多数のエージェントが衝突を避けながら目的地へ到達する経路を求める問題です。近年の研究では、ランダムな挙動による渋滞を防ぐために、エージェントに「ガイダンス」を与える手法が注目されています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>既存のローカルガイダンス（LG）は、解の質を向上させる一方で、計算コストが非常に高く、大規模な環境でのリアルタイムな計画を妨げる要因となっています。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>空間的な分割による並列化、マルチスレッドを用いた非同期タスクの実行、およびグループ間のリファインメント・ラウンドにおける同期メカニズムが技術的な核心です。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>MAPFベンチマークのマップを使用し、200から1,000（および最大10,000）のエージェント数を用いて、実行時間と解の質（SoC）を測定しました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>10,000エージェントの条件下では、DLGはLGと比較して3倍以上の高速化を達成し、解の質も同等レベルを維持しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>DLGは、高精度なMAPFを大規模環境へ拡張するための実用的なアプローチであり、並列計算の恩恵を最大限に活用できる手法です。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>小規模な問題においては、並列化によるオーバーヘッドがメリットを上回る可能性があります。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>大規模なマルチエージェントシステムのリアルタイム制御において、高精度な計画を維持しつつ計算時間を短縮できる点は非常に重要です。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>大規模な環境で動作する、高精度かつリアルタイム性が求められるマルチエージェント経路計画システムの研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-10
+  </footer>
+</div>
+</body>
+</html>

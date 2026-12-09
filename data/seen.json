@@ -10622,6 +10622,40 @@
       "url": "http://arxiv.org/abs/2612.10429v1",
       "venue": "AAAI 2027"
     },
+    "arxiv:2612.12689": {
+      "added": "2026-12-10",
+      "added_at": "2026-12-10T06:14:09.774336",
+      "arxiv_id": "2612.12689",
+      "authors": [
+        "Haruki Watanabe",
+        "Keisuke Okumura"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-08",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.12689.html",
+      "file_en": "mapf-mapd-warehouse/2612.12689.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.12689v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Distributed Local Guidance for High-Performance MAPF",
+      "title_en": "Distributed Local Guidance for High-Performance MAPF",
+      "title_ja": "高パフォーマンスMAPFのための分散型ローカルガイダンス",
+      "tldr": "本論文は、大規模なマルチエージェント経路計画（MAPF）において、高精度な「ローカルガイダンス（LG）」の計算コストを、空間的な分割と並列処理によって大幅に削減する「分散型ローカルガイダンス（DLG）」を提案しています。",
+      "tldr_en": "This paper introduces Distributed Local Guidance (DLG), a method that accelerates the construction of Local Guidance (LG) in large-scale MAPF by partitioning agents into subgroups and computing guidance in parallel.",
+      "url": "http://arxiv.org/abs/2612.12689v1",
+      "venue": ""
+    },
     "doi:10.1007/978-3-031-68416-6_18": {
       "added": "2026-10-13",
       "added_at": "2026-10-13T11:26:08.148914",
@@ -14231,6 +14265,43 @@
       "tldr": "本研究は、コーディングエージェントに調整方策のソースコードそのものを反復的に探索させ、高スループットな生涯マルチエージェント経路探索（LMAPF）アルゴリズムを発見する方法を示す。二つの事例で人手設計の解を上回り、倉庫向け方策については、明示された仮定の下で衝突回避と有限時間の進捗が保証される。",
       "tldr_en": "This paper proposes searching directly over coordination-policy source code with coding agents rather than only hand-designing heuristics or training opaque neural policies. Across two case studies, the workflow produced policies that exceeded strong engineered baselines and, in the warehouse case, came with collision-free and finite-progress guarantees under stated assumptions.",
       "url": "http://arxiv.org/abs/2610.25946v2",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2610.34121": {
+      "added": "2026-12-10",
+      "added_at": "2026-12-10T06:29:21.609299",
+      "arxiv_id": "2610.34121",
+      "authors": [
+        "Chih-Wei Huang",
+        "Hsin-Chieh Lee",
+        "Yun-Chen Yu",
+        "Ibrahim Althamary",
+        "Rongxing Lu",
+        "Phone Lin"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-10-25",
+      "doi": "10.48550/arxiv.2610.34121",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2610.34121.html",
+      "file_en": "mapf-mapd-warehouse/2610.34121.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.34121v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "BE-CTDE: Blockchain-Enabled Multi-Agent Reinforcement Learning with Anomaly Detection and Token Economics",
+      "title_en": "BE-CTDE: Blockchain-Enabled Multi-Agent Reinforcement Learning with Anomaly Detection and Token Economics",
+      "title_ja": "BE-CTDE: 異常検知とトークン経済学を用いたブロックチェーンベースのマルチエージェント強化学習",
+      "tldr": "本論文は、ブロックチェーンを能動的な学習管理層として活用し、異常検知とトークン経済学を統合することで、攻撃者が多数を占める状況でも協調的な学習を維持する「BE-CTDE」フレームワークを提案しています。",
+      "tldr_en": "This paper proposes BE-CTDE, a framework that integrates blockchain as an active training-management layer with anomaly detection and token economics to maintain cooperative learning even when adversaries form a majority.",
+      "url": "http://arxiv.org/abs/2610.34121v1",
       "venue": ""
     },
     "doi:10.48550/arxiv.2611.02391": {

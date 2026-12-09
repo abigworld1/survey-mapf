@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BE-CTDE: Blockchain-Enabled Multi-Agent Reinforcement Learning with Anomaly Detection and Token Economics | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2610.34121.en.html" lang="en">English</a></nav>
+  <h1>BE-CTDE: Blockchain-Enabled Multi-Agent Reinforcement Learning with Anomaly Detection and Token Economics</h1>
+<p class="meta">BE-CTDE: 異常検知とトークン経済学を用いたブロックチェーンベースのマルチエージェント強化学習</p>
+  <div class="meta">Chih-Wei Huang, Hsin-Chieh Lee, Yun-Chen Yu, Ibrahim Althamary, Rongxing Lu, Phone Lin<br>採択先: 未取得 ・ 2026-10-25 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2610.34121v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2610.34121v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arxiv.2610.34121" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip">公開日 2026-10-25</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、ブロックチェーンを能動的な学習管理層として活用し、異常検知とトークン経済学を統合することで、攻撃者が多数を占める状況でも協調的な学習を維持する「BE-CTDE」フレームワークを提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>IoTシステムにおけるマルチエージェント強化学習（MARL）は、ドローン群や交通管理などの複雑なタスクにおいて協調的な意思決定を可能にします。しかし、エージェントによる戦略的な逸脱（悪意ある行動）は、協調を乱し、学習プロセスへの信頼を損なう可能性があります。従来の「集中学習・分散実行（CTDE）」フレームワークには、データの不透明性、中央集権的な構造による責任の欠如、およびポリシーに従わないエージェントによる妨害といった脆弱性が存在します。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本論文の主な貢献は、ブロックチェーンを単なる記録媒体ではなく、学習プロセスを管理する能動的な層として組み込んだ点にあります。具体的には、実行された軌跡と共有ポリシーの推奨事項を比較する「行動検証器」を導入し、その結果をスライッシング（没収）、バーニング（焼却）、報酬、補償を組み合わせたトークンメカニズムに結びつけています。これにより、エージェントの行動の監査可能性と、学習への影響力（勾配の重み）を直接的に結びつけることに成功しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法であるBE-CTDEは、オフチェーンでのニューラルネットワーク計算とオンチェーンでの検証・決済を分離した二層構造を採用しています。まず、行動検証器がエージェントの実行アクションとポリシーによる推奨アクションの残差を計算し、その不一致をブロックチェーン上に記録します。この検知結果に基づき、トークン経済学的なメカニズムが作動し、悪意あるエージェントからはトークンが没収され、誠実なエージェントには報酬が分配されます。最終的に、各エージェントの保持残高が、オフチェーンでの集中学習時における勾配の重みとして使用され、貢献度に応じた学習への影響力が決定されます。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>マルチエージェント経路探索（MAPF）の実験を用いて、提案手法の有効性を検証しています。評価では、最先端の学習ベースの経路計画器（SCRIMP）をベースラインとして使用し、攻撃者が多数を占める状況下での成功率（SR）と衝突率（CO）を測定しました。実験の結果、BE-CTDEは攻撃下においてSCRIMPを大幅に上回る成功率を示し、衝突率においても、単なる検知のみを行う手法や従来のステーク没収（slashing）を用いる手法と比較して、最大で43%低い衝突率を達成しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本研究の理論的貢献として、アクション依存の補償を考慮した一ラウンドのインセンティブ条件と、有限の期待排除時間を導出しています。これにより、完全な検知が不可能であっても、エージェントを排除するのに十分なメカニズムが構築可能であることを示しています。一方で、本研究の評価はMAPFタスクに限定されており、エッジデバイスの制御タイミングやネットワークのスループットに関する具体的な数値的保証は確立されていません。また、提案手法の有効性は、信頼できるテレメトリ（遠隔測定データ）の供給に依存しています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>IoTの普及により、ドローン群や自動運転車などの協調的な意思決定が必要なアプリケーションが増加しています。これらの環境では、限られたリソースの中で、データ改ざんやプライバシー侵害、敵対的な妨害に対処しながら、いかに信頼性の高い学習を行うかが重要な課題となっています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>マルチエージェント強化学習において、一部のエージェントが意図的に異なる行動をとることで、中央での学習プロセスが歪められ、システム全体のパフォーマンスが低下する問題があります。これは、従来のCTDEフレームワークにおける透明性の欠如と、悪意ある行動に対する経済的なペナルティの欠如に起因します。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>行動検証器による軌跡残差の計算、スマートコントラクトによるトークン決済、および保持残高に基づく学習重みの動的調整という3つの主要コンポーネントで構成されています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>8体のエージェントを用いたグリッド環境でのMAPFタスクにおいて、障害物密度（0%, 15%, 30%）や敵対的エージェントの割合（37.5%, 62.5%）を変化させて評価を行いました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>BE-CTDEは、敵対者が多数を占める過酷な条件下でも、最先端のベースラインよりも高い成功率を維持し、衝突率を大幅に低減させました。</p></section>
+<section class="secsum"><h3>結論</h3><p>BE-CTDEは、ブロックチェーン、行動検証、トークン経済学を統合することで、責任ある協調学習を実現できることを示しました。これは、将来のIoTシステムにおける安全なマルチエージェント学習の基盤となる可能性があります。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>提案手法の性能は、デバイスの制御要件やネットワークの帯域幅に関する詳細な検証は行われておらず、あくまでタスクの成功率に基づいた評価となっています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、分散型環境における強化学習のセキュリティと信頼性を、経済的なインセンティブを通じて解決する新しいアプローチを提示しています。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント強化学習のセキュリティ、ブロックチェーンとAIの統合、および信頼できる分散型学習システムを研究する専門家。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-10
+  </footer>
+</div>
+</body>
+</html>
