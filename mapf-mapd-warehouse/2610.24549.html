@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CARVS: A Congestion-Aware Algorithm for Online Multi-Agent Pickup-and-Delivery in Human-Collaborative Warehouses | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2610.24549.en.html" lang="en">English</a></nav>
+  <h1>CARVS: A Congestion-Aware Algorithm for Online Multi-Agent Pickup-and-Delivery in Human-Collaborative Warehouses</h1>
+<p class="meta">CARVS: 人間との協調が行われる倉庫におけるオンライン多エージェントピックアップ・アンド・デリバリーのための混雑を考慮したアルゴリズム</p>
+  <div class="meta">Chaoran Li, Zeyuan Zhao, Shao Zhang<br>採択先: DAI 2026 (Oral) ・ 2026-10-17 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2610.24549v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2610.24549v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip venue">採択先 DAI 2026 (Oral)</span><span class="chip">公開日 2026-10-17</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">MAPD</span></div>
+  <div class="tldr"><strong>一言で:</strong> 人間との協調により予測不可能な動的障害物が発生する倉庫環境において、リアルタイム性とスケーラビリティを維持しつつ、タスク完了数を最大化する新しい問題設定とアルゴリズムを提案します。</div>
+<section class="qa"><h2>どんなもの？</h2><p>従来の多エージェントピックアップ・アンド・デリバリー（MAPD）は、主にロボット間の衝突回避に焦点を当ててきましたが、人間が介在する倉庫では人間の不確実性が新たな課題となります。人間とのインタラクションは、ロボットが一時的に経路を塞ぐ「動的障害物」を生じさせ、計画の遅延や混雑を引き起こします。本研究は、このような人間との協調（Human Collaboration）を考慮した新しい問題設定であるMAPDwHCを定義します。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本論文の主な貢献は、人間との協調を考慮したMAPDwHC問題の定式化と、それを解決するためのCARVSアルゴリズムの提案です。CARVSは、タスク割り当てと経路計画を分離しつつ、タスクの入れ替え（Swapping）、検証（Validation）、ランダム初期化（Random Initialization）を統合することで、従来のMAPD手法では困難だった大規模・高混雑シナリオでのリアルタイム応答性を実現しました。また、MAPDwHCにおける解の存在可能性に関する理論的証明も行っています。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法であるCARVSは、高レベルのタスク割り当てと低レベルの経路計画の2段階構成をとります。高レベルでは、近傍のタスクを割り当てるGreedy Assignment（GA）をベースとし、そこに3つの改善策を適用します。まず、割り当てられた経路が他のエージェントを完全に塞いでいないかを確認する「検証（Validation）」を行い、次に、混雑を避けるためにタスクを入れ替える「タスク入れ替え（Swapping）」を実施します。最後に、パッキングエリア付近の混雑を緩和するため、アイドル状態のエージェントに対して「ランダム初期化（Random Initialization）」を適用します。これにより、計算コストを抑えつつ、動的な環境変化に適応します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>シミュレーション実験では、10台から100台のロボットを用いた大規模な倉庫環境で評価を行いました。比較対象として、既存のMAPDアルゴリズム（TP/TPTS, MCA/RMCA, TSWAP, MAPD-d）およびMAPFアルゴリズム（LaCAM2等）を使用しています。評価指標として、一定時間内に完了したタスク数、および計画のタイムアウト（スキップ）回数を用いています。結果として、CARVSはエージェント数が増加してもタイムアウトを大幅に減少させ、他の手法を上回るタスク完了数を達成しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>CARVSは、タスク割り当てと経路計画を分離することで、計算爆発を回避しリアルタイム性を確保していますが、これは厳密な最適解を保証するものではありません。また、人間とのインタラクションが極端に多い場合、理論上は有限時間内に解が得られるものの、計算時間が膨大になる可能性があります。今後の課題として、注文の分布をタスク割り当てに組み込むことや、プランニングがタイムアウトした際の「部分的な移動戦略」の開発が挙げられています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>物流の自動化が進む中で、ロボットと人間が同じ空間で作業する協調型倉庫の導入が進んでいます。しかし、人間の動きは予測が難しく、ロボットの経路を遮断するため、従来のロボットのみを対象とした計画アルゴリズムでは、計画の失敗や深刻な混雑が発生してしまいます。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>人間との協調環境では、ロボットが人間と作業中に一時的に経路を塞いでしまう「動的障害物」が発生し、これが他のロボットの経路を塞ぐ原因となります。また、従来のMAPDアルゴリズムは、タスク割り当てと経路計画を同時に最適化しようとするあまり、複雑な環境下では計算時間が爆発的に増加し、リアルタイムな応答ができなくなる問題があります。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>本研究では、人間とのインタラクションによる制約を組み込んだMAPDwHC問題を定式化しています。また、タスク割り当てが解を持つことを保証する理論的枠組み（Theorem 1およびTheorem 3）を提示しています。さらに、計算効率を維持するために、高レベルの割り当てと低レベルの経路計画を分離する階層的アプローチを採用しています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験はPythonで開発されたシミュレータを用い、AMD EPYC 7H12プロセッサ上で実行されました。人間はA*経路に従って移動し、ロボットの2倍の速度で動くものと想定しています。1ステップは1秒に設定され、計画が制限時間内に完了しない場合は「スキップ」として処理されます。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>実験結果は、CARVSが既存のMAPDアルゴリズムよりも多くのタスクを完了できることを示しています。特に、エージェント数が増えるにつれて、従来のアルゴリズムが計画のタイムアウト（スキップ）を頻発させる一方で、CARVSは高いスケーラビリティを維持しました。これは、提案された「検証」と「入れ替え」のメカニズムが、混雑緩和に極めて有効であることを示しています。</p></section>
+<section class="secsum"><h3>結論</h3><p>本論文は、人間との協調を考慮した新しいMAPDの枠組みを提案し、実用的な倉庫環境における課題を解決しました。CARVSは、リアルタイム性とスケーラビリティにおいて優れた性能を示し、人間とロボットが共存する次世代の物流システムにおける強力な基盤技術となることが期待されます。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>タスク割り当てと経路計画を分離しているため、理論的な最適性は保証されていません。また、人間がロボットの動きを完全に予測可能なモデルに基づいているため、極端に予測不可能な動きをする人間への対応にはさらなる研究が必要です。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>物流自動化において、ロボット単体ではなく人間との協調を考慮した計画アルゴリズムは、実社会への導入における極めて重要な要素です。本研究は、その実用的な解決策を提示しています。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェントシステム、ロボット工学、および人間とロボットの協調（HRC）を研究する専門家。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-11
+  </footer>
+</div>
+</body>
+</html>

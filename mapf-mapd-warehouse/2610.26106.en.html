@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A GPU-Resident Pipeline for Multi-Robot 3D Inspection with Limited Perception | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2610.26106.html" lang="ja">日本語</a></nav>
+  <h1>A GPU-Resident Pipeline for Multi-Robot 3D Inspection with Limited Perception</h1>
+
+  <div class="meta">Kryštof Pšenička, Stefan Edelkamp<br>Venue: Unknown ・ 2026-10-19 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2610.26106v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2610.26106v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arXiv.2610.26106" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-important">Influential paper</span><span class="chip venue">Venue Unknown</span><span class="chip">Published 2026-10-19</span><span class="chip keyword-match">Keyword matches 1</span><span class="chip">Citations 0</span><span class="chip">Relevance 1</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper presents a complete, GPU-accelerated pipeline that transforms a 3D triangle mesh and a robot fleet into collision-free 6-DOF inspection trajectories that satisfy coverage requirements while minimizing mission cost.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Autonomous inspection of complex underwater structures, such as ship hulls, wind turbine foundations, and coral reefs, requires visual coverage of surfaces within specific range and field-of-view constraints. Single-robot approaches scale poorly for large structures, necessitating the use of a fleet of autonomous underwater vehicles (AUVs). This work addresses the offline planning problem: generating coordinated trajectories for a fleet to cover a target fraction of a surface while minimizing a weighted objective of makespan and total travel cost.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors contribute an end-to-end GPU-resident pipeline that integrates five core computational stages. Key technical innovations include a GPU batch adaptation of Lien&#x27;s varepsilon-visibility using custom CUDA kernels, a beta-aware per-vehicle tour upper bound for the min-max vehicle routing problem (VRP), and a 4D space-time extension of the parallel-frontier A* algorithm for multi-agent path finding (MAPF). Additionally, the work provides a rigorous audit of collision freedom and waypoint attainment on smoothed trajectories.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The problem is decomposed into five sequential stages to manage its NP-hard nature. First, target points are sampled from the mesh, followed by visibility computation using NVIDIA OptiX for GPU-accelerated ray-casting. Second, a set cover problem is solved to select the optimal viewpoints. Third, a mixed integer program (MIP) solves the VRP with lifted Miller-Tucker-Zemlin subtour elimination. Finally, a priority-based MAPF with continuous-time conflict checking is applied, followed by trajectory smoothing and densification.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The pipeline was evaluated on 14 meshes, including the complex &#x27;Duke of Lancaster&#x27; shipwreck and various TOSCA and Stanford models, with up to 7.2 million faces. Experiments were conducted on an NVIDIA RTX 3090 to measure computational efficiency and optimality gaps. The authors ablate various components, including routing cuts and the parallel-frontier search, and compare the end-to-end results against analytical and LP-relaxation lower bounds.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The proposed formulation is open-loop and relies on perfect geometric knowledge, meaning it does not account for localization errors or map registration inaccuracies. The authors note that a misaligned map or pose error could invalidate the coverage and safety guarantees. Future work is suggested in the areas of active perception, location-routing formulations, and incorporating environmental currents into the planning process.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>3D surface inspection is a fundamental task in marine engineering and archaeology. It can be viewed as a generalization of the 3D watchman route problem and the art gallery problem. Existing literature often focuses on single-robot coverage or online perception-based planning, whereas this work focuses on offline multi-robot coordination.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The goal is to find 6-DOF trajectories for K robots that collectively cover a target fraction of a triangle mesh while minimizing a linear interpolation of makespan (time of last robot completion) and total cost (sum of all robot durations). The problem is NP-hard, involving the combination of set cover, vehicle routing, and multi-agent path finding.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The pipeline utilizes GPU-resident kernels for visibility and sampling to maximize throughput. For the routing stage, the authors implement a beta-aware upper bound and forbidden-pair cuts to strengthen the MIP formulation. The MAPF stage uses a 4D space-time extension of the parallel-frontier A* algorithm to handle continuous-time inter-robot conflicts.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were performed using a variety of meshes to test sensitivity to surface topology and mesh resolution. The study includes ablation studies on sampling strategies, visibility models (comparing ray-casting to varepsilon-visibility), and the effectiveness of routing cuts. The authors also use Isaac Sim to replay trajectories and verify that smoothing does not introduce collisions or missed waypoints.</p></section>
+<section class="secsum"><h3>Results</h3><p>The results demonstrate that curvature-weighted sampling is a robust default. GPU ray-casting is found to be both the fastest and most accurate visibility model. The greedy set cover approach stays within a 1.5-factor of the LP optimum. While MAPF is the primary computational bottleneck, the end-to-end gap against the analytical lower bound remains within a narrow band, and the final trajectories are collision-free and meet all waypoints.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The paper concludes that the GPU-resident pipeline effectively solves the complex multi-robot 3D inspection problem by decomposing it into manageable, GPU-accelerated stages. The approach provides high-quality, collision-free trajectories in a time-efficient manner, making it suitable for pre-mission planning in underwater robotics.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The primary limitation is the assumption of perfect knowledge of the environment and the robot&#x27;s state. The current model does not account for sensor noise, localization uncertainty, or the dynamic nature of underwater currents. Furthermore, the optimization is performed offline, meaning it cannot adapt to unexpected changes during a mission.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work is significant because it provides a complete, scalable, and highly efficient framework for multi-robot coordination in complex 3D environments, leveraging modern GPU hardware to solve a problem that is traditionally computationally prohibitive.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers in multi-robot systems, underwater robotics, computational geometry, and GPU-accelerated optimization.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-11
+  </footer>
+</div>
+</body>
+</html>

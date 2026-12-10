@@ -10229,6 +10229,40 @@
       "url": "http://arxiv.org/abs/2610.20118v1",
       "venue": ""
     },
+    "arxiv:2610.24549": {
+      "added": "2026-12-11",
+      "added_at": "2026-12-11T06:35:22.100929",
+      "arxiv_id": "2610.24549",
+      "authors": [
+        "Chaoran Li",
+        "Zeyuan Zhao",
+        "Shao Zhang"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-10-17",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2610.24549.html",
+      "file_en": "mapf-mapd-warehouse/2610.24549.en.html",
+      "matched_keywords": [
+        "MAPD"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.24549v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "CARVS: A Congestion-Aware Algorithm for Online Multi-Agent Pickup-and-Delivery in Human-Collaborative Warehouses",
+      "title_en": "CARVS: A Congestion-Aware Algorithm for Online Multi-Agent Pickup-and-Delivery in Human-Collaborative Warehouses",
+      "title_ja": "CARVS: 人間との協調が行われる倉庫におけるオンライン多エージェントピックアップ・アンド・デリバリーのための混雑を考慮したアルゴリズム",
+      "tldr": "人間との協調により予測不可能な動的障害物が発生する倉庫環境において、リアルタイム性とスケーラビリティを維持しつつ、タスク完了数を最大化する新しい問題設定とアルゴリズムを提案します。",
+      "tldr_en": "The paper introduces the MAPDwHC problem to account for human unpredictability in warehouses and proposes the CARVS algorithm, which maintains real-time responsiveness and high task completion through congestion-aware task swapping and validation.",
+      "url": "http://arxiv.org/abs/2610.24549v1",
+      "venue": "DAI 2026 (Oral)"
+    },
     "arxiv:2610.25991": {
       "added": "2026-10-21",
       "added_at": "2026-10-21T08:38:17.097288",
@@ -14265,6 +14299,39 @@
       "tldr": "本研究は、コーディングエージェントに調整方策のソースコードそのものを反復的に探索させ、高スループットな生涯マルチエージェント経路探索（LMAPF）アルゴリズムを発見する方法を示す。二つの事例で人手設計の解を上回り、倉庫向け方策については、明示された仮定の下で衝突回避と有限時間の進捗が保証される。",
       "tldr_en": "This paper proposes searching directly over coordination-policy source code with coding agents rather than only hand-designing heuristics or training opaque neural policies. Across two case studies, the workflow produced policies that exceeded strong engineered baselines and, in the warehouse case, came with collision-free and finite-progress guarantees under stated assumptions.",
       "url": "http://arxiv.org/abs/2610.25946v2",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2610.26106": {
+      "added": "2026-12-11",
+      "added_at": "2026-12-11T06:17:39.726202",
+      "arxiv_id": "2610.26106",
+      "authors": [
+        "Kryštof Pšenička",
+        "Stefan Edelkamp"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-10-19",
+      "doi": "10.48550/arXiv.2610.26106",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2610.26106.html",
+      "file_en": "mapf-mapd-warehouse/2610.26106.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.26106v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "A GPU-Resident Pipeline for Multi-Robot 3D Inspection with Limited Perception",
+      "title_en": "A GPU-Resident Pipeline for Multi-Robot 3D Inspection with Limited Perception",
+      "title_ja": "限定的な知覚を持つマルチロボット3D検査のためのGPU常駐型パイプライン",
+      "tldr": "本論文は、三角形メッシュとロボット艦隊から、目標の表面被覆率を達成しつつコストを最小化する6自由度の検査軌道を生成する、GPU加速されたエンドツーエンドのパイプラインを提案しています。",
+      "tldr_en": "This paper presents a complete, GPU-accelerated pipeline that transforms a 3D triangle mesh and a robot fleet into collision-free 6-DOF inspection trajectories that satisfy coverage requirements while minimizing mission cost.",
+      "url": "http://arxiv.org/abs/2610.26106v1",
       "venue": ""
     },
     "doi:10.48550/arxiv.2610.34121": {
