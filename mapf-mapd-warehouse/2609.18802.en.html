@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Routing Multiple Agents Below the Sum of Distances | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2609.18802.html" lang="ja">日本語</a></nav>
+  <h1>Routing Multiple Agents Below the Sum of Distances</h1>
+<p class="meta">Routing Multiple Agents Below the Sum of Distances: A Parameterized Complexity Analysis</p>
+  <div class="meta">Matthias Bentert, Eduard Eiben, Fedor V. Fomin, Petr A. Golovach<br>Venue: Unknown ・ 2026-09-16 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2609.18802v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2609.18802v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">Recent paper</span><span class="chip venue">Venue Unknown</span><span class="chip">Published 2026-09-16</span><span class="chip keyword-match">Keyword matches 1</span><span class="chip">Citations 0</span><span class="chip">Relevance 1</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper establishes that Transient Multiagent Pathfinding (TMPF) is fixed-parameter tractable (FPT) when parameterized by the number of agents and the gap between the sum of shortest paths and the target makespan, providing a near-complete characterization of its parameterized complexity.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>The study focuses on Transient Multiagent Pathfinding (TMPF), a variant of the classical Multi-Agent Pathfinding (MAPF) problem. In TMPF, a set of agents must be routed from designated start vertices to destination vertices in a graph without collisions. The research specifically investigates the problem within the &#x27;above-and-below-guarantee&#x27; paradigm, focusing on the gap between the sum of shortest-path distances (the natural upper bound L) and the target makespan λ.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors provide a comprehensive characterization of the parameterized complexity of TMPF. Their main contribution is proving that TMPF is fixed-parameter tractable (FPT) for the combined parameter k + ζ, where k is the number of agents and ζ = L - λ is the gap. They also establish matching lower bounds, showing that parameterization by k alone or ζ alone (when terminals are not distinct) is W[1]-hard. Furthermore, they identify that if all terminals are distinct, the problem becomes FPT when parameterized solely by ζ. Finally, they rule out the existence of a polynomial kernel for the combined parameter k + ζ.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The methodology relies on the framework of parameterized complexity. The authors analyze the problem using the gap ζ as a parameter, which measures how much better the target makespan is compared to the sequential routing bound. The proof for FPT-ness involves a case analysis of path intersections, utilizing the concept of &#x27;laminar&#x27; paths to bound the search space. To prove hardness, they employ parameterized reductions from the Layered Vertex-Disjoint Shortest Paths problem, demonstrating that certain parameterizations cannot yield efficient algorithms unless certain complexity assumptions are violated.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The validation is performed through rigorous mathematical proofs rather than empirical testing on datasets. The authors validate their complexity claims by establishing both upper bounds (via FPT algorithms) and lower bounds (via W[1]-hardness reductions). They specifically test the boundaries of tractability by examining different parameter settings: k alone, ζ alone, and the combination k + ζ. The results are validated against established complexity classes and the assumption that FPT != W[1] and that polynomial kernels do not always exist for FPT problems.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The discussion highlights that while the combined parameter k + ζ provides tractability, the problem remains difficult under simpler parameterizations. A significant limitation is that the complexity of ζ-parameterization when terminals are not distinct remains a point of hardness. The authors also note that the problem is unlikely to admit a polynomial kernel, suggesting that preprocessing cannot reduce the problem size to a polynomial in the parameters. Future work is suggested in exploring alternative upper bounds, the complexity of ζ-parameterization in the general case, and the problem&#x27;s behavior on restricted graph classes like planar graphs.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Multi-Agent Pathfinding (MAPF) is a fundamental problem in robotics, automated warehouses (e.g., Amazon&#x27;s Kiva system), and traffic management. Standard MAPF objectives include minimizing the makespan or the total distance traveled. As MAPF variants are often NP-hard, researchers seek parameterized versions that can be solved efficiently when certain parameters, such as the number of agents or the distance to an optimal solution, are small.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The core problem is determining whether a set of agents can reach their destinations within a given makespan λ without any collisions. Collisions include two agents occupying the same vertex simultaneously or two agents traversing the same edge in opposite directions. The difficulty arises because the agents&#x27; paths are interdependent; moving one agent to avoid a collision might force another agent into a much longer path, potentially increasing the overall makespan.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>A key technical concept used is the &#x27;laminar&#x27; property of paths. Two paths are laminar if they are vertex-disjoint or if their intersection forms a path that follows the direction of the paths. The authors use this to show that if a solution exists, there exists one where the shortest paths are laminar, which significantly restricts the possible configurations of agent routes. This structural property is essential for the dynamic programming-style approach used in the FPT algorithm.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>As this is a theoretical computer science paper, no numerical experiments or empirical datasets were used. The &#x27;experiments&#x27; consist of mathematical reductions and complexity proofs. The authors demonstrate the hardness of the problem by reducing known W[1]-hard problems to instances of TMPF, thereby establishing the limits of efficient computation for this problem class.</p></section>
+<section class="secsum"><h3>Results</h3><p>The results are summarized as follows: 1) TMPF is FPT when parameterized by k + ζ. 2) TMPF is W[1]-hard when parameterized by k alone. 3) TMPF is W[1]-hard when parameterized by ζ alone if terminals are not distinct. 4) If terminals are distinct, TMPF is FPT when parameterized by ζ alone. 5) TMPF does not admit a polynomial kernel when parameterized by k + ζ (under standard assumptions).</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The paper provides a near-complete characterization of the parameterized complexity landscape of Transient Multiagent Pathfinding. By identifying the exact conditions under which the problem becomes tractable (FPT) or remains hard (W[1]-hard), the authors provide a precise boundary for the efficiency of routing multiple agents below the sum of their shortest path distances.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The study is limited to the &#x27;above-and-below-guarantee&#x27; paradigm and does not address the complexity of the problem when the target makespan is much larger than the sum of distances. Additionally, the paper leaves open the question of the exact complexity of ζ-parameterization in the general case (where terminals may overlap) and the behavior of the problem on specific graph topologies like grids.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work is important for the theoretical understanding of motion planning and scheduling. It provides a rigorous foundation for understanding why certain multi-agent coordination problems are hard and identifies specific scenarios (like distinct terminals or small gaps) where efficient, exact algorithms are guaranteed to exist.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>This paper is recommended for researchers in parameterized complexity, theoretical computer science, and multi-agent pathfinding, as well as engineers working on the theoretical limits of robot coordination and warehouse automation.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-12
+  </footer>
+</div>
+</body>
+</html>

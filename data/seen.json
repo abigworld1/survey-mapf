@@ -10023,6 +10023,41 @@
       "url": "https://arxiv.org/abs/2609.10400",
       "venue": ""
     },
+    "arxiv:2609.18802": {
+      "added": "2026-12-12",
+      "added_at": "2026-12-12T06:33:22.987574",
+      "arxiv_id": "2609.18802",
+      "authors": [
+        "Matthias Bentert",
+        "Eduard Eiben",
+        "Fedor V. Fomin",
+        "Petr A. Golovach"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-09-16",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2609.18802.html",
+      "file_en": "mapf-mapd-warehouse/2609.18802.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.18802v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Routing Multiple Agents Below the Sum of Distances",
+      "title_en": "Routing Multiple Agents Below the Sum of Distances: A Parameterized Complexity Analysis",
+      "title_ja": "距離の総和を下回る複数エージェントの経路計画：パラメータ化計算量における解析",
+      "tldr": "本論文は、エージェントの最短経路距離の総和よりも短い時間（メイクスパン）で全エージェントを目的地に到達させる「Transient Multiagent Pathfinding (TMPF)」問題に対し、エージェント数と目標値との差に基づく新しい計算量特性を明らかにしています。",
+      "tldr_en": "This paper establishes that Transient Multiagent Pathfinding (TMPF) is fixed-parameter tractable (FPT) when parameterized by the number of agents and the gap between the sum of shortest paths and the target makespan, providing a near-complete characterization of its parameterized complexity.",
+      "url": "http://arxiv.org/abs/2609.18802v1",
+      "venue": ""
+    },
     "arxiv:2609.23137": {
       "added": "2026-09-23",
       "added_at": "2026-09-23T08:29:47.523561",
@@ -14150,6 +14185,39 @@
       "title": "Multi-Group Pipe Routing under Permanent Geometric Occupancy: Problem, Benchmark, and Classical Baselines",
       "tldr": "本研究は、配置済みの配管が空間を恒久的に占有し、後続の配管がそれを回避する必要がある三次元の多グループ配管経路計画を定式化する。構成的に実行可能な証人を備えたベンチマークで比較した結果、幾何学的衝突に対して局所的に分岐するCBSが、特に難しいPlaneSlice条件でPBSと優先順位計画を大きく上回った。",
       "url": "https://arxiv.org/abs/2608.28697",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2609.31099": {
+      "added": "2026-12-12",
+      "added_at": "2026-12-12T06:14:02.106087",
+      "arxiv_id": "2609.31099",
+      "authors": [
+        "Hendrik Molter",
+        "Meirav Zehavi"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-09-25",
+      "doi": "10.48550/arXiv.2609.31099",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2609.31099.html",
+      "file_en": "mapf-mapd-warehouse/2609.31099.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.31099v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Collision-free Movement on Grids and Beyond",
+      "title_en": "Collision-free Movement on Grids and Beyond",
+      "title_ja": "グリッドおよびそれ以上のグラフにおける衝突のない移動問題",
+      "tldr": "本論文は、ロボットが衝突を避けながら特定の目標形成（連結性など）を達成するための移動問題を研究し、グラフの構造やパラメータに応じた計算複雑性を明らかにしています。",
+      "tldr_en": "This paper investigates collision-free movement problems on graphs where robots must reach a target formation, such as connectivity, while minimizing total travel distance, establishing its complexity across various graph classes.",
+      "url": "http://arxiv.org/abs/2609.31099v1",
       "venue": ""
     },
     "doi:10.48550/arxiv.2609.35267": {

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Routing Multiple Agents Below the Sum of Distances | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2609.18802.en.html" lang="en">English</a></nav>
+  <h1>Routing Multiple Agents Below the Sum of Distances</h1>
+<p class="meta">距離の総和を下回る複数エージェントの経路計画：パラメータ化計算量における解析</p>
+  <div class="meta">Matthias Bentert, Eduard Eiben, Fedor V. Fomin, Petr A. Golovach<br>採択先: 未取得 ・ 2026-09-16 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2609.18802v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2609.18802v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip">公開日 2026-09-16</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、エージェントの最短経路距離の総和よりも短い時間（メイクスパン）で全エージェントを目的地に到達させる「Transient Multiagent Pathfinding (TMPF)」問題に対し、エージェント数と目標値との差に基づく新しい計算量特性を明らかにしています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）の変種であるTransient Multiagent Pathfinding (TMPF) を対象としています。この問題では、衝突を避けながら、指定された開始地点から目的地まで全エージェントを移動させる必要があります。特に、エージェントを順番に移動させた場合の最短距離の総和 L と、目標とするメイクスパン λ との差 ζ = L - λ に着目し、この値が小さい場合に問題がどのように解けるかを調査しています。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、エージェント数 k と差 ζ の組み合わせによるパラメータ化において、TMPFが固定パラメータ計算可能（FPT）であることを証明したことです。また、エージェント数のみ、あるいは ζ のみのパラメータ化ではW[1]-困難であることを示し、単一パラメータでは解けない境界を明らかにしました。さらに、ターミナル（開始・終了地点）がすべて異なる場合には、ζ のみのパラメータ化でもFPTになるという重要な性質を特定しました。最後に、組み合わせパラメータ k + ζ に対する多項式カーネルの存在の可能性を否定しています。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>研究手法として、パラメータ化計算量の「above-and-below-guarantee（上限と下限の保証）」パラダイムを採用しています。具体的には、最短経路の総和という自然な上界 L と、目標値 λ とのギャップ ζ をパラメータとして定義しました。アルゴリズムの設計においては、経路の「ラミナー（層状）」な性質や、頂点・辺の衝突条件を詳細に解析し、ケース分けを用いた動的計画法的なアプローチを用いてFPT性を証明しています。また、下界の証明には、Layered Vertex-Disjoint Shortest Paths問題からの多項式パラメータ変換を用いた帰着を用いています。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>本論文では、理論的な計算量解析を通じて、TMPFの複雑さの境界を検証しています。検証の結果、エージェント数 k と ζ の両方をパラメータに取ることで、指数関数的な計算時間を回避できることが示されました。また、ターミナルが重複する場合と重複しない場合での計算量の違いを、理論的な証明によって明確に区別しています。実験的な数値データではなく、計算量クラス（FPT, W[1]-hard等）を用いた数学的な検証が行われています。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本研究の限界として、ζ のみのパラメータ化における複雑さが、ターミナルが重複する場合にW[1]-hardであること、および単一のパラメータ ζ だけでは解決できないケースが存在することが挙げられます。また、組み合わせパラメータ k + ζ に対して多項式カーネルが存在しない可能性も示唆されています。今後の課題として、メイクスパンに関する別の組合せ論的な上界の存在、ζ のみのパラメータ化における P/NP-hard の境界の解明、および平面グラフなどの制限されたグラフクラスにおける計算量の検討が挙げられています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント経路計画（MAPF）は、自動倉庫のロボット制御や交通管理、ドローン配送などの実社会のアプリケーションにおいて極めて重要です。標準的なMAPFでは、メイクスパン（最後の到着時間）や総移動距離の最小化が目的となりますが、これらは一般にNP困難な問題です。本論文では、これら既存の指標とは異なる、最短経路の総和からの「乖離」に焦点を当てた新しい視点を提供しています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>TMPF問題の核心は、エージェントが衝突（同じ頂点への同時進入や、逆方向の通過）を避けつつ、いかに効率的に目的地へ到達できるかという点にあります。特に、エージェントを一人ずつ順番に動かした場合の最短距離の合計よりも、全体として短い時間で全員を目的地に送ることができるか、という問いを扱います。この「効率性」の度合いが、計算の難しさにどう影響するかが問題の焦点です。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>主要な技術的ポイントは、経路の「ラミナー（laminar）」な構造の利用です。2つの経路が交差する場合、それらが特定の方向に沿っているか、あるいは逆方向であるかを分類し、それらが最短経路の性質を維持できることを利用して、探索空間を制限しています。また、パラメータ化された帰着（parameterized reduction）を用いて、特定の条件下での困難性を数学的に厳密に証明しています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>本論文は理論計算量に関する研究であるため、具体的なベンチマークデータセットを用いた数値実験は行われていません。代わりに、既存の計算量理論の枠組み（W[1]-hardness, Polynomial Kernel等）を用いて、問題の複雑さの境界を理論的に「実験」しています。これにより、どのような条件下で効率的なアルゴリズムが存在し得るかを数学的に確定させています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>主な結果として、以下の3点が示されました。第一に、パラメータ k + ζ に対してTMPFはFPTであること。第二に、ターミナルがすべて異なる場合に限り、ζ のみのパラメータ化でもFPTになること。第三に、ターミナルが重複する場合や、多項式カーネルの存在については、計算量的な困難性が示されたことです。これにより、TMPFのパラメータ化された複雑さの全体像がほぼ明らかになりました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本研究は、TMPF問題における計算量の境界を、パラメータ k と ζ を用いて精密に描き出しました。エージェント数と目標値の差を組み合わせることで、実用的な計算が可能な領域を特定し、一方で単一のパラメータでは困難な領域を明確にしました。これは、MAPFの新しい変種に対する計算量理論の理解を大きく進展させるものです。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本論文の範囲は、パラメータ化された計算量理論の枠組みに限定されており、実数値を用いた具体的なアルゴリズムの実行時間や、特定のグラフ構造における具体的なパフォーマンスについては言及されていません。また、ζ のみがパラメータである場合の、ターミナルが重複するケースの完全な解明は、今後の課題として残されています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>この研究は、ロボットの衝突回避や物流システムの最適化において、目標とする効率性が「どれくらい高いか」によって、問題の難しさが劇的に変化することを理論的に裏付けています。これは、実世界のスケジューリング問題を解く際のアルゴリズム設計において、どのパラメータに注目すべきかという重要な指針を与えます。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>パラメータ化計算量理論を専門とする研究者、マルチエージェント経路計画（MAPF）の理論的側面に関心のある計算機科学者、およびロボットの衝突回避アルゴリズムの計算限界を研究しているエンジニアに推奨されます。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-12
+  </footer>
+</div>
+</body>
+</html>
