@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Class-Based Heuristic Selection for Solving the Flying Block Puzzle | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2608.27476.en.html" lang="en">English</a></nav>
+  <h1>Class-Based Heuristic Selection for Solving the Flying Block Puzzle</h1>
+<p class="meta">Flying Block Puzzleの解決に向けたクラスベース・ヒューリスティック選択法</p>
+  <div class="meta">Sanyar Ahmadi, Pedram Asadzadeh, Amanj Khorramian<br>採択先: 未取得 ・ 2026-08-20 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2608.27476v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2608.27476v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arXiv.2608.27476" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip">公開日 2026-08-20</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、空間制約の厳しいFlying Block Puzzleに対し、状態空間を幾何学的・運動学的なクラスに分割して最適なヒューリスティックを動的に選択する「Class-Based Heuristic A* (CBHA*)」アルゴリズムを提案し、従来のA*検索を大幅に上回る成功率と効率性を実現しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>物流ロボットのナビゲーションや多エージェント経路計画における「クリアランスとサイズの制約」という課題を、NP完全な空間計画問題である2列のFlying Block Puzzleを通じてモデル化しています。従来の汎用的なヒューリスティックでは、空きスペースが少ない複雑な構成において探索性能が劇的に低下するという問題があります。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、状態空間を7つの相互排他的な運動学的クラスに分割する分類体系の導入、各クラスに対して証明可能な許容性を備えた専用ヒューリスティックの開発、およびf値の停滞を打破するためのクラス条件付きタイブレーク（同値判定）メカニズムの提案です。これにより、空間的な制約を数学的に捉えた効率的な探索が可能になります。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法であるCBHA*は、まず「General Move Constraint（一般移動制約）」を用いて、空きスペースが不足している際の最小移動コストを考慮します。次に、空きスペースの比率と目標ピースの幾何学的形状に基づいて状態を7つのクラスに分類し、各クラスに最適化された一貫性のあるヒューリスティックを適用します。さらに、f値が同じノードが並ぶ「プラトー」状態を回避するため、クラスに応じて「深さ優先」または「垂直距離優先」へと動的に切り替わるタイブレーク戦略を採用しています。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>146のベンチマーク・インスタンスを用い、BFS、Standard A* (SA*)、Depth-Prioritized A* (DPA*)と比較検証を行いました。結果として、CBHA*は93.4%という高い成功率を達成し、SA*の39%やDPA*の64%を大きく上回りました。また、SA*と比較してノード展開数を87.98%削減し、平均有効分岐係数（EBF）を約3に抑えることに成功しています。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本手法は、空間的な制約が強い環境において、クラスごとの適応的なヒューリスティックが極めて有効であることを示しています。一方で、Class Gのように垂直距離が非常に小さい場合には、提案手法が既存のDPA*に劣るケースも確認されています。また、非常に大きなブロックが目標ピースと連動して動く必要がある複雑な構成では、計算リソースの制限により全アルゴリズムが解に到達できない場合があることが示唆されています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>ヒューリスティック探索は、倉庫物流からロボットナビゲーションに至るまで、自律システムの計画立案の根幹をなす技術です。しかし、空間的な制約が強いドメインでは、汎用的なヒューリスティックは構造的な制約を十分に活用できず、探索が爆発的に増大する傾向があります。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>空間計画問題において、ピースの形状や空きスペースの不足といった幾何学的制約が、探索アルゴリズムの効率を著しく低下させる「プラトー（停滞）」現象を引き起こすことが課題となっています。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>状態空間を「空きスペース比率」と「目標ピースの幾何学的形状（I型、L型、コンブ型など）」の組み合わせで7つのクラスに分割し、各クラスに対して一貫性（Consistency）を持つ許容可能なヒューリスティックを導出しています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>7つの運動学的クラスにわたる146のテストケースを使用し、ピースの配置、形状、空きスペースの数を変化させて難易度を制御した実験を行いました。評価指標として、成功率、平均展開ノード数、有効分岐係数（EBF）、平均最大解の深さを用いています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>CBHA*は、SA*と比較してノード展開数を約88%削減し、探索の深さをより目的の解に向かって集中させることに成功しました。これは、クラス特有のヒューリスティックが、探索空間の指数関数的な増大を効果的に抑制していることを示しています。</p></section>
+<section class="secsum"><h3>結論</h3><p>クラス条件付きの適応的ヒューリスティックは、物理的な制約を持つ空間計画において、効率的な探索を実現するための原理的なメカニズムとなり得ることが実証されました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>計算リソースの制限下では、極めて複雑な連動移動を必要とするインスタンスにおいて解を見つけられない場合があります。また、特定の条件下（Class G）では既存手法の方が優れた性能を示すことが確認されています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究の成果は、パズル解法に留まらず、多エージェント経路計画や自動運転車両のナビゲーションなど、物理的な制約が重要な役割を果たす実世界のロボティクス分野への応用が期待されます。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>空間計画アルゴリズム、ロボットナビゲーション、ヒューリスティック探索、および組合せ最適化を研究する専門家。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-13
+  </footer>
+</div>
+</body>
+</html>

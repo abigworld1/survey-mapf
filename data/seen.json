@@ -14131,6 +14131,40 @@
       "url": "http://arxiv.org/abs/2607.17724v1",
       "venue": "arXiv (Cornell University)"
     },
+    "doi:10.48550/arxiv.2608.27476": {
+      "added": "2026-12-13",
+      "added_at": "2026-12-13T06:30:33.116788",
+      "arxiv_id": "2608.27476",
+      "authors": [
+        "Sanyar Ahmadi",
+        "Pedram Asadzadeh",
+        "Amanj Khorramian"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-08-20",
+      "doi": "10.48550/arXiv.2608.27476",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2608.27476.html",
+      "file_en": "mapf-mapd-warehouse/2608.27476.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.27476v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Class-Based Heuristic Selection for Solving the Flying Block Puzzle",
+      "title_en": "Class-Based Heuristic Selection for Solving the Flying Block Puzzle",
+      "title_ja": "Flying Block Puzzleの解決に向けたクラスベース・ヒューリスティック選択法",
+      "tldr": "本論文は、空間制約の厳しいFlying Block Puzzleに対し、状態空間を幾何学的・運動学的なクラスに分割して最適なヒューリスティックを動的に選択する「Class-Based Heuristic A* (CBHA*)」アルゴリズムを提案し、従来のA*検索を大幅に上回る成功率と効率性を実現しています。",
+      "tldr_en": "This paper introduces Class-Based Heuristic A* (CBHA*), an algorithm that partitions the state space of the Flying Block Puzzle into kinematic classes to apply specialized admissible heuristics, significantly outperforming standard A* search in success rate and efficiency.",
+      "url": "http://arxiv.org/abs/2608.27476v1",
+      "venue": ""
+    },
     "doi:10.48550/arxiv.2608.28658": {
       "added": "2026-09-11",
       "added_at": "2026-09-11T06:03:30.649653",
@@ -14185,6 +14219,43 @@
       "title": "Multi-Group Pipe Routing under Permanent Geometric Occupancy: Problem, Benchmark, and Classical Baselines",
       "tldr": "本研究は、配置済みの配管が空間を恒久的に占有し、後続の配管がそれを回避する必要がある三次元の多グループ配管経路計画を定式化する。構成的に実行可能な証人を備えたベンチマークで比較した結果、幾何学的衝突に対して局所的に分岐するCBSが、特に難しいPlaneSlice条件でPBSと優先順位計画を大きく上回った。",
       "url": "https://arxiv.org/abs/2608.28697",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2609.09752": {
+      "added": "2026-12-13",
+      "added_at": "2026-12-13T06:15:33.829759",
+      "arxiv_id": "2609.09752",
+      "authors": [
+        "Yunjie Huang",
+        "Ruizhong Wu",
+        "Mengxuan Zhang",
+        "Frodo Kin Sun Chan",
+        "Yan Nei Law",
+        "Lei Li"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-09-09",
+      "doi": "10.48550/arxiv.2609.09752",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2609.09752.html",
+      "file_en": "mapf-mapd-warehouse/2609.09752.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.09752v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "HiRAD: A Flexible Large-Scale AGV Routing System",
+      "title_en": "HiRAD: A Flexible Large-Scale AGV Routing System",
+      "title_ja": "HiRAD: 柔軟な大規模AGVルーティングシステム",
+      "tldr": "HiRADは、階層型強化学習と非同期意思決定を用いることで、連続空間における大規模なAGV（自動搬送車）フリートのリアルタイムな経路計画を実現するフレームワークです。",
+      "tldr_en": "HiRAD is a hierarchical reinforcement learning framework for continuous-space AGV routing that achieves real-time performance for large-scale fleets through asynchronous decision-making and decoupled velocity control.",
+      "url": "http://arxiv.org/abs/2609.09752v1",
       "venue": ""
     },
     "doi:10.48550/arxiv.2609.31099": {

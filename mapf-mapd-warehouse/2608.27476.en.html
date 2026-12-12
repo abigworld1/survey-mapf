@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Class-Based Heuristic Selection for Solving the Flying Block Puzzle | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2608.27476.html" lang="ja">日本語</a></nav>
+  <h1>Class-Based Heuristic Selection for Solving the Flying Block Puzzle</h1>
+
+  <div class="meta">Sanyar Ahmadi, Pedram Asadzadeh, Amanj Khorramian<br>Venue: Unknown ・ 2026-08-20 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2608.27476v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2608.27476v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arXiv.2608.27476" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">Recent paper</span><span class="chip venue">Venue Unknown</span><span class="chip">Published 2026-08-20</span><span class="chip keyword-match">Keyword matches 1</span><span class="chip">Citations 0</span><span class="chip">Relevance 1</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper introduces Class-Based Heuristic A* (CBHA*), an algorithm that partitions the state space of the Flying Block Puzzle into kinematic classes to apply specialized admissible heuristics, significantly outperforming standard A* search in success rate and efficiency.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>The study addresses the failure of generic heuristics in constrained spatial domains, where structural constraints cause search performance to degrade. The problem is modeled using the two-column Flying Block Puzzle, an NP-complete spatial planning microworld where limited vacant cells force complex sliding sequences, mirroring real-world constraints in warehouse logistics and robotic navigation.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors contribute a novel Class-Based Heuristic A* (CBHA*) algorithm that integrates a General Move Constraint with a formal kinematic taxonomy. This taxonomy partitions the state space into seven mutually exclusive classes, each paired with a provably admissible and consistent heuristic. Additionally, the work introduces a class-conditional tie-breaking mechanism that dynamically switches between depth-priority and vertical-distance ordering to overcome f-value plateaus.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The CBHA* algorithm functions by first calculating a General Heuristic that accounts for minimum displacement costs when vacancies are scarce. It then identifies the current state&#x27;s class based on the vacancy ratio and the geometry of the target piece. Finally, it employs a specialized tie-breaking strategy: for classes A–E, it uses depth-priority to resolve f-value plateaus, while for classes F and G, it prioritizes minimizing vertical distance to provide better guidance.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The algorithm was evaluated against BFS, Standard A* (SA*), and Depth-Prioritized A* (DPA*) using 146 benchmark instances across seven kinematic classes. CBHA* achieved a 93.4% success rate, significantly higher than DPA* (64%), SA* (39%), and BFS (17%). Furthermore, it reduced node expansions by 87.98% compared to SA* and maintained an average effective branching factor (EBF) of approximately 3.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The results demonstrate that class-triggered adaptive heuristics effectively prune search trees by focusing on kinematically relevant trajectories. However, the study notes that in Class G, where vertical distances are small, DPA* can outperform CBHA*. Additionally, extremely complex instances requiring high-level coordination of large blocking pieces may exceed the resource budget of all tested algorithms.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Heuristic search is fundamental to autonomous systems, including warehouse logistics and robotic navigation. However, generic heuristics often fail to exploit the specific structural constraints of spatial domains, leading to catastrophic performance degradation in difficult instances.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>In spatial planning, the presence of obstacles and limited maneuvering space creates &#x27;plateaus&#x27; where the heuristic value remains constant across many states, providing no guidance to the search algorithm and causing exponential growth in the search space.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The core technical innovation is the derivation of class-specific admissible heuristics based on a kinematic taxonomy. This taxonomy uses the combination of vacancy ratio and piece geometry (e.g., I-shaped, L-shaped, or comb-shaped) to ensure that the heuristic remains consistent and informative within each specific spatial regime.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted on 146 instances categorized into seven classes (A–G) based on their kinematic properties. The difficulty of instances was controlled by varying the vertical offset of the goal piece and the number of vacant units. Performance was measured using success rate, average expanded nodes, EBF, and average solution depth.</p></section>
+<section class="secsum"><h3>Results</h3><p>CBHA* demonstrated superior performance by reaching average solution depths of 12, compared to 4–7 for the baseline algorithms, indicating a more focused search. The reduction in node expansions (nearly 88% compared to SA*) confirms that the class-based approach effectively mitigates the exponential complexity inherent in NP-complete spatial reasoning.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The study concludes that class-conditional adaptive heuristics constitute a principled and efficient mechanism for solving complex spatial planning problems, successfully bridging the gap between abstract puzzle solving and physical constraint systems.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The performance of CBHA* is subject to the computational resource budget, which may be insufficient for instances requiring extensive multi-piece coordination. Additionally, the effectiveness of the tie-breaking mechanism is class-dependent, as seen in the performance of Class G.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This research provides a framework for designing more efficient planners for autonomous robots and multi-agent systems operating in cluttered, constrained environments by leveraging the underlying kinematic structure of the workspace.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers in artificial intelligence, motion planning, robotics, and combinatorial optimization.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-13
+  </footer>
+</div>
+</body>
+</html>
