@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Time-dependent Risk-aware distributed Multi-Agent Path Finder based on A* | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2504.19593.en.html" lang="en">English</a></nav>
+  <h1>A Time-dependent Risk-aware distributed Multi-Agent Path Finder based on A*</h1>
+<p class="meta">A*に基づく時間依存型リスク認識型分散型マルチエージェント経路計画法</p>
+  <div class="meta">S Nordström, Y Bai, B Lindqvist, G Nikolakopoulos<br>採択先: 未取得 ・ 2025-04-28 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2504.19593v2" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2504.19593v2" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arXiv.2504.19593" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip">公開日 2025-04-28</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 2</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、動的な障害物や他のエージェントの動きを予測して回避する、リスク認識型の分散型マルチエージェント経路計画アルゴリズム「A*+T」を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）は、共有空間内で複数のエージェントの衝突のない経路を計画することを目的としています。しかし、従来の計画手法は他のエージェントの存在を無視することが多く、衝突の原因となる可能性があります。また、動的な環境において、将来の障害物の位置を考慮しない手法や、集中型制御によって計算コストが増大する手法も、実世界の複雑な環境への適用において課題となっています。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、動的な障害物と他のエージェントの両方を考慮できる分散型アルゴリズム「A*+T」を導入したことです。このアルゴリズムは、エージェントの移動速度に基づいた位置予測と、リスク層（リスクマップ）を組み合わせることで、より安全で通行可能な経路計画を可能にします。また、Gazeboシミュレーションと実機実験の両方を通じて、その実用的な有効性を実証しています。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法であるA*+Tは、標準的なA*アルゴリズムに時間軸の概念とリスクベースのヒューリスティックを統合したものです。エージェントは、他のエージェントや移動物体を、その速度に基づいた軌道予測によって動的な障害物として扱います。また、静的および動的なエンティティの周囲にリスク層を設けることで、グリッドの通行可能性を評価します。計画された経路は、非線形モデル予測制御（NMPC）を用いて、ロボットの速度指令へと変換されます。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>アルゴリズムの評価は、Gazeboシミュレーション環境における5つのシナリオ、および実世界のラボ・廊下環境でのSpotロボットを用いた実験によって行われました。シミュレーションでは、CBS、ECBS、SIPPといった既存のMAPF手法と比較されました。実機実験では、人間のような予測困難な動的障害物に対する回避能力が検証されました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>A*+Tは、複雑な環境においてより安全で通行可能な経路を生成しますが、CBSのような集中型手法と比較して、数学的な最適解を見つける能力には劣る可能性があります。また、安全マージン（膨張係数）を大きくしすぎると、制約のある空間での経路計画に失敗するというトレードオフが確認されました。今後の課題として、非全方位移動ロボットのための運動制約の導入が挙げられています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>ロボット技術の進歩に伴い、DARPA Subterranean Challengeに代表されるような、共有環境における複数エージェントの協調的な動作が重要視されています。動的な環境での効果的なナビゲーションには、移動する物体や人間の存在を考慮できる高度な経路計画が求められます。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>従来のMAPFは、エージェント間の衝突回避に重点を置く一方で、動的な障害物の将来位置を考慮しないものや、集中型制御によって計算コストが増大するものが多く、実世界の動的な環境への適用に課題がありました。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>OctoMapから作成されたグリッドマップ、時間依存のA*探索メカニズム、およびリスク認識型のヒューリスティック関数が用いられています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>Gazeboを用いた3台のロボットによる家屋シミュレーション（時計回り・反時計回りの位置交換）、洞窟環境での大規模シミュレーション、およびSpotロボットによる実機実験が実施されました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>シミュレーションの結果、A*+Tは特定のシナリオにおいてCBSやECBSよりも低いCPUおよびメモリ使用率を示し、複雑な洞窟の交差点において集中型プランナーが困難な状況でも有効な経路を生成できることが示されました。実機実験では、人間のような動的障害物に対する適応性が確認されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>A*+Tは、動的な環境において安全性と実用性を両立させた、実効性の高い分散型マルチエージェント経路計画手法であることが示されました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>最適性の保証が完全ではなく、安全マージンの設定による経路計画の成否というトレードオフが存在します。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>動的な障害物が存在する実世界の複雑な環境において、複数のロボットを安全に協調動作させるための基盤技術となり得ます。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント・ロボティクス、動的環境における経路計画、分散型制御を研究するエンジニアや研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-14
+  </footer>
+</div>
+</body>
+</html>

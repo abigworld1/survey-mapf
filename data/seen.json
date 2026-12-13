@@ -13453,6 +13453,38 @@
       "url": "http://arxiv.org/abs/2410.17160v1",
       "venue": ""
     },
+    "doi:10.48550/arxiv.2412.01277": {
+      "added": "2026-12-14",
+      "added_at": "2026-12-14T06:30:54.867133",
+      "arxiv_id": "2412.01277",
+      "authors": [
+        "Joachim Dunkel"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 6,
+      "date": "2024-12-02",
+      "doi": "10.48550/arXiv.2412.01277",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2412.01277.html",
+      "file_en": "mapf-mapd-warehouse/2412.01277.en.html",
+      "matched_keywords": [
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2412.01277v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Streamlining the Action Dependency Graph Framework: Two Key Enhancements",
+      "title_en": "Streamlining the Action Dependency Graph Framework: Two Key Enhancements",
+      "title_ja": "アクション依存グラフ（ADG）フレームワークの合理化：2つの主要な強化策",
+      "tldr": "本論文は、マルチエージェント経路計画（MAPF）の実行におけるアクション依存グラフ（ADG）フレームワークを改善するため、冗長な待機アクションの削除と、計算量を準線形に削減する「Sparse Candidate Partitioning (SCP)」アルゴリズムの提案により、実行効率と構築速度を大幅に向上させる手法を提案しています。",
+      "tldr_en": "This paper improves the Action Dependency Graph (ADG) framework for MAPF by proving the redundancy of wait actions and introducing the Sparse Candidate Partitioning (SCP) algorithm, which reduces construction complexity to quasi-linear time.",
+      "url": "http://arxiv.org/abs/2412.01277v1",
+      "venue": ""
+    },
     "doi:10.48550/arxiv.2412.04256": {
       "added": "2026-08-26",
       "added_at": "2026-08-26T06:02:44.808754",
@@ -13683,6 +13715,41 @@
       "title": "Anytime Single-Step MAPF Planning with Anytime PIBT",
       "tldr": "高速な単一ステップ解法であるPIBTは、貪欲な性質ゆえに解の質が低く、利用可能な計算時間を使い切れない課題がある。本研究は、PIBTの迅速な初期解生成能力を維持しつつ、与えられた時間内で解を継続的に改善し、最終的に最適解へ収束するAnytime PIBTを提案する。",
       "url": "http://arxiv.org/abs/2504.07841v1",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2504.19593": {
+      "added": "2026-12-14",
+      "added_at": "2026-12-14T06:16:53.068145",
+      "arxiv_id": "2504.19593",
+      "authors": [
+        "S Nordström",
+        "Y Bai",
+        "B Lindqvist",
+        "G Nikolakopoulos"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 2,
+      "date": "2025-04-28",
+      "doi": "10.48550/arXiv.2504.19593",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2504.19593.html",
+      "file_en": "mapf-mapd-warehouse/2504.19593.en.html",
+      "matched_keywords": [
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2504.19593v2",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "A Time-dependent Risk-aware distributed Multi-Agent Path Finder based on A*",
+      "title_en": "A Time-dependent Risk-aware distributed Multi-Agent Path Finder based on A*",
+      "title_ja": "A*に基づく時間依存型リスク認識型分散型マルチエージェント経路計画法",
+      "tldr": "本論文は、動的な障害物や他のエージェントの動きを予測して回避する、リスク認識型の分散型マルチエージェント経路計画アルゴリズム「A*+T」を提案しています。",
+      "tldr_en": "This paper introduces A*+T, a distributed multi-agent path-finding algorithm that incorporates time-dependent risk awareness to navigate around dynamic obstacles and other agents.",
+      "url": "http://arxiv.org/abs/2504.19593v2",
       "venue": ""
     },
     "doi:10.48550/arxiv.2505.07779": {
