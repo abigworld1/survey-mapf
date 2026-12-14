@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ARMS: Automatic Reward Shaping for Sparse-Reward Multi-Agent Reinforcement Learning | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2605.23562.en.html" lang="en">English</a></nav>
+  <h1>ARMS: Automatic Reward Shaping for Sparse-Reward Multi-Agent Reinforcement Learning</h1>
+<p class="meta">ARMS: 疎な報酬を持つマルチエージェント強化学習のための自動報酬形成</p>
+  <div class="meta">Elie Abboud, Oren Gal<br>採択先: 未取得 ・ 2026-05-22 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2605.23562v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2605.23562v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arXiv.2605.23562" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip">公開日 2026-05-22</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span></div>
+  <div class="tldr"><strong>一言で:</strong> ARMSは、軌跡のランキングを用いて疎な環境報酬から密な報酬信号を学習することで、マルチエージェント強化学習における報酬設計の困難さを解決する自己教師ありフレームワークです。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント強化学習（MARL）において、報酬が極めて稀にしか得られない「疎な報酬」の問題は、学習の大きなボトルネックとなります。エージェント間の非定常性や協調行動の必要性により、報酬設計は単一エージェントの場合よりもはるかに繊細です。従来の報酬形成（Reward Shaping）は、最適政策の集合を変化させてしまうリスクがありました。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、ゲーム理論的なナッシュ均衡の不変性に基づいた、MARLのための初の自動報酬形成フレームワークを提案したことです。単一エージェントにおける軌跡ランキングの保証をMARLに直接適用することはできないため、条件付き最善応答（conditional best-response）の推論を通じて方策の不変性を再定式化しました。これにより、特定の条件下で報酬形成がナッシュ均衡の集合を維持することを理論的に示しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>ARMSは、方策学習フェーズと報酬学習フェーズを交互に繰り返すフレームワークです。報酬学習フェーズでは、バッファからサンプリングされた軌跡のペアに対し、元の疎な報酬に基づくランキング（軌跡の順序付け）を用いて、パラメータ化された密な報酬関数を学習します。効率化のため、報酬形成のパラメータは全エージェント間で共有され、各エージェントを代表的な学習者のインスタンスとして扱います。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>実験では、部分観測マルチエージェント経路探索（MAPF）ドメインを用い、POGEMA環境で評価を行いました。ARMSは、報酬の疎性やエージェント数が増加してもサンプリング効率を向上させ、未知の環境（50個の未学習マップ）に対しても高い汎化性能を示すことが確認されました。また、報酬遅延がある設定においても、ベースラインである報酬形成なしや潜在ベースの報酬形成（PBRS）を上回る結果を得ました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>ARMSは、探索が不十分な場合に、限られた探索と結合された方策・報酬のダイナミクスによって振動的な挙動を引き起こすという、MARL特有の失敗モードが存在することが明らかになりました。この問題は、探索量を増やすことで緩和され、学習が安定化します。今後の課題として、観測履歴を考慮できるような時系列モデルの導入が挙げられます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント強化学習（MARL）は、複数のエージェントが同時に意思決定を行い、自身の報酬を最大化することを目指します。しかし、報酬が稀にしか得られない環境では、エージェントがどのように協調すべきかの信号が不足し、学習が停滞します。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>報酬形成は学習を加速させる手段として一般的ですが、MARLにおいては、報酬の変更がエージェントの戦略的構造（ナッシュ均衡）を破壊してしまうリスクがあります。また、単一エージェント向けの報酬形成手法は、マルチエージェント特有の非定常性に対応できません。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>本論文では、全順序等価性（total-order equivalency）の下で、最善応答とナッシュ均衡の集合が維持されるというゲーム理論的な不変性結果を確立しています。これにより、報酬関数を置き換えても、エージェントが到達すべき均衡状態が変わらないことが保証されます。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験は、グラフ上の頂点を移動して目標に到達する「Lifelong Path-finding」タスクで行われました。評価指標として、サンプリング効率、累積報酬、タスク完了頻度、および未知のマップへの汎化性能が用いられました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>ARMSは、報酬がより疎になった場合やエージェント数が増えた場合でも、サンプリング効率を大幅に改善しました。また、学習された報酬は、目標へ直接向かう動きや他エージェントの回避を促すような、意味のある密な信号を生成しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>ARMSは、既存のMARLアルゴリズムにシームレスに統合可能な、理論的裏付けのある自動報酬形成手法です。疎な報酬環境下での学習効率と汎化性能を同時に向上させることに成功しました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>現在の実装では、報酬形成関数は各タイムステップの局所的な観測と行動のみに基づいています。そのため、時間的な依存関係を捉えるには、エージェントの履歴を考慮する仕組みが必要です。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、報酬設計という職人芸的なプロセスを自動化し、理論的な保証を持ってMARLの学習効率を向上させる道を開いた点で重要です。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>疎な報酬環境でのマルチエージェント学習に取り組む研究者や、報酬設計の自動化に関心のある強化学習エンジニアに推奨されます。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-15
+  </footer>
+</div>
+</body>
+</html>

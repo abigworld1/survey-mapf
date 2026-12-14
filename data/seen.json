@@ -10725,6 +10725,44 @@
       "url": "http://arxiv.org/abs/2612.12689v1",
       "venue": ""
     },
+    "arxiv:2612.17781": {
+      "added": "2026-12-15",
+      "added_at": "2026-12-15T06:14:49.647890",
+      "arxiv_id": "2612.17781",
+      "authors": [
+        "Mathis Le Bail",
+        "Clément Elliker",
+        "Alexi Canesse",
+        "Arthur Godet",
+        "Jesse Read",
+        "Sonia Vanier"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-10",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.17781.html",
+      "file_en": "mapf-mapd-warehouse/2612.17781.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "Lifelong Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.17781v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 2,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "On Action-Component Subset Ratios in PPO for Factored Action Spaces",
+      "title_en": "On Action-Component Subset Ratios in PPO for Factored Action Spaces",
+      "title_ja": "因子分解された行動空間におけるPPOの行動コンポーネント部分集合比率に関する研究",
+      "tldr": "因子分解された行動空間におけるPPOの重要度比率の選択が、最適化対象となる混合方策の性質と、展開される結合方策との間の乖離にどのように影響するかを解明し、新しい重み付け手法を提案しています。",
+      "tldr_en": "This paper demonstrates that subset-ratio PPO objectives optimize a mixture of hybrid policies and proposes Mixture-Transfer Weighting (MTW) to mitigate the divergence between this mixture and the deployed joint policy.",
+      "url": "http://arxiv.org/abs/2612.17781v1",
+      "venue": "AAAI-27 Main Track 2026"
+    },
     "doi:10.1007/978-3-031-68416-6_18": {
       "added": "2026-10-13",
       "added_at": "2026-10-13T11:26:08.148914",
@@ -14162,6 +14200,39 @@
       "title": "CAHC:A General Conflict-Aware Heuristic Caching Framework for Multi-Agent Path Finding",
       "tldr": "制約ベースのマルチエージェント経路探索において、制約が探索空間を変化させるために従来の「状態のみ」をキーとするキャッシュでは不正確な値を返す問題を、状態と関連制約のペアを管理する汎用フレームワークCAHCによって解決する。これにより、解の最適性を維持したまま計算時間を大幅に削減し、従来タイムアウトしていた問題の解決も可能にする。",
       "url": "http://arxiv.org/abs/2512.12243v2",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2605.23562": {
+      "added": "2026-12-15",
+      "added_at": "2026-12-15T06:28:45.656866",
+      "arxiv_id": "2605.23562",
+      "authors": [
+        "Elie Abboud",
+        "Oren Gal"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-05-22",
+      "doi": "10.48550/arXiv.2605.23562",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2605.23562.html",
+      "file_en": "mapf-mapd-warehouse/2605.23562.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2605.23562v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "ARMS: Automatic Reward Shaping for Sparse-Reward Multi-Agent Reinforcement Learning",
+      "title_en": "ARMS: Automatic Reward Shaping for Sparse-Reward Multi-Agent Reinforcement Learning",
+      "title_ja": "ARMS: 疎な報酬を持つマルチエージェント強化学習のための自動報酬形成",
+      "tldr": "ARMSは、軌跡のランキングを用いて疎な環境報酬から密な報酬信号を学習することで、マルチエージェント強化学習における報酬設計の困難さを解決する自己教師ありフレームワークです。",
+      "tldr_en": "ARMS is a self-supervised reward shaping framework for MARL that learns dense shaping signals from sparse environmental rewards through trajectory ranking, preserving Nash equilibria.",
+      "url": "http://arxiv.org/abs/2605.23562v1",
       "venue": ""
     },
     "doi:10.48550/arxiv.2607.17724": {
