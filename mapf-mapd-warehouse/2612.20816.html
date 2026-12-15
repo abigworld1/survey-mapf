@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Budgeted Guidance Refresh Control: A Paired Throughput--Call Study in Lifelong Multi-Agent Path Finding | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2612.20816.en.html" lang="en">English</a></nav>
+  <h1>Budgeted Guidance Refresh Control: A Paired Throughput--Call Study in Lifelong Multi-Agent Path Finding</h1>
+<p class="meta">予算制約付きガイダンス更新制御：Lifelong MAPFにおけるスループットとコール数のペア比較研究</p>
+  <div class="meta">Xiaoxiao Ma, Quan Fang, Xiankun Jiang<br>採択先: oral presentation at DAI 2026 ・ 2026-12-13 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.20816v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2612.20816v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1145/3872292.3872296" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip venue">採択先 oral presentation at DAI 2026</span><span class="chip">公開日 2026-12-13</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 8</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">Lifelong Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、Lifelong Multi-Agent Path Finding (LMAPF) において、計算リソース（生成器へのコール数）を節約しつつ環境変化に適応するためのガイダンス更新タイミングの制御問題を研究し、提案手法CARRが低コストで効率的な動作点を提供することを示しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>Lifelong Multi-Agent Path Finding (LMAPF) において、ロボット群が継続的な目標を達成するために共有される「グローバルガイダンス」の更新タイミングが、適応性と計算コストのトレードオフを生むという問題を取り上げています。既存のシステムでは、更新頻度が固定されていることが多く、需要が安定している場合に無駄な計算リソースを消費したり、逆に負荷が急変した際に古い情報に基づいた非効率な経路選択を招いたりする課題があります。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の貢献は、ガイダンスの更新タイミングを独立した「ライフサイクル制御問題」として定式化したことです。提案手法であるContext-Aware Refresh and Recall (CARR) は、学習済みの生成器やプランナーを再学習することなく、オンラインの信号のみを用いて「現在のガイダンスの維持」「キャッシュされたバージョンの呼び出し」「新規生成」のいずれかを選択する制御ルールを提供します。これにより、スループットを維持しつつ、計算コスト（生成器へのコール数）を大幅に削減できることを示しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法CARRは、需要の変化、コンテキストの類似性、ガイダンスの経過時間、およびルート採用率という4つのオンライン信号に基づき、更新アクションを決定するルールベースのコントローラーです。実験では、CNNを用いたガイダンス生成器とGPIBTプランナーを固定（frozen）したバックボーンを使用し、更新制御の効果のみを分離して検証しています。評価には、定常的および非定常的な倉庫ワークロードに対し、3,840回の実行からなる大規模なペア比較実験を用い、スループットとコール数のトレードオフを分析しました。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>8つの更新ポリシーを、定常・急変・周期的なタスクストリームを用いて評価しました。実験の結果、CARRは基準となる26回更新ポリシー（Exact-B25）と比較して、コール数を約79%削減することに成功しました。一方で、スループットに関してはExact-B25が0.80%の優位性を保っており、事前に設定された1%の非劣性基準は満たされませんでした。しかし、CARRは低コストな5つの比較対象をすべて上回り、スループットとコール数の間で非劣なパレート最適解（operating point）を形成することを示しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本研究の限界として、評価が特定のバックボーン（CNN+GPIBT）に限定されており、他のモデルへの汎用性は確立されていません。また、急激なワークロードの変化や高密度なエージェント環境では、より強力な検知メカニズムや大きな予算が必要になる可能性が示唆されています。CARRはスループットを完全に維持する手法ではなく、計算リソースに制約がある状況下で、スループットのわずかな低下と引き換えに大幅なコスト削減を実現する「リソース認識型」の制御手法であると結論付けています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>LMAPFは、自動倉庫などの環境で、衝突を避けながら継続的に到着する目標を処理するロボット群の調整を目的としています。効率的な経路選択のために、交通状況やタスク分布に基づいた「グローバルガイダンス」が利用されますが、その更新コストと鮮度の管理が実用上の重要な課題となります。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>ガイダンスの更新頻度が固定されている場合、需要が安定しているときには不要な計算（コール）が発生し、需要が変化したときには古いガイダンスが原因でスループットが低下するという、適応性とコストのジレンマが存在します。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>CARRは、過去のタスク分布に基づく「放出された目標のヒストグラム」と「現在のタスク分布」の差分から変化信号を算出します。また、過去のガイダンスをキャッシュして再利用する「Recall（呼び出し）」メカニズムを導入し、新規生成の代替として機能させます。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>2つのマップ（narrow, regular）と2つのエージェント密度（0.20, 0.35）の計4つのシナリオにおいて、定常、急変、周期的なワークロードを用いて検証を行いました。40個の独立したルートクラスターを用いた3,840回の実行により、統計的な信頼性を確保しています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>CARRはExact-B25に対し、コール数を5.46回（79.01%減）に抑えつつ、スループットの低下を最小限に留めました。Recall機能は、スループットを向上させるのではなく、主に新規生成の回数を減らす役割を果たしていることが判明しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>ガイダンスの更新タイミングは、LMAPFにおける独立したシステム設計の次元です。CARRは、計算リソースに制約がある環境において、スループットをわずかに犠牲にしつつ大幅なコスト削減を可能にする、実用的な低コスト代替案を提供します。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>評価されたワークロードやバックボーンに依存しており、あらゆるシナリオでスループットを維持できるわけではありません。また、パラメータの最適性や広範な堅牢性については、本実験の範囲内では完全には証明されていません。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>計算リソース（APIコール数や電力消費など）が重要な制約となる実世界のロボット運用において、本研究の制御戦略は極めて重要な示唆を与えます。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>計算コストと適応性のトレードオフを考慮する必要がある、大規模なマルチエージェント・ロボットシステムの設計者や、リソース制約下での学習済みモデルの運用を検討している研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-16
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Budgeted Guidance Refresh Control: A Paired Throughput--Call Study in Lifelong Multi-Agent Path Finding | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2612.20816.html" lang="ja">日本語</a></nav>
+  <h1>Budgeted Guidance Refresh Control: A Paired Throughput--Call Study in Lifelong Multi-Agent Path Finding</h1>
+<p class="meta">Budgeted Guidance Refresh Control: A Paired Throughput–Call Study in Lifelong Multi-Agent Path Finding</p>
+  <div class="meta">Xiaoxiao Ma, Quan Fang, Xiankun Jiang<br>Venue: oral presentation at DAI 2026 ・ 2026-12-13 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.20816v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2612.20816v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1145/3872292.3872296" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-important">Influential paper</span><span class="chip venue">Venue oral presentation at DAI 2026</span><span class="chip">Published 2026-12-13</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 0</span><span class="chip">Relevance 8</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">Lifelong Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper introduces CARR, a resource-aware controller for updating learned guidance in Lifelong MAPF, demonstrating that it can significantly reduce computational calls while maintaining high throughput.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>In Lifelong Multi-Agent Path Finding (LMAPF), robot fleets must serve a continuous stream of goals while maintaining high throughput. Learned global guidance is often used to coordinate these agents, but existing systems typically update this guidance at fixed intervals. This creates a dilemma: frequent updates waste computational resources (generator calls) when demand is stable, while infrequent updates leave guidance stale when workloads shift, leading to congestion.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors formulate guidance refresh timing as an independent lifecycle-control problem, treating the number of generator calls as a resource budget. They propose Context-Aware Refresh and Recall (CARR), a rule-based controller that decides whether to retain current guidance, recall a cached version, or generate a new one using only online signals. This approach allows for significant reduction in computational costs without requiring the retraining of the underlying guidance generator or planner.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>CARR uses four online signals—demand change (via goal distribution histograms), context similarity, guidance age, and route adoption—to make decisions. The study employs a fixed-backbone setup, meaning the CNN guidance generator and the GPIBT planner are frozen and not updated during the experiment. This isolation ensures that the observed performance gains or losses are strictly due to the refresh control policy rather than changes in the underlying models.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The researchers conducted 3,840 paired runs across four scenarios (two map types and two agent densities) under stationary, abrupt, and recurrent workloads. They compared CARR against eight different policies, including a 26-call periodic reference (Exact-B25). The results show that CARR reduces generator calls by approximately 79% compared to Exact-B25 while maintaining a throughput that is nearly equivalent, though it does not strictly meet a 1% non-inferiority threshold.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The study finds that while CARR is highly efficient, it is a resource-aware alternative rather than a throughput-equivalent replacement, as it shows a measurable throughput deficit in some cases. The &#x27;Recall&#x27; mechanism primarily serves to substitute for fresh generations to save costs rather than to boost throughput. The findings are limited to the specific CNN+GPIBT backbone and the evaluated warehouse-style workloads, suggesting that future work should explore adaptive refresh across different model architectures.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>LMAPF is a critical problem for automated warehouses where hundreds of robots must move without collision. Global guidance, such as direction maps or learned tensors, helps reduce congestion by shaping agent routes, but managing the cost of updating these signals is a major operational challenge.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The core problem is the trade-off between adaptability and recomputation cost. Fixed-interval updates are suboptimal because they cannot react to the non-stationary nature of real-world task distributions, leading to either wasted computation or stale, inefficient guidance.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>CARR utilizes a causal change signal derived from the normalized difference between the current task distribution and a reference window. It operates as a non-anticipatory controller, meaning it makes decisions based only on information available at the current timestep, making it suitable for real-time deployment.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>The evaluation uses a large-scale confirmatory study with 40 independent root clusters to ensure statistical robustness. The experiments cover various agent densities and map complexities to test the policy&#x27;s resilience to different traffic conditions.</p></section>
+<section class="secsum"><h3>Results</h3><p>CARR achieves a non-dominated operating point on the throughput-call frontier. It significantly outperforms all five low-call comparator policies and reduces the average number of calls from 26 (in Exact-B25) to 5.46, representing a 79.01% reduction in resource usage.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The study concludes that guidance refresh timing is a distinct dimension of system design in LMAPF. CARR provides an auditable, low-cost alternative for systems operating under strict computational budgets, offering a way to balance throughput and resource consumption effectively.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The primary limitation is that the 1% non-inferiority objective for throughput was not established, meaning CARR may result in slightly lower throughput than periodic updates. Additionally, the results are specific to the tested backbone and do not guarantee global optimality across all possible LMAPF systems.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work is important for the practical deployment of large-scale multi-agent systems where the cost of calling expensive generative models (like large neural networks) must be managed alongside the need for real-time adaptability.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent coordination, system designers of automated warehouse fleets, and anyone interested in the intersection of reinforcement learning and resource-constrained control.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-16
+  </footer>
+</div>
+</body>
+</html>

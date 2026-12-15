@@ -10763,6 +10763,43 @@
       "url": "http://arxiv.org/abs/2612.17781v1",
       "venue": "AAAI-27 Main Track 2026"
     },
+    "arxiv:2612.20811": {
+      "added": "2026-12-16",
+      "added_at": "2026-12-16T06:33:02.431934",
+      "arxiv_id": "2612.20811",
+      "authors": [
+        "Artem Pshenitsyn",
+        "Anton Andreychuk",
+        "Konstantin Yakovlev",
+        "Aleksandr Panov",
+        "Alexey Skrynnik"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-13",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.20811.html",
+      "file_en": "mapf-mapd-warehouse/2612.20811.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.20811v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Learning Where to Learn: Scenario Evolution for Multi-Agent Pathfinding",
+      "title_en": "Learning Where to Learn: Scenario Evolution for Multi-Agent Pathfinding",
+      "title_ja": "学習すべき場所を学習する：マルチエージェント経路計画のためのシナリオ進化",
+      "tldr": "Evo-MAPFは、LLMを用いた進化計算フレームワークにより、マルチエージェント経路計画（MAPF）の学習に最適なシナリオを自動生成し、学習済みモデルの性能を大幅に向上させる手法を提案します。",
+      "tldr_en": "Evo-MAPF is an LLM-guided evolutionary framework that discovers optimal training scenarios for Multi-Agent Pathfinding (MAPF) by evolving procedural generators, significantly enhancing policy generalization and success rates.",
+      "url": "http://arxiv.org/abs/2612.20811v1",
+      "venue": ""
+    },
     "doi:10.1007/978-3-031-68416-6_18": {
       "added": "2026-10-13",
       "added_at": "2026-10-13T11:26:08.148914",
@@ -11718,6 +11755,41 @@
       "tldr_en": "This paper proposes a novel framework for large-scale multi-robot coverage path planning (MCPP) on grids, capable of handling incomplete grid structures, non-uniform costs, and inter-robot conflicts.",
       "url": "http://arxiv.org/abs/2411.01707v3",
       "venue": "IEEE Transactions on Robotics, vol. 41, pp. 3348-3367, 2025"
+    },
+    "doi:10.1145/3872292.3872296": {
+      "added": "2026-12-16",
+      "added_at": "2026-12-16T06:17:35.587339",
+      "arxiv_id": "2612.20816",
+      "authors": [
+        "Xiaoxiao Ma",
+        "Quan Fang",
+        "Xiankun Jiang"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-13",
+      "doi": "10.1145/3872292.3872296",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.20816.html",
+      "file_en": "mapf-mapd-warehouse/2612.20816.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "Lifelong Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.20816v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 8,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Budgeted Guidance Refresh Control: A Paired Throughput--Call Study in Lifelong Multi-Agent Path Finding",
+      "title_en": "Budgeted Guidance Refresh Control: A Paired Throughput–Call Study in Lifelong Multi-Agent Path Finding",
+      "title_ja": "予算制約付きガイダンス更新制御：Lifelong MAPFにおけるスループットとコール数のペア比較研究",
+      "tldr": "本論文は、Lifelong Multi-Agent Path Finding (LMAPF) において、計算リソース（生成器へのコール数）を節約しつつ環境変化に適応するためのガイダンス更新タイミングの制御問題を研究し、提案手法CARRが低コストで効率的な動作点を提供することを示しています。",
+      "tldr_en": "This paper introduces CARR, a resource-aware controller for updating learned guidance in Lifelong MAPF, demonstrating that it can significantly reduce computational calls while maintaining high throughput.",
+      "url": "http://arxiv.org/abs/2612.20816v1",
+      "venue": "oral presentation at DAI 2026"
     },
     "doi:10.1609/aaai.v35i13.17341": {
       "added": "2026-08-31",
