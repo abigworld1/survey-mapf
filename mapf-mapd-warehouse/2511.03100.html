@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scaling Multi-Agent Environment Co-Design with Diffusion Models | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2511.03100.en.html" lang="en">English</a></nav>
+  <h1>Scaling Multi-Agent Environment Co-Design with Diffusion Models</h1>
+<p class="meta">拡散モデルを用いたマルチエージェント環境共同設計のスケールアップ</p>
+  <div class="meta">Hao Xiang Li, Michael Amir, Amanda Prorok<br>採択先: 未取得 ・ 2025-11-05 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2511.03100v2" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2511.03100v2" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.48550/arXiv.2511.03100" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip">公開日 2025-11-05</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 5</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span></div>
+  <div class="tldr"><strong>一言で:</strong> DiCoDeは、拡散モデルと投影ユニバーサルガイダンス（PUG）を用いることで、高次元な設計空間においても制約を遵守しながら、エージェントの政策と環境構成をサンプル効率良く最適化する新しい共同設計フレームワークです。</div>
+<section class="qa"><h2>どんなもの？</h2><p>エージェントの政策と環境構成を同時に最適化する「エージェント・環境共同設計（co-design）」は、倉庫物流や風力発電管理などの分野で重要視されています。しかし、従来の共同設計手法は、環境設計空間が高次元になると計算量が爆発し、最適化の過程でターゲットが変化することによるサンプル非効率性の問題に直面していました。また、従来のガウス分布を用いた手法では、障害物の配置といった複雑な構造や制約を表現することが困難でした。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究は、共同設計を実用的な設定へと押し上げるためのスケーラブルでサンプル効率の高いフレームワーク「DiCoDe」を提案します。主な貢献として、報酬を最大化する環境分布を探索しつつ、障害物間の距離などのハードな制約を遵守できる「投影ユニバーサルガイダンス（PUG）」を導入した点が挙げられます。また、強化学習のクリティックから知識を共有する「クリティック蒸留」メカニズムを開発し、進化するエージェント政策に対して拡散モデルが適応できるようにしました。これにより、従来のガウス混合モデル等と比較して、高次元なドメインにおいても優れた性能を実現しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>DiCoDeは、まず有効な環境の集合である一様分布上で拡散モデルを事前学習します。メインの学習ループでは、環境のサンプリング、ロールアウトの実行、エージェント政策または環境クリティックのパラメータ更新を交互に行います。環境のサンプリングには、報酬を最大化する分布を導出するために、環境リターンを近似する環境クリティックを用いた逆拡散プロセスを利用します。ここで、PUGを適用することで、生成される環境が物理的な制約を満たすように制御します。さらに、クリティック蒸留を用いることで、エージェントの政策変化に伴う知識の共有を可能にし、学習の安定化を図っています。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>提案手法は、倉庫自動化（D-RWARE）、風力発電最適化（WFCRL）、マルチエージェント経路探索（VMAS）の3つの困難なベンチマークで検証されました。実験では、既存の最先端手法（SOTA）と比較して、倉庫設定において報酬が39%向上し、シミュレーションサンプル数が66%削減されるという結果が得られました。また、複数のアブレーション研究により、PUGやクリティック蒸留の各コンポーネントが性能向上に寄与していることが示されました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本研究は、高次元な環境設計において拡散モデルが強力な表現能力を持つことを示しました。しかし、本手法は理論的な収束保証を提供しているわけではありません。また、現在は一様分布を事前分布として使用していますが、既存の専門家による設計データを活用した基盤モデルを組み込むことで、さらなる改善の可能性があります。今後は、多目的最適化の枠組みにおける教師なし環境設計の統合や、共同設計の収束に関する理論的な検討が期待されます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>エージェントの性能は、そのエージェントが置かれた環境に根本的に依存しています。現実世界のエンジニアは、ロボットの配送ポリシーと棚の配置を調整したり、エネルギー回収を最大化するために風力タービンの配置を戦略的に決定したりするなど、政策と環境を協調させる機会を多く持っています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>従来の共同設計手法には、主に2つの課題があります。第一に、50個の障害物をグリッド上に配置する場合のような高次元な設計空間において、ガウス分布などの単純な分布では複雑な環境構造を捉えきれないことです。第二に、最適化の過程でエージェントの政策が変化し続けるため、環境生成のターゲットが常に移動してしまい、学習が非効率になることです。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>技術的な核心は、拡散モデルの逆拡散プロセスに環境クリティックのスコア関数を組み込むことにあります。これにより、報酬を最大化する環境の分布を効率的にサンプリングできます。また、投影ユニバーサルガイダンス（PUG）により、生成プロセス中に制約条件を数学的に強制することが可能になりました。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験は、9つのランダムシードを用いて、平均エピソード報酬を指標として実施されました。比較対象として、政策勾配を用いたRL手法、固定環境、ドメインランダム化（DR）、および提案手法の各コンポーネントを削除したアブレーションモデルが用いられました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>DiCoDeは、すべての評価シナリオにおいて、既存のSOTA手法およびco-designを行わない設定（Fixed）を上回る報酬を達成しました。特に、生成された環境が、実現可能な設計空間の境界に近い、より高度な構造を持つことが確認されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>DiCoDeは、マルチエージェント環境共同設計における新たな標準を確立しました。拡散モデルを活用することで、これまで困難であった高次元かつ制約のある環境設計において、高いサンプル効率と優れた性能を両立させました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本論文では、共同設計の収束に関する理論的な保証は提供されていません。また、現在のフレームワークは事前分布として一様分布を使用しており、より情報量の多い事前知識の活用については今後の課題として残されています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、倉庫物流やエネルギー管理といった実社会の複雑なシステムにおいて、エージェントと環境を同時に最適化するための強力な基盤技術を提供します。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント強化学習、環境設計、拡散モデル、およびロボティクス分野の研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-17
+  </footer>
+</div>
+</body>
+</html>

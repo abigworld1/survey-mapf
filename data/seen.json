@@ -10800,6 +10800,42 @@
       "url": "http://arxiv.org/abs/2612.20811v1",
       "venue": ""
     },
+    "arxiv:2612.24166": {
+      "added": "2026-12-17",
+      "added_at": "2026-12-17T06:15:45.796486",
+      "arxiv_id": "2612.24166",
+      "authors": [
+        "Roi Yehoshua",
+        "Ariel Felner",
+        "Roni Stern"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-15",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.24166.html",
+      "file_en": "mapf-mapd-warehouse/2612.24166.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "Multi-Agent Pathfinding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.24166v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Complete Conflict-Based Search for Multi-Agent Path Finding",
+      "title_en": "Complete Conflict-Based Search for Multi-Agent Path Finding",
+      "title_ja": "マルチエージェント経路計画における完全なConflict-Based Search",
+      "tldr": "CBS*は、従来のCBSが抱えていた「解が存在しない場合に停止しない」という不完全性を解決し、最適性を維持したまますべてのインスタンスで停止を保証する新しいアルゴリズムです。",
+      "tldr_en": "CBS* is a complete and optimal extension of Conflict-Based Search that detects unsolvable MAPF instances by merging interacting agents into meta-agents.",
+      "url": "http://arxiv.org/abs/2612.24166v1",
+      "venue": ""
+    },
     "doi:10.1007/978-3-031-68416-6_18": {
       "added": "2026-10-13",
       "added_at": "2026-10-13T11:26:08.148914",
@@ -14143,6 +14179,40 @@
       "title": "Multi-Objective Multi-Agent Path Finding with Lexicographic Cost Preferences",
       "tldr": "優先順位（辞書式順序）が定義された多目的マルチエージェント経路探索において、パレート境界の算出や重み付けを介さず、優先度の高い目的から順に直接最適化を行うLexicographic Conflict-Based Search (LCBS) を提案する。これにより、目的関数の数が増大しても高い成功率とスケーラビリティを実現する。",
       "url": "http://arxiv.org/abs/2510.07276v2",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2511.03100": {
+      "added": "2026-12-17",
+      "added_at": "2026-12-17T06:32:00.228778",
+      "arxiv_id": "2511.03100",
+      "authors": [
+        "Hao Xiang Li",
+        "Michael Amir",
+        "Amanda Prorok"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 5,
+      "date": "2025-11-05",
+      "doi": "10.48550/arXiv.2511.03100",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2511.03100.html",
+      "file_en": "mapf-mapd-warehouse/2511.03100.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2511.03100v2",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Scaling Multi-Agent Environment Co-Design with Diffusion Models",
+      "title_en": "Scaling Multi-Agent Environment Co-Design with Diffusion Models",
+      "title_ja": "拡散モデルを用いたマルチエージェント環境共同設計のスケールアップ",
+      "tldr": "DiCoDeは、拡散モデルと投影ユニバーサルガイダンス（PUG）を用いることで、高次元な設計空間においても制約を遵守しながら、エージェントの政策と環境構成をサンプル効率良く最適化する新しい共同設計フレームワークです。",
+      "tldr_en": "DiCoDe is a scalable and sample-efficient framework that leverages diffusion models and Projected Universal Guidance (PUG) to jointly optimize agent policies and environment configurations while satisfying hard constraints.",
+      "url": "http://arxiv.org/abs/2511.03100v2",
       "venue": ""
     },
     "doi:10.48550/arxiv.2511.13961": {

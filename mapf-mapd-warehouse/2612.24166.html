@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Complete Conflict-Based Search for Multi-Agent Path Finding | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2612.24166.en.html" lang="en">English</a></nav>
+  <h1>Complete Conflict-Based Search for Multi-Agent Path Finding</h1>
+<p class="meta">マルチエージェント経路計画における完全なConflict-Based Search</p>
+  <div class="meta">Roi Yehoshua, Ariel Felner, Roni Stern<br>採択先: 未取得 ・ 2026-12-15 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.24166v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2612.24166v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip">公開日 2026-12-15</span><span class="chip keyword-match">キーワード一致 3</span><span class="chip">被引用 0</span><span class="chip">関連度 5</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">Multi-Agent Pathfinding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> CBS*は、従来のCBSが抱えていた「解が存在しない場合に停止しない」という不完全性を解決し、最適性を維持したまますべてのインスタンスで停止を保証する新しいアルゴリズムです。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）において、エージェント間の衝突を回避する経路を見つける問題は、倉庫自動化や自動運転などの分野で重要です。既存の代表的なアルゴリズムであるConflict-Based Search (CBS) は、最適解を見つける能力には優れていますが、解が存在しない（unsolvable）問題に対して、同じ衝突を繰り返し検討し続け、無限に計算を続けてしまう「不完全性」という課題がありました。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本論文は、CBSの不完全性を克服する新しいアルゴリズム「CBS*」を提案しています。CBS*は、エージェント間の持続的な相互作用を特定して「メタエージェント」として統合し、それらを共同で計画することで、解の不在を確実に判定できるようにしました。これにより、CBSの最適性を維持しつつ、すべてのMAPFインスタンスにおける停止性を数学的に証明することに成功しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>CBS*は、高レベルの探索と低レベルの探索の2段階構造を採用しています。高レベルでは、衝突の再発や特定の構成の繰り返しを検知する「構造的マージング基準」に基づき、衝突するエージェントを一つのメタエージェントに統合します。低レベルでは、時間拡張された探索から、時間制約に依存しない探索へと移行する、完全な2フェーズの共同低レベルソルバーを使用します。また、実用的な性能向上のために、バイパス（Bypassing）やマージ・アンド・リスタート（Merge-and-restart）といった手法も組み込まれています。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>実験では、解が存在しないことが分かっている960のテストケースと、標準的なMovingAIベンチマークを使用しました。結果として、CBS*はテストされたすべての不可能なインスタンス（960件）を制限時間内に検出することに成功しました。また、LaCAM*、EPEA*、ODrM*といった既存の完全かつ最適なソルバーと比較して、平均実行時間が最も短く、解が存在する問題においても高い完了率と高速な最適解の発見を実現しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>CBS*は、既存のCBSの最適性を維持しながら、不完全性を解決するというトレードオフを回避することに成功しています。一方で、メタエージェントの統合プロセスが計算コストに与える影響については、詳細な分析が今後の課題として示唆されています。今後の展望として、既存のMA-CBSで用いられている衝突回数に基づく基準との統合や、高レベルのヒューリスティックの導入、さらには連続時間モデルやライフロング（継続的）MAPFへの拡張が挙げられています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFは、グラフ上の頂点とエッジを移動するエージェント群の衝突を避ける経路を求める問題です。CBSは、高レベルで衝突を制約として追加し、低レベルで個々のエージェントの経路を計画する階層的な探索手法として広く知られています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>従来のCBSは、エージェントが狭い通路で対向する場合のような、解が存在しない「デッドロック」状態において、衝突を解消するための制約を次々と追加しても、根本的な不可能性を検知できず、探索が終了しない問題がありました。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>CBS*の核心は、衝突の再発に基づいた「構造的マージング基準」にあります。これは、特定の衝突が繰り返し発生したり、エージェントの配置が同じ状態に戻ったりした場合に、それらを一つのグループとして扱う仕組みです。これにより、探索空間を効率的に削減し、解の不在を証明することが可能になります。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>評価には、廊下での入れ替え（Corridor swaps）など、相互作用に起因する不可能性を模した6つのクラスの不可能なインスタンスが使用されました。比較対象には、LaCAM*、EPEA*、ODrM*、およびCBSが含まれています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>CBS*は、評価されたすべての完全かつ最適なソルバーの中で、最も低い平均実行時間を記録しました。また、LaCAM*が最適解を見つける前に、CBS*がより早く最適解に到達したケースが約20%存在しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>CBS*は、MAPFにおける最適性と完全性を両立させる強力なフレームワークを提供します。不可能な問題を確実に判定できる能力と、実用的な問題における高いパフォーマンスにより、次世代のMAPFソルバーとしての地位を確立しています。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本論文の記述に基づくと、メタエージェントの統合が計算量に与える詳細な影響や、特定の複雑なマップにおける挙動については、さらなる調査の余地があります。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>MAPFの完全性は、ロボットシステムが「解がない」場合にいつまでも動き続けたり計算し続けたりすることを防ぐために極めて重要であり、CBS*はその実用的な保証を提供します。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>MAPFの理論的完全性を重視する研究者や、実世界のロボット運用において解の不在を迅速に判定する必要があるシステム設計者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-17
+  </footer>
+</div>
+</body>
+</html>
