@@ -11425,6 +11425,41 @@
       "url": "http://arxiv.org/abs/2403.12377v3",
       "venue": ""
     },
+    "doi:10.1109/iros60139.2025.11247294": {
+      "added": "2026-12-18",
+      "added_at": "2026-12-18T06:16:11.114148",
+      "arxiv_id": "2510.21738",
+      "authors": [
+        "Yifan Bai",
+        "Shruti Kotpalliwar",
+        "Christoforos Kanellakis",
+        "George Nikolakopoulos"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2025-10-01",
+      "doi": "10.1109/IROS60139.2025.11247294",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2510.21738.html",
+      "file_en": "mapf-mapd-warehouse/2510.21738.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2510.21738v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Collaborative Task Assignment, Sequencing and Multi-agent Path-finding",
+      "title_en": "Collaborative Task Assignment, Sequencing and Multi-agent Path-finding",
+      "title_ja": "協調的なタスク割り当て、シーケンシング、およびマルチエージェント経路計画",
+      "tldr": "本論文は、エージェントが衝突を避けながら一連のタスクを訪問する「協調的タスク割り当て、シーケンシング、およびマルチエージェント経路計画（TSPF）」問題に対し、最適性と完全性を保証する新アルゴリズムCBS-TSを提案しています。",
+      "tldr_en": "This paper proposes CBS-TS, an optimal and complete algorithm for the Task Sequencing and Pathfinding (TSPF) problem, which integrates task assignment, sequencing, and collision-free multi-agent pathfinding.",
+      "url": "http://arxiv.org/abs/2510.21738v1",
+      "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems 2025"
+    },
     "doi:10.1109/iros60139.2025.11247630": {
       "added": "2026-07-21",
       "added_at": "2026-07-21T06:02:00.691442",
@@ -14025,6 +14060,40 @@
       "tldr": "将来の状態と他者の行動を予測する自己回帰的なアクション・ワールドモデルを提案することで、現在の観測のみに依存する従来の反応的な経路計画手法の限界を克服し、複雑な環境下での先見的な意思決定を実現する。",
       "url": "http://arxiv.org/abs/2508.12087v2",
       "venue": ""
+    },
+    "doi:10.48550/arxiv.2508.12845": {
+      "added": "2026-12-18",
+      "added_at": "2026-12-18T06:30:11.114584",
+      "arxiv_id": "2508.12845",
+      "authors": [
+        "Artem Pshenitsyn",
+        "Aleksandr Panov",
+        "Alexey Skrynnik"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 5,
+      "date": "2025-08-18",
+      "doi": "10.48550/arXiv.2508.12845",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2508.12845.html",
+      "file_en": "mapf-mapd-warehouse/2508.12845.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2508.12845v2",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "CAMAR: Continuous Actions Multi-Agent Routing",
+      "title_en": "CAMAR: Continuous Actions Multi-Agent Routing",
+      "title_ja": "CAMAR: 連続アクションを用いたマルチエージェント・ルーティング",
+      "tldr": "CAMARは、連続的なアクション空間において、協調的または競争的なマルチエージェント経路計画（MAPF）を評価するための、高速かつスケーラブルな新しいMARLベンチマークです。",
+      "tldr_en": "CAMAR is a high-performance MARL benchmark designed for multi-agent pathfinding in continuous action spaces, supporting both cooperative and competitive interactions.",
+      "url": "http://arxiv.org/abs/2508.12845v2",
+      "venue": "AAAI Conference on Artificial Intelligence 2025"
     },
     "doi:10.48550/arxiv.2509.06374": {
       "added": "2026-08-10",
