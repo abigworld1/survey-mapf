@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AutoGGO: LLM-Driven Auto Discovery of Guidance Graph for Lifelong Multi-Agent Path Finding | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2612.27881.html" lang="ja">日本語</a></nav>
+  <h1>AutoGGO: LLM-Driven Auto Discovery of Guidance Graph for Lifelong Multi-Agent Path Finding</h1>
+
+  <div class="meta">Yulun Zhang, Yimin Tang, Erdem Bıyık, Sven Koenig, Jiaoyang Li<br>Venue: Unknown ・ 2026-12-17 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.27881v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2612.27881v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">Influential paper</span><span class="chip venue">Venue Unknown</span><span class="chip">Published 2026-12-17</span><span class="chip keyword-match">Keyword matches 3</span><span class="chip">Citations 0</span><span class="chip">Relevance 8</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span><span class="tag">Lifelong Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>In short:</strong> The authors propose AutoGGO, a framework that leverages LLMs to automatically discover novel guidance graph optimization (GGO) methods for Lifelong MAPF, achieving superior throughput and high zero-shot transferability.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Lifelong Multi-Agent Path Finding (LMAPF) aims to maximize throughput by continuously assigning new goals to agents. A key technique to mitigate congestion is optimizing a guidance graph, which assigns weights to edges to direct agent movement. However, existing Guidance Graph Optimization (GGO) methods rely on evolutionary algorithms (EAs) that struggle with high-dimensional search spaces and lack explainability in the discovered weights.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>This paper introduces AutoGGO, a framework that uses LLMs to discover and test GGO methods through simulation feedback. The discovered methods outperform state-of-the-art (SOTA) baselines on most benchmark maps, with improvements up to 36.5%. Furthermore, the study demonstrates that LLM-discovered methods can generalize to larger, unseen warehouse maps, providing a new way to discover explainable and transferable guidance principles.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>AutoGGO employs an iterative loop where an LLM generates code for a GGO method. This code is used to construct or refine guidance graphs, which are then evaluated via LMAPF simulations. The simulation results, specifically mean throughput and edge usage, are fed back to the LLM to guide subsequent code revisions. This allows the LLM to learn complex, map-specific rules for edge weighting and movement direction.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The framework was evaluated on six diverse maps, including warehouse, maze, and random layouts, using three LLMs (Claude Opus 5.5, GPT-6-Luna, and GPT-6.1-Sol). Results show that AutoGGO-discovered methods outperform CMA-ES and PIU on five out of six maps. Additionally, a method discovered on a small warehouse map was tested on five larger warehouses, showing a throughput improvement of up to 24.0% over the PIU Transfer baseline.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The analysis reveals that LLMs can discover sophisticated strategies, such as adapting &#x27;Crisscross&#x27; guidance to specific map topologies. The study suggests that local optimization of map segments might be more effective than global optimization, hinting at a divide-and-conquer approach. Future work could explore using strongly connected components (SCC) to guide optimization or analyzing the interplay between wait usage and movement costs.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>MAPF is a fundamental problem in robotics involving collision-free pathfinding for multiple agents. LMAPF extends this by continuously assigning new goals, making throughput the primary metric for success.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>Traditional GGO methods treat the system as a black box and use random mutations, which is inefficient in high-dimensional spaces and fails to provide human-interpretable guidance rules.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The approach integrates LLM-based code generation, iterative functional updates based on simulation feedback, and zero-shot transferability testing.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted on six benchmark maps with varying agent counts (up to 2,950) and compared against SOTA baselines like CMA-ES and PIU.</p></section>
+<section class="secsum"><h3>Results</h3><p>AutoGGO achieved a maximum throughput gain of 36.5% on the random-64-64-20 map and demonstrated significant transferability to larger warehouse layouts.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>AutoGGO proves that LLMs can autonomously discover effective and explainable optimization methods for complex multi-agent coordination problems.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The study notes that while formal calls are limited, the number of tuning calls is not, which may lead to high computational costs in practice.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work is significant for optimizing large-scale robotic sorting systems and multi-agent coordination in complex environments.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent pathfinding, automated algorithm design, and the application of LLMs to combinatorial optimization.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-19
+  </footer>
+</div>
+</body>
+</html>

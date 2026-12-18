@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2612.27557.html" lang="ja">日本語</a></nav>
+  <h1>Refit: LLM-Driven Adaptation of MAPF Algorithms to New Agent Models</h1>
+
+  <div class="meta">Eyal Weiss, Yulun Zhang, Philip Huang, He Jiang, Jiaoyang Li<br>Venue: Unknown ・ 2026-12-16 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.27557v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2612.27557v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">Recent paper</span><span class="chip venue">Venue Unknown</span><span class="chip">Published 2026-12-16</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 0</span><span class="chip">Relevance 5</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> Refit is a framework that uses Large Language Models (LLMs) to automatically adapt Multi-Agent Path Finding (MAPF) algorithms to new agent models, such as robots with complex sizes and turning behaviors. The results demonstrate that Refit-generated planners match or outperform state-of-the-art hand-adapted planners in success rate.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Standard Multi-Agent Path Finding (MAPF) algorithms typically assume agents are point-like, occupying a single cell. However, real-world warehouse robots often occupy multiple cells and sweep through space when turning. Currently, adapting an algorithm to a new agent model requires manual, expert-level redesign of the decision-making logic.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors introduce Refit, a method that automates the adaptation of MAPF algorithms to diverse agent models using LLMs. By providing an algorithm&#x27;s fixed implementation (host) and the agent&#x27;s geometric code, Refit uses an evolutionary loop to write an optimized decision function. This allows the LLM to exploit specific agent properties, such as size and rotation, that standard algorithms ignore.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>Refit operates through a two-part system: an adapted planner and an evolutionary loop. The user provides the geometry code and a &#x27;host&#x27; implementation of the MAPF algorithm. The LLM writes a decision function within a fixed loop, and the system selects the best-performing program based on its success rate on validation instances. This process enables the LLM to combine existing concepts, like prioritized planning and local repair, into a cohesive strategy tailored to the specific agent model.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The researchers evaluated Refit across three MAPF algorithms and five agent models, including a held-out model (Setting H) not used during development. They compared Refit&#x27;s outputs against hand-adapted baselines and published methods using metrics such as success rate, solution cost, and runtime. The results showed that Refit&#x27;s adapted PIBT and LaCAM significantly outperformed their manual ports and, in many cases, matched or exceeded the performance of the strongest available planners.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The study confirms that Refit can automate algorithm adaptation at a level competitive with human experts. However, the authors note that the current loop is deliberately constrained and incurs a cost of tens of dollars per adaptation. While Refit&#x27;s planners are highly effective, they do not yet saturate the problem; more computation, tokens, and a broader search space could potentially yield even better results. Additionally, the evolved programs lack completeness guarantees.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>MAPF is a fundamental problem in robotics involving finding collision-free paths for multiple agents. While scalable algorithms like PIBT and LaCAM exist, they are often built on the assumption of single-cell, point-like agents, which limits their direct applicability to complex warehouse robotics.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The primary problem is the lack of automation in adapting MAPF algorithms to non-point agents. As agent models become more complex (e.g., rectangular bodies, non-standard pivots), the manual effort required to rewrite the underlying decision logic becomes a significant bottleneck for deploying MAPF in real-world scenarios.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>Refit utilizes an evolutionary loop where an LLM iteratively writes a decision function for a given MAPF host. The system uses a validation set to select the program that solves the most instances. This approach allows the LLM to discover complex behaviors, such as combining prioritized planning with local path repair, specifically optimized for the agent&#x27;s physical footprint.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted across five settings (S1-S3, R, and H) using two different LLM families. The evaluation included various map types, task structures, and agent fleet compositions. The researchers specifically tested the generalizability of the method by using a held-out agent model (Setting H) during the evaluation phase.</p></section>
+<section class="secsum"><h3>Results</h3><p>Refit&#x27;s adapted PIBT and LaCAM planners achieved significantly higher success rates than their manually ported versions. In the held-out setting (H), the adapted LaCAM achieved an 84% success rate, outperforming the baseline. While Refit&#x27;s performance was highly competitive, a carefully tuned manual adaptation of MAPF-LNS2 was found to be stronger on small fleets.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>Refit successfully automates the adaptation of MAPF algorithms to new agent models using LLMs. The method produces planners that are as good as or better than the strongest hand-adapted versions in terms of success rate, demonstrating the potential of LLMs to bridge the gap between abstract algorithms and complex physical constraints.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The adaptation process is computationally expensive, costing tens of dollars per run. The current search is constrained, meaning it may not find the absolute optimal solution. Furthermore, the evolved programs do not provide completeness guarantees, and performance can vary depending on the map size and complexity.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work is significant because it demonstrates that LLMs can be used to &#x27;refit&#x27; classical algorithms to new physical realities without human intervention. This has profound implications for the scalability of deploying autonomous multi-agent systems in diverse and changing environments.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers in multi-agent path finding, robotics engineers looking for automated configuration tools, and AI researchers interested in the application of LLMs to physical reasoning and adaptation.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-19
+  </footer>
+</div>
+</body>
+</html>
