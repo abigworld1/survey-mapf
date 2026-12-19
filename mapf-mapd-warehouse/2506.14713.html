@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Linear Planar 3-SAT and Its Applications in Planning | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2506.14713.en.html" lang="en">English</a></nav>
+  <h1>Linear Planar 3-SAT and Its Applications in Planning</h1>
+<p class="meta">線形平面3-SATとそのプランニングへの応用</p>
+  <div class="meta">Victorien Desbois, Ocan Sankur, François Schwarzentruber<br>採択先: 未取得 ・ 2025-06-17 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2506.14713v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2506.14713v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip">公開日 2025-06-17</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(ar5iv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(ar5iv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、線形かつ平面的な性質を持つ3-SAT問題の新しいバリアントを定義し、そのNP完全性と再構成問題のPSPACE完全性を証明するとともに、2Dグリッドにおけるマルチエージェント経路計画問題の複雑性を明らかにしています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>充足可能性問題（SAT）の様々な断片（フラグメント）が研究されてきました。既存の研究では、各節が他の節と高々1つのリテラルで交差する「線形3-SAT」や、変数節グラフが平面グラフである「平面3-SAT」が知られています。本研究は、これら両方の性質を併せ持つ「線形平面3-SAT」という新しい問題設定に焦点を当てています。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本論文の主な貢献は、線形平面3-SATおよび線形リテラル平面3-SATの定義と、それらがNP完全であることを証明した点にあります。また、これらの問題の再構成問題がPSPACE完全であることを示しました。さらに、これらの結果を応用して、2Dグリッドにおける有界接続マルチエージェント経路計画（Bounded CMAPF）のNP完全性と、非有界接続マルチエージェント経路計画（CMAPF）のPSPACE完全性を証明しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>まず、既存のモノトーン平面3-SATからの多項式時間帰着を用いて、線形リテラル平面3-SATのNP完全性を証明します。次に、サイクル増強問題（Cycle Augmentation Problem）の理論を構築し、これを用いて再構成問題のPSPACE完全性を導出します。最後に、これらの複雑性結果を、エージェント間の接続性を維持しながら経路を求めるCMAPF問題の帰着に利用します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>論文では、定義された新しい3-SATバリアントの複雑性を数学的な証明を通じて検証しています。また、構築された理論が、2Dグリッド上のCMAPF問題という実用的なプランニング問題の複雑性を説明できることを、帰着の手法によって示しています。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本研究の成果は、エージェントが匿名（unlabeled）である場合でも、CMAPFの複雑性が変わらないことを示唆しています。今後の課題として、シュタイナー木や2ページ・ブック・エンベディングのような、グラフへの「追加」を伴う他の問題への理論の拡張が挙げられています。また、テザー付きロボットやスネークのような他の動作計画問題への応用も期待されます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>SAT問題は、決定問題の計算複雑性を分類するための主要なツールです。平面グラフ上の問題は、一般的なグラフからの単純な帰着では平面性を維持できないことが多いため、平面SATのような特殊な制約を持つ問題の定義が必要となります。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>既存のSATの断片（線形、平面など）は、プランニング問題の複雑性を証明するための自然なツールとして機能してきましたが、これらを組み合わせたケース、特に線形性と平面性を同時に持つ問題の複雑性は十分に解明されていませんでした。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>リテラル・リニア平面3-SATの定義、サイクル増強問題のNP完全性の証明、およびNondeterministic Constraint Logic (NCL) を用いた再構成問題の解析が重要な技術的要素です。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>具体的な数値実験は行われていませんが、理論的な帰着（reduction）を通じて、新しい問題の複雑性が既存の既知のNP完全・PSPACE完全問題と等価であることを証明しています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>線形平面3-SATおよび線形リテラル平面3-SATはNP完全であり、それらの再構成問題はPSPACE完全であることが示されました。これにより、2DグリッドにおけるCMAPFの複雑性が証明されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>線形平面3-SATの導入により、プランニング問題、特にマルチエージェント経路計画における複雑性の境界をより詳細に特定することが可能になりました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本論文の範囲は、特定の3-SATバリアントの複雑性と、それに基づくCMAPFの複雑性の証明に限定されています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>この研究は、ロボットの協調動作や災害対応など、エージェント間の通信（接続性）が不可欠なシナリオにおける計算の困難さを理論的に裏付ける重要な貢献をしています。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>計算複雑性理論、グラフ理論、およびマルチエージェント・プランニングを専門とする研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(ar5iv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-20
+  </footer>
+</div>
+</body>
+</html>

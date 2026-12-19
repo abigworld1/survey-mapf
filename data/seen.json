@@ -7645,6 +7645,40 @@
       "url": "http://arxiv.org/abs/2505.22753v1",
       "venue": ""
     },
+    "arxiv:2506.14713": {
+      "added": "2026-12-20",
+      "added_at": "2026-12-20T06:33:51.966932",
+      "arxiv_id": "2506.14713",
+      "authors": [
+        "Victorien Desbois",
+        "Ocan Sankur",
+        "François Schwarzentruber"
+      ],
+      "basis": "fulltext(ar5iv)",
+      "citations": 0,
+      "date": "2025-06-17",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2506.14713.html",
+      "file_en": "mapf-mapd-warehouse/2506.14713.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2506.14713v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Linear Planar 3-SAT and Its Applications in Planning",
+      "title_en": "Linear Planar 3-SAT and Its Applications in Planning",
+      "title_ja": "線形平面3-SATとそのプランニングへの応用",
+      "tldr": "本論文は、線形かつ平面的な性質を持つ3-SAT問題の新しいバリアントを定義し、そのNP完全性と再構成問題のPSPACE完全性を証明するとともに、2Dグリッドにおけるマルチエージェント経路計画問題の複雑性を明らかにしています。",
+      "tldr_en": "This paper defines new variants of 3-SAT combining linear and planar properties, proves their NP-completeness and PSPACE-completeness for reconfiguration, and applies these to prove the complexity of Connected Multi-Agent Pathfinding (CMAPF) in 2D grids.",
+      "url": "http://arxiv.org/abs/2506.14713v1",
+      "venue": ""
+    },
     "arxiv:2506.23793": {
       "added": "2026-09-22",
       "added_at": "2026-09-22T08:50:48.966938",
@@ -15214,6 +15248,42 @@
       "tldr": "本論文は、宇宙・空中・地上統合ネットワーク（SAGIN）において、デジタルツインを用いたマルチエージェント経路探索（PANAMA）の精度を向上させるため、優先度を考慮したリソース割り当てと情報の鮮度（AoI）を統合したフレームワークを提案しています。",
       "tldr_en": "This paper proposes a cross-layer framework for SAGIN-based remote robot coordination, integrating priority-aware resource allocation with an information-freshness model to mitigate coordination errors caused by latency.",
       "url": "http://arxiv.org/abs/2612.01788v1",
+      "venue": ""
+    },
+    "doi:10.48550/arxiv.2612.28116": {
+      "added": "2026-12-20",
+      "added_at": "2026-12-20T06:17:11.030720",
+      "arxiv_id": "2612.28116",
+      "authors": [
+        "Sabino Francesco Roselli",
+        "Andrea Somma",
+        "Alberto Petrillo",
+        "Stefania Santini",
+        "Teresa Murino"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-17",
+      "doi": "10.48550/arxiv.2612.28116",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.28116.html",
+      "file_en": "mapf-mapd-warehouse/2612.28116.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.28116v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Transport-Aware Digital-Model based Distributed Control Approach for Job Shops with Autonomous Vehicles",
+      "title_en": "Transport-Aware Digital-Model based Distributed Control Approach for Job Shops with Autonomous Vehicles",
+      "title_ja": "自律走行車両を備えたジョブショップのための輸送を考慮したデジタルモデルに基づく分散制御アプローチ",
+      "tldr": "本論文は、自律走行車両（AV）による搬送遅延や混雑が生産スケジューリングに与える影響を考慮し、機械の負荷と車両の可用性・位置を統合して最適化する、輸送を考慮した分散制御アプローチ（DCA-TA）を提案しています。",
+      "tldr_en": "This paper proposes a Transport-Aware Distributed Control Approach (DCA-TA) that integrates machine workloads and autonomous vehicle (AV) availability to optimize scheduling in flexible manufacturing systems.",
+      "url": "http://arxiv.org/abs/2612.28116v1",
       "venue": ""
     },
     "doi:10.5220/0014248800004052": {
