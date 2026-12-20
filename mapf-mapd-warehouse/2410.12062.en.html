@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MFC-EQ: Mean-Field Control with Envelope Q-Learning for Moving Decentralized Agents in Formation | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="2410.12062.html" lang="ja">日本語</a></nav>
+  <h1>MFC-EQ: Mean-Field Control with Envelope Q-Learning for Moving Decentralized Agents in Formation</h1>
+
+  <div class="meta">Qiushi Lin, Hang Ma<br>Venue: IROS 2024 ・ 2024-10-15 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2410.12062v1" target="_blank" rel="noopener">Original</a> ・ <a href="https://arxiv.org/pdf/2410.12062v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">Influential paper</span><span class="chip venue">Venue IROS 2024</span><span class="chip">Published 2024-10-15</span><span class="chip keyword-match">Keyword matches 1</span><span class="chip">Citations 0</span><span class="chip">Relevance 1</span><span class="chip basis-fulltext">full text (arXiv)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (arXiv).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>In short:</strong> The paper proposes MFC-EQ, a scalable and adaptive learning framework for decentralized Moving Agents in Formation (MAiF) that balances goal reaching and formation maintenance using mean-field theory and envelope Q-learning.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>The study addresses the Moving Agents in Formation (MAiF) problem, a variant of Multi-Agent Path Finding (MAPF). In MAiF, agents must navigate collision-free paths to reach goals quickly while simultaneously maintaining a specific desired formation. This task is complicated by the dual objectives of speed and formation accuracy, partial observability, and limited communication. Furthermore, the dimensionality of the joint state space grows exponentially with the number of agents, making centralized planning and standard reinforcement learning intractable.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors introduce MFC-EQ, a novel framework that combines mean-field theory with envelope Q-learning to solve the decentralized MAiF problem. This approach enables the learning of a single, universal policy that can adapt to various linear preferences between the two objectives without retraining. The proposed method demonstrates superior scalability and flexibility compared to existing centralized planners. Notably, it can handle dynamic formation changes, a scenario where current state-of-the-art planners fail.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>MFC-EQ utilizes mean-field approximation to model the interaction between an individual agent and the collective effect of all other agents, thereby mitigating the curse of dimensionality. To handle multi-objective optimization, the framework employs envelope Q-learning, which uses a novel operator to update the multi-objective Q-function. This allows the policy to be conditioned on linear preference weights. The agents operate under partial observability, using a field-of-view (FOV) and heuristic information (distance to goal) to make decisions. The training process follows a curriculum learning strategy, gradually increasing the complexity of the maps and the number of agents.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The framework was evaluated on 2D 4-neighbor grids with a 0.2 obstacle density. The researchers compared MFC-EQ against several centralized baselines: Scalarized Prioritized Planning (SPP), SWARM-MAPF (SWARM), and Joint State A* (JSA*). Performance was measured using success rate, makespan (time to completion), and formation deviation. The experiments were conducted on various map sizes and agent counts, using approximately 100 random maps and formations per data point. Results show that MFC-EQ outperforms centralized methods in most scenarios, particularly in large-scale instances and dynamic formation tasks.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>While MFC-EQ shows significant advantages in scalability and adaptability, the results indicate that the learned policy remains suboptimal and does not perfectly capture the Pareto-optimal frontier. The method is designed for linear preference combinations, meaning it may struggle with non-linear objective weighting. Future work could involve using mixing networks to estimate joint action-value functions or incorporating non-linear multi-objective RL algorithms. Additionally, enhancing communication mechanisms and integrating high-level global guidance could further improve performance.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Multi-Agent Path Finding (MAPF) is a fundamental problem in robotics and logistics, aiming to find collision-free paths for multiple agents. MAiF extends this by adding the constraint of maintaining a specific formation, which is crucial for tasks like transporting large objects or maintaining communication networks. Traditional centralized planners often require full observability and struggle with the exponential growth of the state space as more agents are added to the system.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The core problem is the bi-objective optimization of minimizing makespan and formation deviation in a decentralized, partially observable environment. The exponential growth of the joint state space makes traditional reinforcement learning or centralized planning computationally impossible for large groups. Additionally, existing scalable planners like SWARM-MAPF lack the flexibility to adapt to specific user preferences between the two objectives.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>Mean-field theory is used to approximate the complex interactions of many agents as a single mean effect, reducing the complexity from exponential to linear relative to the number of agents. Envelope Q-learning is introduced to improve sample efficiency in multi-objective settings by updating the Q-function through an envelope operator. This allows a single policy to be robust across a range of linear preference weights. The agents&#x27; decision-making is based on local observations and heuristic-based distance information.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were performed on a server with 8 NVIDIA A40 GPUs. The environment consisted of 4-neighbor grids where agents move from the top-left to the bottom-right corner. The researchers used a curriculum learning approach, starting with small maps and few agents, and increasing complexity only when the success rate exceeded 90%. The evaluation included comparisons against centralized planners like SPP and SWARM-MAPF across multiple random instances.</p></section>
+<section class="secsum"><h3>Results</h3><p>The empirical results demonstrate that MFC-EQ consistently achieves higher success rates and better formation maintenance than centralized baselines in large-scale scenarios. While SPP provides near-optimal makespans, it suffers from high formation deviation. SWARM-MAPF shows instability in larger instances. MFC-EQ, however, produces a near-convex envelope of solutions that covers the performance of SWARM-MAPF while offering a wider variety of solutions for different preferences. It also successfully handles dynamic formation changes where other planners fail.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>The paper concludes that MFC-EQ is a highly effective and scalable framework for decentralized MAiF. By integrating mean-field theory and envelope Q-learning, the authors successfully addressed the challenges of dimensionality and multi-objective adaptation. The method proves more versatile than existing centralized planners, especially in complex, dynamic environments, and holds potential for broader multi-agent coordination tasks.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The paper notes that the current implementation of MFC-EQ does not reach the true Pareto-optimal frontier, remaining a suboptimal approximation. The reliance on linear preference weights limits its application to non-linear objective scenarios. Furthermore, the performance is subject to the constraints of partial observation and the specific heuristic information provided to the agents.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work is important because it provides a scalable solution to the multi-objective, decentralized MAiF problem, which is a significant bottleneck in multi-agent systems. It bridges the gap between theoretical mean-field control and practical multi-objective reinforcement learning, offering a path toward managing large-scale, collaborative robotic swarms.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent reinforcement learning, decentralized control of robotic swarms, and multi-objective path planning will find this work highly relevant.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (arXiv) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-21
+  </footer>
+</div>
+</body>
+</html>

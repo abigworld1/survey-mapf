@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MFC-EQ: Mean-Field Control with Envelope Q-Learning for Moving Decentralized Agents in Formation | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2410.12062.en.html" lang="en">English</a></nav>
+  <h1>MFC-EQ: Mean-Field Control with Envelope Q-Learning for Moving Decentralized Agents in Formation</h1>
+<p class="meta">MFC-EQ: 移動する分散型エージェントのフォーメーション維持のための平均場制御とエンベロープQ学習</p>
+  <div class="meta">Qiushi Lin, Hang Ma<br>採択先: IROS 2024 ・ 2024-10-15 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2410.12062v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2410.12062v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip venue">採択先 IROS 2024</span><span class="chip">公開日 2024-10-15</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、部分観測と限定的な通信条件下で、目標への迅速な到達とフォーメーション維持という二つの目的を同時に達成するための、スケーラブルで適応的な分散型学習フレームワーク「MFC-EQ」を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>本研究は、Moving Agents in Formation (MAiF) と呼ばれる、マルチエージェント経路計画（MAPF）の変種を対象としています。エージェントは、衝突を避けながら目標に素早く到達することと、指定されたフォーメーションを維持することのバランスを取る必要があります。しかし、エージェント数が増えるにつれて状態空間が指数関数的に増大するため、従来の学習手法では計算が困難になります。また、目標到達時間（makespan）とフォーメーション偏差という、異なる優先順位を持つ複数の目的を一つのポリシーで扱うことも大きな課題です。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本論文の主な貢献は、平均場理論（Mean-Field Theory）とエンベロープQ学習（Envelope Q-learning）を組み合わせた新しい学習フレームワーク「MFC-EQ」の提案です。これにより、エージェント間の複雑な相互作用を簡略化しつつ、未知の線形優先順位に対しても柔軟に適応できるユニバーサルなポリシーの学習を可能にしました。実験の結果、提案手法は既存の集中型MAiFプランナーを上回る性能を示し、特に動的に変化するフォーメーションに対しても効果的に対応できることが示されました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>MFC-EQは、平均場近似を用いて全エージェントのダイナミクスを近似し、状態空間の爆発問題を解決します。学習プロセスでは、エンベロープQ学習を採用することで、複数の目的関数を単一のポリシー内で効率的に扱えるようにしています。エージェントは、自身の観測範囲（FOV）内の情報と、目標までの最短距離に基づくヒューリスティック情報を用いて意思決定を行います。また、カリキュラム学習を用いることで、簡単なタスクから段階的に複雑なタスクへと学習を進めることで、学習の安定性を確保しています。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>評価は、障害物密度が0.2の2Dグリッド環境で行われ、複数のマップとフォーメーションの組み合わせを用いて検証されました。比較対象として、集中型のSPP（Scalarized Prioritized Planning）、SWARM-MAPF、およびJoint State A*（JSA*）が用いられています。評価指標には、成功率、makespan（完了時間）、およびフォーメーション偏差が使用されました。実験の結果、MFC-EQは多くのシナリオで集中型手法を上回り、特に大規模なケースにおいて、SWARM-MAPFよりも広範で多様な解の選択肢を提供できることが確認されました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本手法は、動的に変化するフォーメーションという、従来の集中型プランナーでは対処が困難なシナリオにおいても有効であることが示されました。しかし、実験結果からは、MFC-EQが生成する解は依然として最適解には達しておらず、部分的な最適性に留まっていることが示唆されています。今後の課題として、混合ネットワーク（Mixing Network）を用いた共同アクション値関数の推定や、線形な優先順位を必要としないマルチオブジェクティブ強化学習アルゴリズムの導入が挙げられます。また、通信メカニズムの強化や、高レベルのグローバルなガイダンスの統合も検討すべき点です。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント経路計画（MAPF）は、倉庫管理や空港の地上運用などの分野で重要な課題です。MAiFは、単なる衝突回避だけでなく、エージェント間の相対的な位置関係（フォーメーション）を維持することを目的としています。従来の集中型手法は、全エージェントの状態を同時に計算する必要があり、エージェント数が増えると計算量が爆発的に増加するというスケーラビリティの問題を抱えています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>MAiFにおける主な問題は、二つの相反する目的（迅速な到達 vs フォーメーション維持）のバランス、状態空間の指数関数的な増大、および部分観測・限定的通信という制約にあります。特に、ユーザーが求める優先順位（どちらを重視するか）が変化する場合、それらすべてに対応できる柔軟なポリシーを分散環境で学習させることは極めて困難です。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>平均場近似により、個々のエージェントの相互作用を「他のエージェントの平均的な影響」としてモデル化することで、計算量を削減しています。エンベロープQ学習は、複数の目的関数を扱う際に、異なる優先順位に対して効率的に更新を行うための新しい演算子を導入しています。これにより、単一のネットワークで多様な優先順位に対応する「ユニバーサルなポリシー」の学習が可能になります。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験は、Intel Xeonサーバーと8枚のNVIDIA A40 GPUを用いて実施されました。評価には、4近傍グリッド、FOVサイズ5x5、エージェント数、マップサイズ、フォーメーションサイズなどのパラメータが使用されました。また、学習の効率化のために、マップサイズやエージェント数を段階的に増やしていくカリキュラム学習が適用されています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>MFC-EQは、集中型のSPPやSWARM-MAPFと比較して、高い成功率と優れたフォーメーション維持性能を示しました。特に、JSA*が小規模な問題でしかパレート最適解を提供できないのに対し、MFC-EQはより大規模な問題においても、多様な優先順位に対応した解の集合（パレート・フロントに近いもの）を生成できました。また、動的なフォーメーション変化に対しても、既存のプランナーが失敗する中で、MFC-EQは有効に機能しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本論文は、分散型MAiF問題を解決するための、スケーラブルで適応的なフレームワークMFC-EQを提案しました。平均場理論とエンベロープQ学習の統合により、大規模なマルチエージェント環境においても、多様な目的のバランスを取りながら効率的に移動することが可能になりました。これは、他のマルチオブジェクティブなマルチエージェントタスクにも応用可能な汎用性の高い手法です。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>提案手法は、実験において最適解（パレート最適）を完全に捉えることはできず、近似的な解を提供しています。また、現在のモデルは線形な優先順位の組み合わせを前提としており、より複雑な非線形な目的関数の最適化には対応していません。さらに、エージェント間の通信や観測の制約が、性能に影響を与える可能性があります。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、分散型マルチエージェントシステムにおける、複雑な協調タスクの解決に向けた重要な一歩です。特に、スケーラビリティと柔軟性の両立は、実世界のロボット群の制御において極めて重要であり、本手法はその課題に対して強力なアプローチを提供しています。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>分散型マルチエージェント強化学習、マルチオブジェクティブ経路計画、および平均場ゲームの理論を研究している研究者や、大規模なロボット群の協調制御を必要とするエンジニアに推奨されます。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-21
+  </footer>
+</div>
+</body>
+</html>

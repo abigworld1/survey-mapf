@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Accelerating Search-Based Planning for Multi-Robot Manipulation by Leveraging Online-Generated Experiences | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2404.00143.en.html" lang="en">English</a></nav>
+  <h1>Accelerating Search-Based Planning for Multi-Robot Manipulation by Leveraging Online-Generated Experiences</h1>
+<p class="meta">オンライン生成された経験の活用によるマルチロボットマニピュレーションのための探索ベースプランニングの加速</p>
+  <div class="meta">Yorai Shaoul, Itamar Mishani, Maxim Likhachev, Jiaoyang Li<br>採択先: ICAPS 2024 ・ 2024-03-29 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2404.00143v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2404.00143v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip venue">採択先 ICAPS 2024</span><span class="chip">公開日 2024-03-29</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 高次元な構成空間を持つマルチロボットアームの協調動作において、衝突ベース探索（CBS）の反復的な性質を利用して過去の探索経験を再利用することで、計算コストを大幅に削減し、精度を維持したままプランニングを加速する手法を提案します。</div>
+<section class="qa"><h2>どんなもの？</h2><p>複数のロボットアームが同一空間で作業するマルチロボットアーム動作計画（M-RAMP）は、構成空間が非常に高次元であるため、従来の単一エージェント向けMAPFアルゴリズムをそのまま適用することが困難です。特に、衝突判定の計算コストが高いマニピュレーションの文脈では、高速な単一エージェントプランナーが存在するというMAPFの標準的な仮定が成立しません。本研究は、この計算上のボトルネックを解決することを目的としています。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、CBSベースのアルゴリズムを加速させるための「経験加速フレームワーク」の提案です。このフレームワークは、探索中にオンラインで生成された経路の一部を再利用することで、低レベルのプランニングを効率化します。また、提案手法が完全性と有界な劣最適性（bounded sub-optimality）の保証を維持することを理論的に証明しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法は、CBSの各反復において、以前の探索で得られた中間的な経路（経験）を、新しい制約下での探索の初期値として活用するメカニズムを持ちます。具体的には、xCBSおよびxECBSという、経験再利用を組み込んだ新しいアルゴリズムを導入しています。低レベルプランナーは、新しい制約が追加された際、ゼロから探索を始めるのではなく、既存の経験から有効な部分を継承して探索を開始します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>評価は、最大10台の7自由度（DoF）ロボットアームを用いたシミュレーション環境で行われました。タスクとして、棚の整理（shelf rearrangement）とビン・ピッキング（bin-picking）の2つの実用的なシナリオを設定しています。比較対象として、標準的なCBS、xCBS、xECBS、およびサンプリングベースの手法を用い、成功率、平均計画時間、エージェントあたりのコスト、衝突チェック回数の観点から検証しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>実験の結果、xECBSは他の手法と比較して、特に複雑な環境下での成功率が高く、計画時間を短縮できることが示されました。経験の再利用は、解の品質（コスト）を低下させることなく、探索の効率化に寄与することが確認されました。一方で、サンプリングベースの手法は、密集した環境や高度な協調が必要なシナリオにおいて、成功率の低下やコストの増大という課題に直面しました。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチロボットアームの協調動作は、製造業における組み立て作業やピッキング作業の効率化において極めて重要です。しかし、ロボットアームの自由度が高いため、全ロボットの構成空間を一度に扱う「結合された（coupled）」手法は計算量が爆発的に増加します。そのため、エージェント間の衝突を個別に解決していくMAPFのアプローチが注目されています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>従来のMAPFアルゴリズムは、2Dグリッドのような離散的なドメインを対象としており、単一エージェントの経路計算が高速であることを前提としています。しかし、ロボットアームのような高次元の連続空間では、衝突判定を含む単一エージェントのプランニングが非常に重いため、CBSのような衝突ベースの手法をそのまま適用すると、計算時間が膨大になり実用的ではありません。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>提案手法の核心は、低レベルプランナー（xWA*）における「経験の挿入」プロセスにあります。新しい制約が追加された際、以前の経路のセグメントをOPENリストに直接追加することで、探索の開始点を最適化します。これにより、探索空間の大部分をカバーする既知の経路をスキップし、衝突が発生する箇所周辺の再計算に集中することが可能になります。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験では、Intel Core i9-12900Hを使用し、MoveIt!とIsaac Simを用いてシミュレーション環境を構築しました。ロボットはFranka Panda（7-DoF）を使用し、2台から10台までの構成で、障害物の密度やタスクの複雑さを変化させてテストを行いました。評価指標には、成功率、平均計画時間、解のコスト、および衝突チェックの回数が用いられました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>結果として、xECBSはロボットの数が増加しても、他の手法よりも低い計画時間を維持し、高い成功率を達成しました。また、xCBSとxECBSは、標準的なCBSと同等の解のコストを維持しつつ、計算時間を大幅に短縮することに成功しました。サンプリングベースの手法は、8台のロボットを用いた棚の整理タスクにおいて、成功率が著しく低下しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本論文は、オンラインで生成された探索経験を再利用することで、高次元なマルチロボットアームの動作計画を加速する新しいフレームワークを提案しました。提案手法は、有界な劣最適性を保証しながら、実用的なシナリオにおいて既存の手法を上回るパフォーマンスを示しました。これにより、複数のロボットアームによる複雑な協調動作の実現可能性が示されました。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本研究の検証はシミュレーション環境内で行われており、実機における計算負荷やセンサーの不確実性については、この論文のデータからは直接的に確立されていません。また、経験の再利用が常に最適化に寄与するとは限らず、特定の条件下では探索のオーバーヘッドとなる可能性も示唆されています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>この研究は、MAPFの理論的枠組みを、より複雑で実用的なロボットマニピュレーションの領域へと拡張した点において重要です。高次元空間における計算コストの問題を、探索の反復性を利用した経験再利用という形で解決したことは、マルチロボットシステムの自律的な運用において大きな進歩です。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチロボットの協調動作を扱うロボット工学の研究者、高次元空間における経路計画アルゴリズムを専門とする計算機科学者、および複雑な環境下での自動化システムを設計するエンジニアに推奨されます。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-21
+  </footer>
+</div>
+</body>
+</html>

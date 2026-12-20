@@ -6556,6 +6556,41 @@
       "url": "http://arxiv.org/abs/2403.13421v3",
       "venue": ""
     },
+    "arxiv:2404.00143": {
+      "added": "2026-12-21",
+      "added_at": "2026-12-21T06:36:55.670038",
+      "arxiv_id": "2404.00143",
+      "authors": [
+        "Yorai Shaoul",
+        "Itamar Mishani",
+        "Maxim Likhachev",
+        "Jiaoyang Li"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2024-03-29",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2404.00143.html",
+      "file_en": "mapf-mapd-warehouse/2404.00143.en.html",
+      "matched_keywords": [
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2404.00143v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Accelerating Search-Based Planning for Multi-Robot Manipulation by Leveraging Online-Generated Experiences",
+      "title_en": "Accelerating Search-Based Planning for Multi-Robot Manipulation by Leveraging Online-Generated Experiences",
+      "title_ja": "オンライン生成された経験の活用によるマルチロボットマニピュレーションのための探索ベースプランニングの加速",
+      "tldr": "高次元な構成空間を持つマルチロボットアームの協調動作において、衝突ベース探索（CBS）の反復的な性質を利用して過去の探索経験を再利用することで、計算コストを大幅に削減し、精度を維持したままプランニングを加速する手法を提案します。",
+      "tldr_en": "This paper proposes a framework that accelerates conflict-based search (CBS) for multi-robot arm coordination by reusing intermediate path segments generated during online search, maintaining bounded sub-optimality while significantly reducing computation time.",
+      "url": "http://arxiv.org/abs/2404.00143v1",
+      "venue": "ICAPS 2024"
+    },
     "arxiv:2404.15137": {
       "added": "2026-12-06",
       "added_at": "2026-12-06T06:16:56.934553",
@@ -6938,6 +6973,39 @@
       "tldr_en": "This paper studies labeled agents occupying every cell of a simply connected polyomino and asks how to move them from distinct starts to distinct targets by parallel, collision-free motions. It characterizes when arbitrary reconfiguration is possible, identifies shape-dependent makespan obstructions, and gives asymptotically worst-case optimal schedules for narrow instances.",
       "url": "http://arxiv.org/abs/2409.06486v1",
       "venue": "the proceedings of the 35th International Symposium on Algorithms and Computation (ISAAC 2024)"
+    },
+    "arxiv:2410.12062": {
+      "added": "2026-12-21",
+      "added_at": "2026-12-21T06:19:49.405104",
+      "arxiv_id": "2410.12062",
+      "authors": [
+        "Qiushi Lin",
+        "Hang Ma"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2024-10-15",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2410.12062.html",
+      "file_en": "mapf-mapd-warehouse/2410.12062.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2410.12062v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "MFC-EQ: Mean-Field Control with Envelope Q-Learning for Moving Decentralized Agents in Formation",
+      "title_en": "MFC-EQ: Mean-Field Control with Envelope Q-Learning for Moving Decentralized Agents in Formation",
+      "title_ja": "MFC-EQ: 移動する分散型エージェントのフォーメーション維持のための平均場制御とエンベロープQ学習",
+      "tldr": "本論文は、部分観測と限定的な通信条件下で、目標への迅速な到達とフォーメーション維持という二つの目的を同時に達成するための、スケーラブルで適応的な分散型学習フレームワーク「MFC-EQ」を提案しています。",
+      "tldr_en": "The paper proposes MFC-EQ, a scalable and adaptive learning framework for decentralized Moving Agents in Formation (MAiF) that balances goal reaching and formation maintenance using mean-field theory and envelope Q-learning.",
+      "url": "http://arxiv.org/abs/2410.12062v1",
+      "venue": "IROS 2024"
     },
     "arxiv:2410.12397": {
       "added": "2026-09-23",
