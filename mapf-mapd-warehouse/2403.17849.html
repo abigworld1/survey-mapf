@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Multi Agent Pathfinding for Noise Restricted Hybrid Fuel Unmanned Aerial Vehicles | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2403.17849.en.html" lang="en">English</a></nav>
+  <h1>Multi Agent Pathfinding for Noise Restricted Hybrid Fuel Unmanned Aerial Vehicles</h1>
+<p class="meta">騒音制限のあるハイブリッド燃料無人航空機のためのマルチエージェント経路計画</p>
+  <div class="meta">Drew Scott, Satyanarayana G. Manyam, David W. Casbeer, Manish Kumar, Isaac E. Weintraub<br>採択先: American Control Conference 2024 ・ 2024-03-26 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2403.17849v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2403.17849v1" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.23919/ACC60939.2024.10644872" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-recent">新着論文</span><span class="chip venue">採択先 American Control Conference 2024</span><span class="chip">公開日 2024-03-26</span><span class="chip keyword-match">キーワード一致 1</span><span class="chip">被引用 0</span><span class="chip">関連度 1</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 騒音制限区域が存在する環境下で、エネルギー源を切り替え可能なハイブリッド燃料無人航空機（UAV）の群れが、衝突を避けつつ最適に移動するための経路計画手法を提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>本研究は、ハイブリッド燃料UAVの運用における騒音問題と経路計画の複雑さに焦点を当てています。ハイブリッドUAVは、航続距離に優れたが騒音の大きいエンジンと、低密度だが静音性の高いバッテリーを併用できます。そのため、騒音制限区域を避けるためにエンジンの使用を制御する高度な経路計画が必要となります。また、複数のUAVが同時に飛行する場合、衝突を回避しながらこれらの制約を満たす必要があります。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>従来のMAPF（マルチエージェント経路計画）に、騒音制限とハイブリッド燃料のエネルギー管理という動的な制約を統合した新しい問題設定を提示しました。また、NP困難な単一エージェント問題（NRHFSPP）を効率的に解くための、動的障害物を考慮したラベル付けアルゴリズムを提案しています。これにより、騒音制約と燃料制約、およびエージェント間の衝突回避を同時に満たす最適解を求める枠組みを構築しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>制約ベース探索（CBS）アルゴリズムを拡張して使用しています。まず、各UAVの最短経路問題を個別に解き、衝突が発生した場合にはその衝突を制約として追加して探索木を構築します。各ノードにおけるサブ問題（NRHFSPP）の解決には、ラベル付けアルゴリズムを採用しています。このアルゴリズムは、ノードごとに「発電機を使用する場合」と「使用しない場合」の2つのラベルを生成し、時間、コスト、バッテリー状態、騒音制約、および衝突回避の動的障害物を考慮しながら探索を行います。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>5x5、10x10、15x15のグリッドグラフを用いた数値実験を実施しました。各サイズにおいて50個のランダムなインスタンスを生成し、UAVの数やグラフの規模による影響を検証しました。実験では、CBSの探索ノード数と計算時間を測定し、提案手法の計算効率を評価しました。また、単一エージェント問題（SPP）と提案するNRHFSPPの計算時間を比較しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>実験結果から、CBSの計算コストの主な要因は、個々の経路計算（ラベル付けアルゴリズム）ではなく、衝突を回避するための制約木（CT）の探索範囲の広さにあることが示されました。ラベル付けアルゴリズム自体は、NP困難な問題であるにもかかわらず、テストされた範囲内では非常に高速に動作しました。今後の課題として、より大規模なグラフや多数のエージェントへの適用、および計算時間を短縮するための近似解法（ECBS）の導入が挙げられます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFは、複数のエージェントが衝突せずに目的地に到達するための経路を求める問題であり、一般にNP困難またはPSPACE困難な問題として知られています。ハイブリッドUAVは、エネルギー効率と静音性の両立が可能ですが、騒音制限区域ではバッテリー駆動に切り替える必要があるため、経路選択が複雑になります。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>騒音制限区域、燃料（バッテリー/発電機）の制約、およびエージェント間の衝突（頂点衝突およびエッジ衝突）をすべて同時に満たす、ハイブリッド燃料UAVのためのマルチエージェント経路計画問題を扱います。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>制約木（CT）を用いたCBSの拡張、動的障害物として衝突制約を扱うラベル付けアルゴリズム、およびエネルギー状態と騒音制約を統合した混合整数線形計画法（MILP）による定式化が含まれます。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>Windows 10 (Intel i5, 16GB RAM) 環境でJulia言語を用いて実装。5x5 (4 UAV), 10x10 (5 UAV), 15x15 (10 UAV) の3つのシナリオで検証。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>最大225ノード、10エージェントの規模でも、最も困難なケースで約20秒、6041個のCTノード探索で最適解を算出できました。NRHFSPPの計算時間は、標準的なSPPと比較して数桁遅いものの、CBS全体の計算時間から見れば無視できるほど高速です。</p></section>
+<section class="secsum"><h3>結論</h3><p>提案されたCBSベースの手法は、騒音制限のあるハイブリッドUAVのMAPF問題を効果的に解決できることが示されました。ラベル付けアルゴリズムは、NP困難なサブ問題を実用的な時間内で解くことが可能です。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本研究の検証範囲は、最大15x15のグリッドサイズと10エージェントまでであり、より大規模な環境でのスケーラビリティは未検証です。また、最適性を保証するCBSを使用しているため、計算時間の増大が課題となります。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>将来的なUAVの都市部や住宅地での運用において、騒音規制を遵守しながら効率的なフリート運用を行うための重要な基盤技術となります。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント経路計画、ハイブリッド推進システムのエネルギー管理、および騒音制約を伴うロボットの経路計画を研究する専門家。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-22
+  </footer>
+</div>
+</body>
+</html>

@@ -13207,6 +13207,42 @@
       "url": "http://arxiv.org/abs/2404.12773v2",
       "venue": "Preprints.org"
     },
+    "doi:10.23919/acc60939.2024.10644872": {
+      "added": "2026-12-22",
+      "added_at": "2026-12-22T06:28:26.231049",
+      "arxiv_id": "2403.17849",
+      "authors": [
+        "Drew Scott",
+        "Satyanarayana G. Manyam",
+        "David W. Casbeer",
+        "Manish Kumar",
+        "Isaac E. Weintraub"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2024-03-26",
+      "doi": "10.23919/ACC60939.2024.10644872",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2403.17849.html",
+      "file_en": "mapf-mapd-warehouse/2403.17849.en.html",
+      "matched_keywords": [
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2403.17849v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "recent",
+      "selection_label": "新着論文",
+      "source_quality": "fulltext",
+      "title": "Multi Agent Pathfinding for Noise Restricted Hybrid Fuel Unmanned Aerial Vehicles",
+      "title_en": "Multi Agent Pathfinding for Noise Restricted Hybrid Fuel Unmanned Aerial Vehicles",
+      "title_ja": "騒音制限のあるハイブリッド燃料無人航空機のためのマルチエージェント経路計画",
+      "tldr": "騒音制限区域が存在する環境下で、エネルギー源を切り替え可能なハイブリッド燃料無人航空機（UAV）の群れが、衝突を避けつつ最適に移動するための経路計画手法を提案しています。",
+      "tldr_en": "This paper proposes a pathfinding framework for fleets of hybrid-fuel UAVs that must navigate noise-restricted zones by managing energy sources while avoiding collisions.",
+      "url": "http://arxiv.org/abs/2403.17849v1",
+      "venue": "American Control Conference 2024"
+    },
     "doi:10.24963/ijcai.2023/28": {
       "added": "2026-08-31",
       "added_at": "2026-08-31T15:23:55.921412",
@@ -13507,6 +13543,41 @@
       "tldr": "マルチエージェント経路探索（MAPF）において、破壊と修復の操作を並列に実行するDROP-LNSを提案する。非同期な解の更新により、同期による待機時間を抑えつつ、限られた時間内で探索空間を広範に探索し解の品質を向上させる。",
       "url": "http://arxiv.org/abs/2402.01961v1",
       "venue": "Adaptive Agents and Multi-Agent Systems"
+    },
+    "doi:10.48550/arxiv.2403.18145": {
+      "added": "2026-12-22",
+      "added_at": "2026-12-22T06:13:29.069043",
+      "arxiv_id": "2403.18145",
+      "authors": [
+        "Ying Feng",
+        "Adittyo Paul",
+        "Zhe Chen",
+        "Jiaoyang Li"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 19,
+      "date": "2024-03-26",
+      "doi": "10.48550/arXiv.2403.18145",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2403.18145.html",
+      "file_en": "mapf-mapd-warehouse/2403.18145.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2403.18145v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 1,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "A Real-Time Rescheduling Algorithm for Multi-robot Plan Execution",
+      "title_en": "A Real-Time Rescheduling Algorithm for Multi-robot Plan Execution",
+      "title_ja": "マルチロボット計画実行のためのリアルタイム再スケジューリングアルゴリズム",
+      "tldr": "エージェントの遅延が発生した際に、同じ場所を通過する順序（通過順）を最適化することで、効率的な再計画を実現するSwitchable Edge Search (SES) アルゴリズムを提案します。",
+      "tldr_en": "The paper proposes Switchable Edge Search (SES), an A*-style algorithm that finds optimal passing orders for agents to mitigate the impact of delays during multi-robot plan execution.",
+      "url": "http://arxiv.org/abs/2403.18145v1",
+      "venue": "International Conference on Automated Planning and Scheduling 2024"
     },
     "doi:10.48550/arxiv.2404.03554": {
       "added": "2026-09-04",
