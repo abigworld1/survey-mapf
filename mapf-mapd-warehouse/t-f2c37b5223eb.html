@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Geometric Methods for Multi-Agent Path Finding and Algorithmic Graph Theory | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="t-f2c37b5223eb.en.html" lang="en">English</a></nav>
+  <h1>Geometric Methods for Multi-Agent Path Finding and Algorithmic Graph Theory</h1>
+<p class="meta">マルチエージェント経路探索とアルゴリズムグラフ理論のための幾何学的手法</p>
+  <div class="meta">David Fairbairn<br>採択先: Durham e-Theses (Durham University) ・ 2026-11-13 ・ source: openalex</div>
+  <div class="links"><a href="https://openalex.org/W7236943897" target="_blank" rel="noopener">原典</a> ・ <a href="https://etheses.durham.ac.uk/id/eprint/16957/1/Fairbairn000998218.pdf" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-fallback">補充候補</span><span class="chip venue">採択先 Durham e-Theses (Durham University)</span><span class="chip">公開日 2026-11-13</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 5</span><span class="chip basis-fulltext">本文(OA-PDF)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(OA-PDF)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、凸幾何学とアルゴリズムグラフ理論の概念を用いて、マルチエージェント経路探索（MAPF）の効率的な解決策であるDelayed Shortest Path (DSP) アルゴリズムを提案し、同時にグラフ実現問題の複雑性を解明するものである。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路探索（MAPF）は、共有環境内で複数のエージェントが衝突を避けながら、各エージェントを始点から終点へ移動させる問題である。従来の組合せ探索手法は、エージェント数や環境規模の増大に伴い計算コストが爆発的に増加するという課題がある。また、グラフ理論における距離行列を特定の頂点数で実現可能か判定する問題などの、幾何学的な性質を持つグラフ問題も存在する。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>MAPFの分野において、環境の幾何学的情報を活用して計算効率を高め、既存のスケール可能なアルゴリズムと同等以上の品質を実現するDelayed Shortest Path (DSP) アルゴリズムを提案した。グラフ理論においては、n x nの距離行列をn+k個の頂点を持つ無向グラフで実現できるかを問う「k-CombDMR問題」を導入し、その複雑性を分類した。さらに、グラフ分割と並列計算技術に基づいた、全対最短経路問題のための2つの新しい並列化アルゴリズムを提示した。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>MAPFにおいては、凸幾何学の概念と「安全な遅延（Safe Delays）」の概念を導入し、最短回避経路の走行に適用することで、衝突を回避する経路を生成する。グラフ理論の文脈では、k-CombDMR問題の複雑性を解析するために、kの値に応じた多項式時間解法およびNP完全性の証明を用いた。全対最短経路問題に対しては、グラフを部分グラフに分割して計算し、その後統合する「Partition-then-Merge」法や「Connector-Frontier」法といった並列化手法を適用した。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>MAPFの評価では、既存のスケール可能なアルゴリズムとの比較が行われ、提案手法が計算効率および解の品質において優れているケースがあることが示された。グラフ理論の実験では、CPUスレッド数（1および6スレッド）を用いた実行時間の測定や、GPUおよびハイブリッドCPU/GPU実装によるベンチマークが行われた。また、MovingAIグリッドワールドなどのベンチマークデータセットが使用されている。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>提案されたDSPアルゴリズムは、特定のクラスのMAPFインスタンスに対しては非常に効率的であるが、すべてのケースで最適であることを保証するものではない。k-CombDMR問題については、kが3以上の場合はNP完全となるため、一般的なケースへの適用には限界がある。並列アルゴリズムの性能は、グラフの分割数や計算リソースの割り当てに依存するトレードオフが存在する。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFは、ロボット工学や物流システムにおいて極めて重要な問題であり、コスト関数としてメイクスパン（最終エージェントの到達時間）や総コスト（各エージェントの経路コストの総和）が用いられる。グラフ理論におけるグラフ実現問題は、与えられた距離制約を満たすグラフ構造を構築する古典的な問題である。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>エージェント数や環境の複雑さが増すと、従来の探索アルゴリズムでは計算時間が指数関数的に増大する。また、距離行列から元のグラフ構造を推定する問題（グラフ実現）は、計算量的に非常に困難な性質を持つ。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>「安全な遅延」を用いた最短回避経路の走行、k-CombDMR問題の複雑性分類（k=0,1,2は多項式時間、k≥3はNP完全）、グラフ分割による並列化アルゴリズムの設計。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>MovingAIグリッドワールド、合成ベンチマーク、およびスレッド数（1/6）を変えたCPU/GPU実行時間の比較実験。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>DSPアルゴリズムは一部のMAPFインスタンスで既存手法を上回る品質を示す。k-CombDMR問題はk=0,1,2で多項式時間、k≥3でNP完全である。並列アルゴリズムは、グラフ分割手法によって計算時間を短縮できる。</p></section>
+<section class="secsum"><h3>結論</h3><p>幾何学的手法はMAPFの計算効率と品質を向上させる有効な手段であり、グラフ理論における複雑性の解明と並列化技術の進展に寄与する。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>DSPアルゴリズムは特定のクラスのインスタンスに特化しており、全てのMAPF問題に汎用的に適用できるわけではない。k-CombDMR問題のNP完全性は、大規模なkに対する解法の困難さを示唆している。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、ロボットの経路計画における計算コストの削減と、グラフ理論における基礎的な計算複雑性の理解の両面に重要な貢献をしている。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェントシステムの研究者、アルゴリズムグラフ理論の専門家、および並列計算アルゴリズムの開発者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(OA-PDF) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-23
+  </footer>
+</div>
+</body>
+</html>

@@ -15459,6 +15459,39 @@
       "url": "http://arxiv.org/abs/2611.04944v1",
       "venue": "Proceedings of the 18th International Conference on Agents and Artificial Intelligence - Volume 2: ICAART; ISBN 978-989-758-796-2; ISSN 2184-433X, SciTePress, pages 1264-1274. 2026"
     },
+    "doi:10.5281/zenodo.25247994": {
+      "added": "2026-12-23",
+      "added_at": "2026-12-23T06:21:08.911273",
+      "arxiv_id": "",
+      "authors": [
+        "Devin Liu"
+      ],
+      "basis": "fulltext(oa-pdf)",
+      "citations": 0,
+      "date": "2026-12-15",
+      "doi": "10.5281/zenodo.25247994",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/doi-bec3d57af37b.html",
+      "file_en": "mapf-mapd-warehouse/doi-bec3d57af37b.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://zenodo.org/records/25247995/files/Tree-MAPF.pdf",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "fallback",
+      "selection_label": "補充候補",
+      "source_quality": "fulltext",
+      "title": "Visit-time certificates for multi-agent path finding on a tree",
+      "title_en": "Visit-time certificates for multi-agent path finding on a tree",
+      "title_ja": "木構造におけるマルチエージェント経路探索のための訪問時刻証明書",
+      "tldr": "木構造上のマルチエージェント経路探索（MAPF）において、エージェントの経路上の頂点への初回の訪問と最後の訪問のタイミングを利用して、最終到着時間の総和に関する下界を証明する手法を提案します。",
+      "tldr_en": "The paper proposes a method for proving lower bounds on the sum of final arrival times in multi-agent path finding (MAPF) on trees by utilizing the timing of first and last visits to vertices along agents' unique paths.",
+      "url": "https://openalex.org/W7252461144",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+    },
     "doi:10.65109/eusz5805": {
       "added": "2026-11-24",
       "added_at": "2026-11-24T06:13:54.923138",
@@ -15727,6 +15760,39 @@
       "tldr": "マルチタスク・マルチエージェント・ピックアップ＆デリバリー（MT-MAPD）問題において、巡回セールスマン問題（TSP）を活用してタスクグループを効率的に割り当てる手法を提案し、既存手法と比較してサービス時間を31.1%以上削減した。",
       "url": "",
       "venue": ""
+    },
+    "title:geometric methods for multi agent path finding and algorithmic graph theory": {
+      "added": "2026-12-23",
+      "added_at": "2026-12-23T06:37:47.858775",
+      "arxiv_id": "",
+      "authors": [
+        "David Fairbairn"
+      ],
+      "basis": "fulltext(oa-pdf)",
+      "citations": 0,
+      "date": "2026-11-13",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/t-f2c37b5223eb.html",
+      "file_en": "mapf-mapd-warehouse/t-f2c37b5223eb.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://etheses.durham.ac.uk/id/eprint/16957/1/Fairbairn000998218.pdf",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "fallback",
+      "selection_label": "補充候補",
+      "source_quality": "fulltext",
+      "title": "Geometric Methods for Multi-Agent Path Finding and Algorithmic Graph Theory",
+      "title_en": "Geometric Methods for Multi-Agent Path Finding and 提案手順c Graph Theory",
+      "title_ja": "マルチエージェント経路探索とアルゴリズムグラフ理論のための幾何学的手法",
+      "tldr": "本論文は、凸幾何学とアルゴリズムグラフ理論の概念を用いて、マルチエージェント経路探索（MAPF）の効率的な解決策であるDelayed Shortest Path (DSP) アルゴリズムを提案し、同時にグラフ実現問題の複雑性を解明するものである。",
+      "tldr_en": "This thesis proposes the Delayed Shortest Path (DSP) algorithm for efficient Multi-Agent Path Finding (MAPF) using geometric concepts and provides a complexity classification for the k-CombDMR problem in graph theory.",
+      "url": "https://openalex.org/W7236943897",
+      "venue": "Durham e-Theses (Durham University)"
     },
     "title:improved heuristics for multi agent path finding with con ict based search": {
       "added": "2026-08-31",

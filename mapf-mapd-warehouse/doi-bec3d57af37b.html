@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Visit-time certificates for multi-agent path finding on a tree | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="doi-bec3d57af37b.en.html" lang="en">English</a></nav>
+  <h1>Visit-time certificates for multi-agent path finding on a tree</h1>
+<p class="meta">木構造におけるマルチエージェント経路探索のための訪問時刻証明書</p>
+  <div class="meta">Devin Liu<br>採択先: Zenodo (CERN European Organization for Nuclear Research) ・ 2026-12-15 ・ source: openalex</div>
+  <div class="links"><a href="https://openalex.org/W7252461144" target="_blank" rel="noopener">原典</a> ・ <a href="https://zenodo.org/records/25247995/files/Tree-MAPF.pdf" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.5281/zenodo.25247994" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-fallback">補充候補</span><span class="chip venue">採択先 Zenodo (CERN European Organization for Nuclear Research)</span><span class="chip">公開日 2026-12-15</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 5</span><span class="chip basis-fulltext">本文(OA-PDF)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(OA-PDF)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 木構造上のマルチエージェント経路探索（MAPF）において、エージェントの経路上の頂点への初回の訪問と最後の訪問のタイミングを利用して、最終到着時間の総和に関する下界を証明する手法を提案します。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路探索（MAPF）において、ある計画が最適であることを証明するには、エージェントが待機、後退、または一時的に目標から離れるような、より低コストな計画が存在しないことを示す必要があります。本研究では、木構造（tree）という特殊なグラフ構造において、エージェントが目標に到達するために必ず通らなければならない一意の単純経路に着目しています。この経路上の頂点への訪問タイミングが、他のエージェントの目標占有や通路の交差に制約を与えるという性質を利用します。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、木構造におけるMAPFのコスト下界を証明するための新しい技術的枠組みを提示したことです。この手法により、既存のMAPF Trackerの記録（2026年12月15日時点）を上回る378の新しい下界を報告しています。また、これらの下界が最適解であることを示す、あるいは既存の記録を改善する具体的な事例を多数提示しています。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法は、各エージェントの単純経路における頂点の「初回の訪問時刻」と「最後の訪問時刻」に基づく制約を利用します。まず、エージェントが目標に到達するまで、経路上の各頂点を必ず通過しなければならないという性質から、訪問時刻の間に一定の不等式を導きます。次に、2つのエージェントの経路が逆方向に交差する場合、それらが同じ頂点やエッジを同時に占有できないことから、訪問時刻の間に時間的な分離（disjoint intervals）を課します。これらの制約を、各分岐（split）においてエージェントの通過順序の可能性を網羅的に検討する再帰的な分割プロセスによって、数学的に厳密な下界へと集約します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>Moving AIのベンチマークである「maze-128-128-1」から抽出された46のシナリオファイル、計378のインスタンスを用いて検証を行いました。検証の結果、報告されたすべての下界がMAPF Trackerの既存記録を更新しました。また、274のケースで、得られた下界と実行可能な計画のコストが一致し、最適性が証明されました。さらに、既存のコストを改善した138の計画のうち、47件で最適解が特定されました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>本手法は、グラフが木構造である場合に特化した証明手法であり、サイクルを持つ一般的なグラフへの直接的な適用については言及されていません。また、本研究で報告された結果は、単一のマップ上のシナリオ接頭辞を共有しているため、異なるマップに対する汎用的な性能を示すものではありません。本手法は、エージェントが目標に到達した後にその地点に留まるという仮定に基づいています。今後の課題として、より複雑なグラフ構造への拡張や、発見ソフトウェアの公開を通じた検証の容易化が挙げられます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント経路探索（MAPF）は、複数のエージェントが衝突を避けながら各々の目標地点へ移動する経路を求める問題です。最適解の証明は、単に「良い経路」を見つけることよりも困難であり、すべての可能性のある経路（待機や後退を含む）を排除する必要があります。木構造は、エッジの数が頂点の数より1少ないため、2点間の経路が一意に定まるという重要な性質を持っています。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>MAPFにおいて、エージェントが目標に到達した後にその場所を離れたり、他のエージェントを避けるために後退したりする場合、単純な最短経路の合計ではコストの下界を正確に評価できません。特に、エージェントが特定の通路を通過しなければならない場合、その通過タイミングが他のエージェントの移動を制限するため、より厳密な下界の算出が求められます。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>技術的な核心は、エージェントの経路上の頂点における「訪問時刻の制約」を、時間的な区間（interval）としてモデル化することにあります。経路のセグメントにおける「初回の退出」と「最後の進入」のタイミングが、衝突を避けるために互いに離れていなければならないという幾何学的な制約を、数学的な不等式へと変換します。これを、再帰的な分割（split）と、正のサイクルを検出するアルゴリズムによって、厳密な下界として計算します。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験では、Moving AIの「maze-128-128-1」マップを使用し、エージェント数を段階的に増やした46のシナリオを対象としました。比較対象として、2026年12月15日時点のMAPF Trackerの記録を使用し、新しい下界と実行可能な計画のコストを比較しました。検証プロセスでは、エージェントの動きをステップごとにシミュレーションし、衝突やルール違反がないかを厳密にチェックしました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>378のすべてのインスタンスにおいて、新しい下界が既存の記録を上回ることに成功しました。具体的には、274のケースで下界と実行可能なコストが一致し、最適性が証明されました。また、既存の記録を改善した138の計画のうち、47件で最適解が特定されました。これにより、木構造におけるMAPFの最適性証明における強力な手法が示されました。</p></section>
+<section class="secsum"><h3>結論</h3><p>本論文は、木構造におけるMAPFのコスト下界を証明するための、訪問時刻に基づく新しい証明手法を提案しました。この手法は、既存のベンチマークにおいて、多くのケースで最適解の特定や既存記録の更新を達成しました。本研究の結果は、MAPFの最適性を保証するための強力な理論的・計算的基盤を提供します。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本手法は、グラフが木構造であることを前提としており、サイクルが存在するグラフでは直接適用できません。また、検証されたインスタンスは単一のマップの接頭辞に基づいているため、マップの多様性に関する評価は含まれていません。さらに、本論文は技術的な証明に特化しており、具体的な探索アルゴリズムの詳細は公開されていません。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>MAPFの最適性を数学的に証明することは、自動化された物流やロボット制御において極めて重要です。本研究が提供する証明手法は、計算コストの高い最適化問題において、現在の解がどれほど最適に近いかを判断するための強力な指標となります。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント経路探索の理論的側面、特に最適性の証明や下界の算出に関心のある研究者や、MAPFベンチマークの精度向上を目指すエンジニアに適しています。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(OA-PDF) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-23
+  </footer>
+</div>
+</body>
+</html>
