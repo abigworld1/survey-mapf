@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verification and Automated Construction of Social Laws for MAPF (Student Abstract) | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="doi-1b009522f074.en.html" lang="en">English</a></nav>
+  <h1>Verification and Automated Construction of Social Laws for MAPF (Student Abstract)</h1>
+<p class="meta">MAPFのための社会規範の検証と自動構築</p>
+  <div class="meta">Jakub Mestek<br>採択先: Proceedings of the International Symposium on Combinatorial Search 2026 ・ 2026-08-14 ・ source: openalex</div>
+  <div class="links"><a href="https://openalex.org/W7203496802" target="_blank" rel="noopener">原典</a> ・ <a href="https://ojs.aaai.org/index.php/SOCS/article/download/43109/50669" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1609/socs.v19i1.43109" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-fallback">補充候補</span><span class="chip venue">採択先 Proceedings of the International Symposium on Combinatorial Search 2026</span><span class="chip">公開日 2026-08-14</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 5</span><span class="chip basis-fulltext">本文(OA-PDF)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(OA-PDF)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> マルチエージェント経路計画（MAPF）において、衝突を回避するための分散型フレームワークである「社会規範」の重要な性質を定義し、その自動構築に不可欠な検証手順を提案する研究です。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）は、複数のエージェントが目的地へ到達する際に互いに衝突しないようにナビゲーションする問題です。従来の集中型アプローチは中央制御が必要ですが、大規模環境や動的な環境では分散型アプローチが適しています。本研究では、エージェントが事前に定義されたルール（社会規範）に従って行動を決定する分散型フレームワークを対象としています。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の貢献は、社会規範が満たすべき「網羅性（Coverage）」と「正当性（Correctness）」という重要な性質を形式的に定義した点にあります。また、ルール間の相互作用による衝突を防ぐための「同時正当性（Concurrent Correctness）」を検証する、多項式時間で実行可能な効率的な検証手順を提案しています。これにより、手動設計に頼らない社会規範の自動構築への道を開きました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>社会規範は、状況（事前条件）と行動のペアからなる順序付けられたルールの集合として定義されます。検証プロセスでは、個々のルールが障害物や他エージェントとの衝突を引き起こさないかを確認する「局所的正当性」と、複数のルールが同時に適用された際に同じセルにエージェントが移動しないかを確認する「同時正当性」を扱います。同時正当性の検証には、エージェント間の潜在的に危険な相対位置を網羅的に検討し、集合演算を用いて矛盾する状況を特定する手法を用います。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>本論文では、シミュレーションベースの評価ではなく、形式的な検証手法の有効性を論じています。提案された検証手順は、エージェント間の相対的な位置関係の組み合わせ（5x5の近傍領域において約48ペア）を考慮することで、指数関数的な計算量を回避し、多項式時間での検証が可能であることを示しています。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>提案手法は安全性（衝突回避）を保証しますが、効率性（目的地への到達速度やデッドロックの回避）については直接的な保証を与えません。効率性を向上させるためには、学習によるルールの生成と、検証手順を用いた修正、あるいは制約充足問題としての定式化を組み合わせる必要があると考えています。今後の課題として、より大きな近傍領域への拡張や、効率性を考慮した自動構築アルゴリズムの開発が挙げられます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFはNP困難な問題であり、効率的なアルゴリズムが求められています。社会規範は、エージェントが自身の状況に基づいて行動を制限するルールセットであり、従来の学習ベースの分散型手法とは異なり、解釈可能で検証可能であるという利点があります。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>既存の社会規範は手動で設計されており、成功率や効率性、適用可能な近傍領域のサイズにおいて改善の余地があります。また、学習ベースの分散型手法は、ニューラルネットワークを用いるため、ポリシーの解釈や検証が困難であるという課題があります。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>社会規範は、事前条件（特定の場所にエージェントや障害物があるか）と、それに対する行動（待機、移動など）で構成されます。また、デッドロック解消のために、行動を確率分布として定義する「確率的社会規範」もサポートしています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>具体的な実験データは示されていませんが、検証手順の計算複雑性が、近傍のサイズとルールの数に対して多項式時間であることを理論的に示しています。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>提案された検証手順を用いることで、ルール間の競合を効率的に特定できることが示されています。これにより、安全性を担保しつつ、自動構築プロセスを導くための基盤が整いました。</p></section>
+<section class="secsum"><h3>結論</h3><p>社会規範の自動構築を実現するためには、安全性（網羅性と正当性）を保証する形式的な検証が不可欠です。本研究は、学習、制約ベースの合成、および形式検証を組み合わせた、次世代のMAPFアルゴリズム構築へのアプローチを提示しています。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>提案された検証手法は、個々のルールの安全性（局所的正当性）は確認できますが、エージェントが他者の完全な近傍を把握できないことによる不確実性は考慮されていません。また、安全性は保証するものの、効率性については直接的な保証を行っていません。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>この研究は、解釈可能で検証可能な分散型MAPFを実現するための理論的基盤を提供します。これは、自動倉庫などの実社会のアプリケーションにおいて、安全性が極めて重要となるシステムへの適用において非常に重要です。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェントシステム、分散型アルゴリズム、および形式検証を専門とする研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(OA-PDF) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-24
+  </footer>
+</div>
+</body>
+</html>

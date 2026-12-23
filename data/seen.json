@@ -13009,6 +13009,75 @@
       "url": "https://openalex.org/W7203443052",
       "venue": "Proceedings of the International Symposium on Combinatorial Search 2026"
     },
+    "doi:10.1609/socs.v19i1.43109": {
+      "added": "2026-12-24",
+      "added_at": "2026-12-24T06:12:18.193114",
+      "arxiv_id": "",
+      "authors": [
+        "Jakub Mestek"
+      ],
+      "basis": "fulltext(oa-pdf)",
+      "citations": 0,
+      "date": "2026-08-14",
+      "doi": "10.1609/socs.v19i1.43109",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/doi-1b009522f074.html",
+      "file_en": "mapf-mapd-warehouse/doi-1b009522f074.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding",
+        "MAPF"
+      ],
+      "pdf_url": "https://ojs.aaai.org/index.php/SOCS/article/download/43109/50669",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "fallback",
+      "selection_label": "補充候補",
+      "source_quality": "fulltext",
+      "title": "Verification and Automated Construction of Social Laws for MAPF (Student Abstract)",
+      "title_en": "Verification and Automated Construction of Social Laws for MAPF",
+      "title_ja": "MAPFのための社会規範の検証と自動構築",
+      "tldr": "マルチエージェント経路計画（MAPF）において、衝突を回避するための分散型フレームワークである「社会規範」の重要な性質を定義し、その自動構築に不可欠な検証手順を提案する研究です。",
+      "tldr_en": "This work defines essential properties for social laws in Multi-Agent Pathfinding (MAPF) and proposes verification procedures necessary for their automated construction.",
+      "url": "https://openalex.org/W7203496802",
+      "venue": "Proceedings of the International Symposium on Combinatorial Search 2026"
+    },
+    "doi:10.1609/socs.v19i1.43113": {
+      "added": "2026-12-24",
+      "added_at": "2026-12-24T06:25:05.383365",
+      "arxiv_id": "",
+      "authors": [
+        "Jiří Švancara",
+        "Roman Barták",
+        "Ian Miguel",
+        "Joan Espasa"
+      ],
+      "basis": "fulltext(oa-pdf)",
+      "citations": 0,
+      "date": "2026-08-14",
+      "doi": "10.1609/socs.v19i1.43113",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/doi-96fd93f27138.html",
+      "file_en": "mapf-mapd-warehouse/doi-96fd93f27138.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding",
+        "MAPF"
+      ],
+      "pdf_url": "https://ojs.aaai.org/index.php/SOCS/article/download/43113/50673",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "fallback",
+      "selection_label": "補充候補",
+      "source_quality": "fulltext",
+      "title": "Modelling Multi-Agent Pathfinding Problems by Integrating Connectivity and No-Collision Constraints (Extended Abstract)",
+      "title_en": "Modelling Multi-Agent Pathfinding Problems by Integrating Connectivity and No-Collision Constraints",
+      "title_ja": "接続性と衝突回避制約を統合したマルチエージェント経路計画問題のモデリング",
+      "tldr": "本論文は、SAT Modulo Theories (SMT) ソルバを活用して、マルチエージェント経路計画（MAPF）における接続性制約をグラフ理論プロパゲータで処理することで、従来のSATエンコーディングよりも効率的なモデルを提案しています。",
+      "tldr_en": "The paper proposes two SMT-based encodings for Multi-Agent Pathfinding (MAPF) that delegate connectivity reasoning to a graph-theory propagator, significantly reducing encoding size and improving solver performance.",
+      "url": "https://openalex.org/W7203473404",
+      "venue": "Proceedings of the International Symposium on Combinatorial Search 2026"
+    },
     "doi:10.1613/jair.1.16299": {
       "added": "2026-09-01",
       "added_at": "2026-09-01T06:02:52.229903",
