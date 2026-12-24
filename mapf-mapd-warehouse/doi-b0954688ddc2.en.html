@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ghost Agents in SAT-based Models for Multi-Agent Pathfinding (Extended Abstract) | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="doi-b0954688ddc2.html" lang="ja">日本語</a></nav>
+  <h1>Ghost Agents in SAT-based Models for Multi-Agent Pathfinding (Extended Abstract)</h1>
+
+  <div class="meta">Jiří Švancara, Roman Barták<br>Venue: Proceedings of the International Symposium on Combinatorial Search 2026 ・ 2026-08-14 ・ source: openalex</div>
+  <div class="links"><a href="https://openalex.org/W7203496670" target="_blank" rel="noopener">Original</a> ・ <a href="https://ojs.aaai.org/index.php/SOCS/article/download/43114/50674" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1609/socs.v19i1.43114" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-fallback">Additional candidate</span><span class="chip venue">Venue Proceedings of the International Symposium on Combinatorial Search 2026</span><span class="chip">Published 2026-08-14</span><span class="chip keyword-match">Keyword matches 2</span><span class="chip">Citations 0</span><span class="chip">Relevance 5</span><span class="chip basis-fulltext">full text (open-access PDF)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (open-access PDF).</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper investigates the use of &#x27;ghost agents&#x27; in SAT-based Multi-Agent Pathfinding (MAPF), proving that allowing agents to exist in multiple locations simultaneously does not invalidate solutions and can improve efficiency under certain conditions.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>Multi-Agent Pathfinding (MAPF) involves navigating multiple agents through a shared environment without collisions. A common approach is to reduce the problem to Boolean satisfiability (SAT). Standard SAT encodings typically use a &#x27;single-location&#x27; constraint, ensuring each agent occupies exactly one vertex at any given time. However, a relaxed encoding exists where this constraint is omitted, allowing an agent to appear at multiple vertices simultaneously—a phenomenon the authors term &#x27;ghost agents.&#x27; The paper explores whether these ghost agents affect the validity of the solutions and how they impact solving performance.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors introduce and formalize the concept of &#x27;ghost agents&#x27; in the context of SAT-based MAPF. They provide a proof that solutions containing ghost agents remain valid and can be converted into valid single-path solutions through simple post-processing. Additionally, the paper provides a comprehensive empirical comparison of eight different encoding combinations, covering single vs. ghost agents, eager vs. lazy conflict clause generation, and makespan vs. sum-of-costs objectives.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The problem is modeled on a graph G=(V, E) with a set of agents A. Boolean variables At(a_i, v, t) represent an agent&#x27;s presence at vertex v at time t, and Pass(a_i, u, v, t) represents movement across an edge. The &#x27;single&#x27; encoding adds a constraint that an agent can be at most at one vertex per timestep, while the &#x27;ghost&#x27; encoding omits this. Conflict constraints are handled via two strategies: &#x27;eager&#x27; (all constraints added upfront) and &#x27;lazy&#x27; (constraints added incrementally during solving). The study evaluates two optimization objectives: makespan (time for the last agent to reach its goal) and sum-of-costs (total arrival time of all agents).</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The researchers conducted experiments on grid maps ranging from 10x10 to 200x200 in size, using three layouts: empty, random, and warehouse. They generated 10 random agent placement scenarios per map, with agent counts increasing from 5 in increments of 5 until a 5-minute time limit was reached. The implementation used C++ and the CaDiCaL SAT solver, with results evaluated based on the number of solved instances.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>The empirical results reveal that no single encoding combination is superior across all scenarios. For makespan optimization, the lazy encoding performs better on large maps because it results in smaller formulas, whereas the eager encoding is superior on small maps where conflict density is high. A significant interaction was observed: the single-location constraint aids unit propagation in eager encodings, while ghost agents help the lazy framework converge faster by generating inter-ghost conflicts. For sum-of-costs optimization, the differences were minimal, as the objective&#x27;s inherent constraints limit the space available for ghost agents to exist.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>MAPF is a critical problem in logistics and warehousing. Reducing MAPF to SAT allows the use of high-performance, off-the-shelf SAT solvers, but the efficiency of this reduction depends heavily on how constraints are encoded.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The paper addresses the lack of discussion regarding the validity and performance implications of using relaxed SAT encodings that allow agents to occupy multiple locations (ghost agents) in MAPF.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The paper establishes that ghost agents do not invalidate the correctness of the pathfinding solution. It also explores the trade-offs between formula size (reduced by ghost agents) and the efficiency of unit propagation (aided by single-location constraints).</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were performed on an AMD EPYC 7543 system with 64 GB of memory, testing various map sizes, obstacle patterns, and agent densities.</p></section>
+<section class="secsum"><h3>Results</h3><p>In makespan optimization, lazy encodings were more effective on large maps, while eager encodings were better on small maps. For sum-of-costs, the performance gap between ghost and single encodings was small, with eager variants solving slightly more instances.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>Ghost agents are a valid and potentially beneficial component of SAT-based MAPF solvers, particularly when combined with lazy conflict encoding in large-scale makespan optimization problems. However, the choice of encoding must be tailored to the specific problem scale and objective function.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The study is limited to grid-based maps and does not explore non-grid graph structures. The paper also does not provide a detailed analysis of the computational overhead when ghost agents cause excessive conflicts in the lazy framework.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>This work provides theoretical and empirical guidance for designing more efficient SAT-based MAPF solvers by understanding the impact of constraint relaxation.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on SAT-based combinatorial optimization and developers of multi-agent pathfinding algorithms.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (open-access PDF) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-25
+  </footer>
+</div>
+</body>
+</html>

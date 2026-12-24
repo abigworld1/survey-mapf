@@ -12696,6 +12696,43 @@
       "url": "http://arxiv.org/abs/2507.17054v1",
       "venue": "SOCS 2025"
     },
+    "doi:10.1609/socs.v18i1.35985": {
+      "added": "2026-12-25",
+      "added_at": "2026-12-25T06:28:50.712498",
+      "arxiv_id": "",
+      "authors": [
+        "Yaakov Sherma",
+        "Eyal Weiss",
+        "Oren Salzman"
+      ],
+      "basis": "fulltext(oa-pdf)",
+      "citations": 7,
+      "date": "2025-07-19",
+      "doi": "10.1609/socs.v18i1.35985",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/doi-fed2ee4c962b.html",
+      "file_en": "mapf-mapd-warehouse/doi-fed2ee4c962b.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF",
+        "Multi-Agent Pickup and Delivery",
+        "MAPD"
+      ],
+      "pdf_url": "https://ojs.aaai.org/index.php/SOCS/article/download/35985/38140",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 4,
+      "selection": "fallback",
+      "selection_label": "補充候補",
+      "source_quality": "fulltext",
+      "title": "From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem",
+      "title_en": "From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem",
+      "title_ja": "エージェント中心から障害物中心のプランニングへ：マルチエージェント倉庫再配置問題におけるメイクスパン最適アルゴリズム",
+      "tldr": "本論文は、マルチエージェント倉庫再配置（MAWR）問題に対し、エージェントではなく障害物の動きを主軸に置いた「障害物中心」のアプローチを採用することで、初めてメイクスパン最適性を保証するNAT-CBSアルゴリズムを提案しています。",
+      "tldr_en": "This paper introduces NAT-CBS, the first makespan-optimal algorithm for the Multi-Agent Warehouse Rearrangement (MAWR) problem, which achieves superior performance by shifting the planning focus from agents to obstacles.",
+      "url": "https://www.semanticscholar.org/paper/af9accd8c6c8ded3d89e043e5d76261f5b2579ab",
+      "venue": "Symposium on Combinatorial Search 2025"
+    },
     "doi:10.1609/socs.v18i1.35993": {
       "added": "2026-08-22",
       "added_at": "2026-08-22T06:03:39.193758",
@@ -13076,6 +13113,40 @@
       "tldr": "本論文は、SAT Modulo Theories (SMT) ソルバを活用して、マルチエージェント経路計画（MAPF）における接続性制約をグラフ理論プロパゲータで処理することで、従来のSATエンコーディングよりも効率的なモデルを提案しています。",
       "tldr_en": "The paper proposes two SMT-based encodings for Multi-Agent Pathfinding (MAPF) that delegate connectivity reasoning to a graph-theory propagator, significantly reducing encoding size and improving solver performance.",
       "url": "https://openalex.org/W7203473404",
+      "venue": "Proceedings of the International Symposium on Combinatorial Search 2026"
+    },
+    "doi:10.1609/socs.v19i1.43114": {
+      "added": "2026-12-25",
+      "added_at": "2026-12-25T06:14:27.066295",
+      "arxiv_id": "",
+      "authors": [
+        "Jiří Švancara",
+        "Roman Barták"
+      ],
+      "basis": "fulltext(oa-pdf)",
+      "citations": 0,
+      "date": "2026-08-14",
+      "doi": "10.1609/socs.v19i1.43114",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/doi-b0954688ddc2.html",
+      "file_en": "mapf-mapd-warehouse/doi-b0954688ddc2.en.html",
+      "matched_keywords": [
+        "Multi-Agent Pathfinding",
+        "MAPF"
+      ],
+      "pdf_url": "https://ojs.aaai.org/index.php/SOCS/article/download/43114/50674",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "fallback",
+      "selection_label": "補充候補",
+      "source_quality": "fulltext",
+      "title": "Ghost Agents in SAT-based Models for Multi-Agent Pathfinding (Extended Abstract)",
+      "title_en": "Ghost Agents in SAT-based Models for Multi-Agent Pathfinding (Extended Abstract)",
+      "title_ja": "SATベースのマルチエージェント経路計画モデルにおけるゴーストエージェント",
+      "tldr": "本論文は、SATベースのマルチエージェント経路計画（MAPF）において、エージェントが同時に複数の場所に存在することを許容する「ゴーストエージェント」の概念を導入し、その有効性と最適解への影響を検証したものです。",
+      "tldr_en": "This paper investigates the use of 'ghost agents' in SAT-based Multi-Agent Pathfinding (MAPF), proving that allowing agents to exist in multiple locations simultaneously does not invalidate solutions and can improve efficiency under certain conditions.",
+      "url": "https://openalex.org/W7203496670",
       "venue": "Proceedings of the International Symposium on Combinatorial Search 2026"
     },
     "doi:10.1613/jair.1.16299": {

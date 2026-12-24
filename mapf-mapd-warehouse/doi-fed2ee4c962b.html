@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="doi-fed2ee4c962b.en.html" lang="en">English</a></nav>
+  <h1>From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem</h1>
+<p class="meta">エージェント中心から障害物中心のプランニングへ：マルチエージェント倉庫再配置問題におけるメイクスパン最適アルゴリズム</p>
+  <div class="meta">Yaakov Sherma, Eyal Weiss, Oren Salzman<br>採択先: Symposium on Combinatorial Search 2025 ・ 2025-07-19 ・ source: semanticscholar</div>
+  <div class="links"><a href="https://www.semanticscholar.org/paper/af9accd8c6c8ded3d89e043e5d76261f5b2579ab" target="_blank" rel="noopener">原典</a> ・ <a href="https://ojs.aaai.org/index.php/SOCS/article/download/35985/38140" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1609/socs.v18i1.35985" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-fallback">補充候補</span><span class="chip venue">採択先 Symposium on Combinatorial Search 2025</span><span class="chip">公開日 2025-07-19</span><span class="chip keyword-match">キーワード一致 4</span><span class="chip">被引用 7</span><span class="chip">関連度 4</span><span class="chip basis-fulltext">本文(OA-PDF)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(OA-PDF)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span><span class="tag">Multi-Agent Pickup and Delivery</span><span class="tag">MAPD</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、マルチエージェント倉庫再配置（MAWR）問題に対し、エージェントではなく障害物の動きを主軸に置いた「障害物中心」のアプローチを採用することで、初めてメイクスパン最適性を保証するNAT-CBSアルゴリズムを提案しています。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント倉庫再配置（MAWR）問題は、初期レイアウトから目標レイアウトへ、移動可能な障害物をエージェントが協力して移動させる計画を求める問題です。これは、多目的経路計画（MAPF）やマルチエージェントピックアップ＆デリバリー（MAPD）の自然な拡張版であり、倉庫自動化において極めて重要な応用先を持ちます。既存の手法は計算の複雑さから最適性を放棄することが一般的でした。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の最大の貢献は、MAWR問題に対して初めて「完全結合型（fully-coupled）」の探索ベースのメイクスパン最適アプローチを提示した点にあります。従来のアルゴリズムがエージェントにタスクを割り当ててから経路を計画する「エージェント中心」であったのに対し、本手法は障害物の経路を優先的に計画する「障害物中心」の視点へと転換しました。これにより、理論的な最適性の証明と、既存の最先端手法を上回る実証的な性能の両立を実現しています。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>提案手法であるNAT-CBSは、2つのフェーズを反復するアルゴリズムです。フェーズ1（Ph1）では、CBS（Conflict-Based Search）を拡張して、障害物同士の衝突を回避する最適な障害物経路を計画します。フェーズ2（Ph2）では、ネットワークフローアルゴリズムを用いて、計画された障害物経路をエージェントが実現可能かどうかを検証し、実現できない場合は「実現衝突（realization conflict）」を生成して制約に追加します。このプロセスを繰り返すことで、障害物とエージェントの両方が衝突せず、かつ目標を達成する最適な計画を導き出します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>アルゴリズムの有効性を検証するため、ランダムに生成されたグリッドマップ上のMAWRインスタンスを用いて、既存の最先端手法であるMAPF-DECOMPと比較実験を行いました。評価指標には、完了までの最大時間であるメイクスパン（makespan）を使用しています。実験の結果、NAT-CBSはMAPF-DECOMPよりも優れた（短い）解を生成し、理論通りの最適性を達成することが示されました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>NAT-CBSは最適解を保証する一方で、計算時間が非常に長くなるというトレードオフが存在します。特に、移動すべき障害物の数（タスク数）がエージェント数を超える場合、実現衝突の処理のために探索空間が爆発的に増大し、実行時間が制限を超える可能性があります。今後の課題として、解の質と計算効率のバランスを取るために、EECBSのような限定サブオプティマル（有界劣最適）なアルゴリズムを組み込んだ拡張手法の開発が挙げられます。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>マルチエージェント経路計画（MAPF）は、複数のエージェントが衝突せずに目的地へ到達する経路を求める問題です。MAWRはこれに「環境の操作（障害物の移動）」という要素を加えたもので、より複雑なタスク管理を必要とします。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>MAWR問題はNP困難またはNP完全であることが示されており、エージェントの数、障害物の数、および移動が必要な障害物の数が、問題の複雑さに大きく影響します。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>本論文では、障害物の経路計画を「タスク」として扱い、それをエージェントが実行可能かをネットワークフローで判定する、新しい問題定式化を導入しています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>8×8および15×20のグリッドマップを使用し、エージェント数、障害物数、タスク数のパラメータを変化させて検証を行いました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>実験データは、NAT-CBSがMAPF-DECOMPに対して、多くのケースでより低いメイクスパンを達成することを示しています。</p></section>
+<section class="secsum"><h3>結論</h3><p>NAT-CBSは、MAWR問題においてメイクスパン最適性を保証する初のアルゴリズムであり、実用的なシナリオにおいても既存手法より優れた性能を発揮します。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>最適性を追求する性質上、大規模な問題やタスク数が多いケースでは計算コストが極めて高くなることが課題として挙げられています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>倉庫自動化におけるロボットの効率的な配置変更は、物流システムの生産性に直結するため、この問題の解決は産業的に重要です。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェントの最適化、倉庫ロボットの経路計画、および制約付き探索アルゴリズムを研究する専門家。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(OA-PDF) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-25
+  </footer>
+</div>
+</body>
+</html>

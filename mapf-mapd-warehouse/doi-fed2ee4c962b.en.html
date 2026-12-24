@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← All papers in this topic</a> ・ <a href="../index.html">Paper Survey home</a> ・ <a href="doi-fed2ee4c962b.html" lang="ja">日本語</a></nav>
+  <h1>From Agent Centric to Obstacle Centric Planning: A Makespan-Optimal Algorithm for the Multi-Agent Warehouse Rearrangement Problem</h1>
+
+  <div class="meta">Yaakov Sherma, Eyal Weiss, Oren Salzman<br>Venue: Symposium on Combinatorial Search 2025 ・ 2025-07-19 ・ source: semanticscholar</div>
+  <div class="links"><a href="https://www.semanticscholar.org/paper/af9accd8c6c8ded3d89e043e5d76261f5b2579ab" target="_blank" rel="noopener">Original</a> ・ <a href="https://ojs.aaai.org/index.php/SOCS/article/download/35985/38140" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1609/socs.v18i1.35985" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-fallback">Additional candidate</span><span class="chip venue">Venue Symposium on Combinatorial Search 2025</span><span class="chip">Published 2025-07-19</span><span class="chip keyword-match">Keyword matches 4</span><span class="chip">Citations 7</span><span class="chip">Relevance 4</span><span class="chip basis-fulltext">full text (open-access PDF)</span><span class="chip reading-value">Reading value 4/5</span><div class="rating-reason">Provisional rating estimated from citation count, full-text availability, and summary depth.</div></div>
+  <div class="source-notice fulltext">Full text retrieved: this summary is based on full text (open-access PDF).</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span><span class="tag">Multi-Agent Pickup and Delivery</span><span class="tag">MAPD</span></div>
+  <div class="tldr"><strong>In short:</strong> This paper introduces NAT-CBS, the first makespan-optimal algorithm for the Multi-Agent Warehouse Rearrangement (MAWR) problem, which achieves superior performance by shifting the planning focus from agents to obstacles.</div>
+<section class="qa"><h2>What is this paper about?</h2><p>The Multi-Agent Warehouse Rearrangement (MAWR) problem involves planning collision-free paths for agents to move obstacles from an initial layout to a goal layout. It is a complex variant of Multi-Agent Path Finding (MAPF) and Multi-Agent Pickup and Delivery (MAPD), both critical for warehouse automation. While MAPF and MAPD are well-studied, MAWR presents unique challenges due to the interaction between agents and movable obstacles.</p></section>
+<section class="qa"><h2>What is new compared with prior work?</h2><p>The authors present the first fully-coupled, search-based, makespan-optimal approach for the MAWR problem. They introduce a paradigm shift from agent-centric planning, where tasks are assigned to agents, to obstacle-centric planning, where obstacle trajectories are prioritized. This approach provides the first theoretical guarantee of makespan optimality for the MAWR problem while outperforming existing state-of-the-art methods in empirical tests.</p></section>
+<section class="qa"><h2>What is the key technical idea?</h2><p>The proposed NAT-CBS algorithm operates through an iterative two-phase process. In Phase 1 (Ph1), an adaptation of the Conflict-Based Search (CBS) framework is used to find optimal, collision-free paths for the movable obstacles. In Phase 2 (Ph2), a network-flow 提案手順s employed to determine if the planned obstacle paths can be realized by the available agents without collisions. If the obstacle paths cannot be realized, a &#x27;realization conflict&#x27; is identified and added as a constraint to the search tree, and the process repeats until a valid, optimal plan is found.</p></section>
+<section class="qa"><h2>How was it validated?</h2><p>The researchers validated NAT-CBS by comparing it against MAPF-DECOMP on various grid map instances (8×8 and 15×20). The evaluation focused on the makespan (the total time to complete the rearrangement) across different numbers of agents, obstacles, and tasks. Empirical results demonstrate that NAT-CBS consistently achieves lower solution costs and maintains optimality compared to the baseline.</p></section>
+<section class="qa"><h2>What are the limitations and open questions?</h2><p>While NAT-CBS guarantees makespan optimality, it faces significant computational challenges as problem complexity increases. Specifically, when the number of tasks exceeds the number of agents, the algorithm may encounter numerous realization conflicts, leading to exponential growth in search time. The authors suggest that future work should focus on developing bounded-suboptimal variants of NAT-CBS to balance solution quality with computational efficiency.</p></section>
+
+<h2 class="secs-title">Detailed section summary</h2>
+<section class="secsum"><h3>Background</h3><p>Multi-Agent Path Finding (MAPF) focuses on moving agents to goals without collisions. MAWR extends this by requiring agents to manipulate the environment by moving obstacles to achieve a target layout.</p></section>
+<section class="secsum"><h3>Limitations of prior work</h3><p>The MAWR problem is computationally hard (NP-hard/NP-complete), making it difficult to find optimal solutions for large-scale warehouse environments.</p></section>
+<section class="secsum"><h3>Technical highlights</h3><p>The core technical novelty lies in the decoupling of obstacle path planning from agent task assignment, using network flow to bridge the two via realization conflicts.</p></section>
+<section class="secsum"><h3>Experiments</h3><p>Experiments were conducted on 8×8 and 15×20 grid maps with varying numbers of agents (n), obstacles (m), and tasks (t).</p></section>
+<section class="secsum"><h3>Results</h3><p>The results show that NAT-CBS achieves a lower solution cost ratio compared to MAPF-DECOMP and successfully solves instances that require complex coordination.</p></section>
+<section class="secsum"><h3>Conclusion</h3><p>NAT-CBS is the first algorithm to provide a makespan-optimal solution for MAWR, proving its effectiveness through both theoretical proofs and empirical validation.</p></section>
+<section class="secsum"><h3>Limitations and open problems</h3><p>The high computational cost of ensuring optimality is a primary limitation, particularly in instances with high task-to-agent ratios.</p></section>
+<section class="secsum"><h3>Why it matters to MAPF researchers</h3><p>Efficient warehouse rearrangement is vital for the scalability and productivity of automated logistics systems.</p></section>
+<section class="secsum"><h3>Who should read this paper</h3><p>Researchers working on multi-agent coordination, warehouse robotics, and optimal path planning algorithms.</p></section>
+
+
+  <footer>
+    ⚠ This page is <strong>automatically generated and summarized by AI</strong> and may contain errors. Always consult the original paper for authoritative details.<br>
+    Evidence: full text (open-access PDF) ・ Summary engine: local-llm:gemma-4-26b-a4b-it ・ Generated: 2026-12-25
+  </footer>
+</div>
+</body>
+</html>

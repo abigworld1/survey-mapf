@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ghost Agents in SAT-based Models for Multi-Agent Pathfinding (Extended Abstract) | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="doi-b0954688ddc2.en.html" lang="en">English</a></nav>
+  <h1>Ghost Agents in SAT-based Models for Multi-Agent Pathfinding (Extended Abstract)</h1>
+<p class="meta">SATベースのマルチエージェント経路計画モデルにおけるゴーストエージェント</p>
+  <div class="meta">Jiří Švancara, Roman Barták<br>採択先: Proceedings of the International Symposium on Combinatorial Search 2026 ・ 2026-08-14 ・ source: openalex</div>
+  <div class="links"><a href="https://openalex.org/W7203496670" target="_blank" rel="noopener">原典</a> ・ <a href="https://ojs.aaai.org/index.php/SOCS/article/download/43114/50674" target="_blank" rel="noopener">PDF</a> ・ <a href="https://doi.org/10.1609/socs.v19i1.43114" target="_blank" rel="noopener">DOI</a></div>
+  <div class="paper-facts"><span class="chip selection-fallback">補充候補</span><span class="chip venue">採択先 Proceedings of the International Symposium on Combinatorial Search 2026</span><span class="chip">公開日 2026-08-14</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 5</span><span class="chip basis-fulltext">本文(OA-PDF)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(OA-PDF)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Pathfinding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> 本論文は、SATベースのマルチエージェント経路計画（MAPF）において、エージェントが同時に複数の場所に存在することを許容する「ゴーストエージェント」の概念を導入し、その有効性と最適解への影響を検証したものです。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路計画（MAPF）は、衝突を避けながら複数のエージェントを目的地へ導く問題であり、計算量的に困難な問題として知られています。既存のSATベースのMAPFソルバーは、各エージェントが各タイムステップで正確に1つの場所にいることを制約として課す「シングルエンコーディング」を用いるのが一般的です。一方で、この制約を省略してエージェントが複数の場所に同時に存在することを許容する「ゴーストエージェント」的なエンコーディングも存在しますが、その数学的な妥当性や実用的な影響については十分に議論されていませんでした。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究の主な貢献は、ゴーストエージェントが含まれる解であっても、単純な後処理によって有効な単一の経路を復元できることを証明し、解の妥当性が損なわれないことを示した点にあります。また、ゴーストエージェントを用いた緩和されたエンコーディングが、数式のサイズを縮小させる効果を持つことを明らかにしました。さらに、ゴーストエージェント、衝突制約の生成手法（Eager/Lazy）、最適化対象（Makespan/Sum-of-costs）の全組み合わせを網羅的に比較検証しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>研究では、グラフ G=(V, E) とエージェント集合 A を定義し、各エージェントの存在を示すBoolean変数 At(a_i, v, t) と移動を示す Pass(a_i, u, v, t) を用いてSAT式を構築します。シングルエンコーディングでは「各時刻に各エージェントは高々1つの頂点に存在する」という制約を加えますが、ゴーストエンコーディングではこれを省略します。衝突制約については、最初から全ての制約を追加する「Eager（貪欲）」方式と、ソルバーの解に応じて逐次的に追加する「Lazy（遅延）」方式の2種類を検討しました。最適化対象には、全エージェントの完了時刻の最大値であるMakespanと、各エージェントの到着時刻の総和であるSum-of-costsを用いました。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>検証には、10x10から200x200のグリッドマップ（空、ランダム、倉庫の3つのレイアウト）を使用し、各マップにつき10個のランダムなエージェント配置シナリオを生成しました。エージェント数は5から5刻みで増やし、5分間の制限時間を設けて実験を行いました。実装にはC++とCaDiCaL SATソルバーを使用し、実験結果は解決したインスタンス数に基づいて評価されました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>実験の結果、Makespan最適化においては、大規模マップでは数式のサイズが小さくなるLazyエンコーディングがEagerを上回りましたが、小規模マップではEagerが優位であるという結果が得られました。また、Eager方式ではシングルエンコーディングが、Lazy方式ではゴーストエージェントがそれぞれ有利になるという、手法間の相互作用が確認されました。Sum-of-costs最適化においては、ゴーストエージェントによる恩恵は小さく、モデル間の差も僅かでした。これは、Sum-of-costsがエージェントの到達可能な位置を厳しく制限するため、ゴーストエージェントが発生する余地が少ないためであると考察されています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFは倉庫管理などの実社会のアプリケーションにおいて極めて重要であり、SATへの還元は強力な手法の一つです。SATソルバーの性能を最大限に引き出すためには、制約の数と数式のサイズ、および変数間の伝播効率のバランスが重要となります。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>エージェントが同時に複数の場所に存在することを許容する緩和されたSATエンコーディングが、実際のMAPF問題の解として正当であり、かつ計算効率を向上させるかどうかを明らかにすること。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>ゴーストエージェントが存在する場合でも、各エージェントが最終的に1つの経路に収束することを保証する後処理手法の確立。Eager/LazyおよびSingle/Ghostの組み合わせによる、制約の密度と伝播効率のトレードオフの分析。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>AMD EPYC 7543 CPUと64GBメモリを使用し、多様なマップサイズとエージェント密度、および3つの異なる障害物配置パターンを用いて、8つのエンコーディングの組み合わせを比較。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>Makespan最適化では、大規模マップではLazy/Ghostの組み合わせが有利な傾向にあり、小規模マップではEager/Singleが優位でした。Sum-of-costsでは、ゴーストエージェントの有無による性能差は限定的でした。</p></section>
+<section class="secsum"><h3>結論</h3><p>ゴーストエージェントを用いたエンコーディングは、MAPFのSATベースの解決において有効な手法であり、特定の条件下（特に大規模なMakespan最適化問題におけるLazyエンコーディングとの組み合わせ）で高いパフォーマンスを発揮します。ただし、すべてのケースで万能な組み合わせが存在するわけではなく、問題の規模や目的関数に応じて最適な戦略を選択する必要があります。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本論文の実験範囲はグリッドマップに限定されており、より複雑なグラフ構造における挙動は示されていません。また、ゴーストエージェントの発生が極端に多い場合の計算コストの増大については詳細な分析が不足しています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>SATベースのMAPFソルバーの設計において、制約の緩和が計算効率に与える影響を理論と実験の両面から示した点は、アルゴリズム設計において重要です。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>SATベースの組合せ最適化アルゴリズムを研究する専門家、およびMAPFの効率的なソルバーを開発するエンジニア。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(OA-PDF) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-25
+  </footer>
+</div>
+</body>
+</html>
