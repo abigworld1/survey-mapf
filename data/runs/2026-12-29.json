@@ -6,8 +6,8 @@
     {
       "added": [],
       "already_added": 0,
-      "candidates_total": 388,
-      "fresh_total": 174,
+      "candidates_total": 499,
+      "fresh_total": 285,
       "k": 2,
       "label": "自動倉庫におけるマルチエージェント計画・タスク形成最適化",
       "picked_initial": 2,
@@ -301,23 +301,23 @@
           "query": "Multi-Task Multi-Agent Pickup and Delivery"
         },
         "openalex/important/q5": {
-          "error": "<HTTPError 429: 'Too Many Requests'>",
+          "count": 25,
           "query": "Lifelong Multi-Agent Path Finding"
         },
         "openalex/important/q6": {
-          "error": "<HTTPError 429: 'Too Many Requests'>",
+          "count": 25,
           "query": "Online Multi-Agent Path Finding"
         },
         "openalex/recent/q1": {
-          "error": "<HTTPError 429: 'Too Many Requests'>",
+          "count": 25,
           "query": "Multi-Agent Path Finding"
         },
         "openalex/recent/q2": {
-          "error": "<HTTPError 429: 'Too Many Requests'>",
+          "count": 25,
           "query": "Multi-Agent Pathfinding"
         },
         "openalex/recent/q3": {
-          "error": "<HTTPError 429: 'Too Many Requests'>",
+          "count": 25,
           "query": "Multi-Agent Pickup and Delivery"
         },
         "openalex/recent/q4": {
@@ -325,11 +325,11 @@
           "query": "Multi-Task Multi-Agent Pickup and Delivery"
         },
         "openalex/recent/q5": {
-          "error": "<HTTPError 429: 'Too Many Requests'>",
+          "count": 25,
           "query": "Lifelong Multi-Agent Path Finding"
         },
         "openalex/recent/q6": {
-          "error": "<HTTPError 429: 'Too Many Requests'>",
+          "count": 25,
           "query": "Online Multi-Agent Path Finding"
         },
         "semanticscholar/important/q1": {
@@ -343,5 +343,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-29T06:00:02+09:00"
+  "generated_at": "2026-12-29T06:22:01+09:00"
 }
