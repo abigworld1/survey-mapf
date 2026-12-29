@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>W3C: Learning Who-What-When Coordination for Heuristic Lifelong Multi-Agent Path Finding in Warehouse Automation | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2612.43337.en.html" lang="en">English</a></nav>
+  <h1>W3C: Learning Who-What-When Coordination for Heuristic Lifelong Multi-Agent Path Finding in Warehouse Automation</h1>
+<p class="meta">W3C: 倉庫自動化におけるヒューリスティックな生涯型マルチエージェント経路計画のための Who-What-When 協調学習</p>
+  <div class="meta">Yang Shen, Zhenyi Yi, Ziyi Zhao, Yingtao Ren, Lijun Sun, Linrong Shi, Chin-Teng Lin, Yuhui Shi<br>採択先: 未取得 ・ 2026-12-27 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.43337v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2612.43337v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip">公開日 2026-12-27</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 8</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">Lifelong Multi-Agent Path Finding</span></div>
+  <div class="tldr"><strong>一言で:</strong> W3Cは、既存のヒューリスティックな経路計画アルゴリズムに、誰が、何を、いつ協調すべきかを学習するモジュールを統合することで、倉庫内のマルチエージェント経路計画（LMAPF）の処理能力を向上させるフレームワークです。</div>
+<section class="qa"><h2>どんなもの？</h2><p>倉庫自動化における生涯型マルチエージェント経路計画（LMAPF）は、継続的なタスクストリームの中で、限られた実行時間内に多数のエージェントを衝突なく移動させる必要があります。従来の優先度ベースのヒューリスティック手法は、手作業による優先度設定が混雑時にスループットを低下させる課題があり、一方で純粋な学習ベースの手法は、訓練コストの増大、限定的な汎化性能、およびスケーラビリティのボトルネックが問題となっていました。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本研究は、既存のソルバーの計画メカニズムを維持したまま、優先度を調整する「優先度残差（priority-residual）」学習を導入するW3Cを提案します。W3Cは、アクター・クリティック構造を用いて、隣接するエージェントの誰が、どのような情報を、いつ交換すべきかを学習します。これにより、既存のソルバーを「協調インターフェース」として再利用可能な形で強化できることを示しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>W3Cは、グラフベースの協調ポリシーと優先度アダプターで構成されます。エージェントは、空間状態、優先度状態、時間的コンテキスト、システムコンテキストを含むローカルな相互作用グラフを観測します。学習にはPPO（Proximal Policy Optimization）が用いられ、W3Cが予測する有界な優先度残差は、アダプターを介してバックボーンとなるソルバーの優先度インターフェースにマッピングされます。これにより、低レベルの経路計画や衝突回避は既存のソルバーに任せたまま、優先度の順序のみを最適化します。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>AmazonとSymboticという2つの倉庫マップを用いて、EPIBTをバックボーンとしたW3C-EPIBTの性能を評価しました。実験の結果、W3C-EPIBTはEPIBTと比較して、Amazonで14.60%、Symboticで14.60%（※原文の記述に基づく）多くのタスクを完了しました。また、再学習なしでのゼロショット転送において、PIBTで5.68%、WPPLで8.18%のスループット向上を達成しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>W3Cは、再学習なしで複数のバックボーン（PIBT, WPPL等）に適用可能な再利用可能なインターフェースであることを示しましたが、RHCR-PBSではスループットが低下するという結果も得られました。これは、W3Cの導入による計算負荷やリソース需要が、マップの制約やバックボーンの特性によって、協調による利益を相殺してしまう可能性があることを示唆しています。また、評価は訓練に使用した2つのレイアウトに限定されており、未知のレイアウトへの汎化性能については今後の課題です。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>倉庫自動化では、多数のロボットが狭い通路や保管エリアを移動するため、高度な協調が不可欠です。従来のMAPF（経路計画）は、単発の目標達成を目的とするものが多いですが、LMAPFは継続的なタスク実行における長期的なスループットを重視します。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>LMAPFにおいて、エージェント間の混雑を回避しつつ、限られた計算時間内で最大限のタスクを完了させるための効率的な協調メカニズムの構築が求められています。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>アクター・クリティック構造を用いたグラフニューラルネットワーク、優先度残差を用いたバックボーンとの分離、およびローカル相互作用グラフに基づく情報の集約が技術的な核心です。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>Amazon（低密度）とSymbotic（高密度）のマップを使用し、5つのランダムシードを用いて、EPIBT、PIBT、RHCR-PBS、RL-RH-PP、WPPL、PBSなどの既存手法と比較しました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>W3C-EPIBTは、テストされたすべてのエージェント規模において、EPIBTよりも高い平均タスク完了数を記録し、特にSymboticマップにおいて顕著な改善が見られました。</p></section>
+<section class="secsum"><h3>結論</h3><p>W3Cは、ヒューリスティックなソルバーの計画能力を維持しつつ、学習によって協調を強化できる強力なフレームワークであり、複数のソルバーへのゼロショット転送が可能です。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>計算オーバーヘッドの増大、バックボーンやマップ構成による効果の変動、および未知の環境への汎化性能に関する検証不足が挙げられます。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、強化学習の柔軟性とヒューリスティック手法の効率性を組み合わせることで、実用的な倉庫自動化システムへの適用可能性を広げました。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>マルチエージェント経路計画、ロボット工学、強化学力学、および倉庫自動化の研究者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2026-12-30
+  </footer>
+</div>
+</body>
+</html>
