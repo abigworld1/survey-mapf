@@ -276,10 +276,10 @@
           "query": "Multi-Agent Path Finding + Multi-Agent Pathfinding + Multi-Agent Pickup and Delivery + Multi-Task Multi-Agent Pickup and Delivery + Lifelong Multi-Agent Path Finding + Online Multi-Agent Path Finding"
         },
         "candidate_cache/important": {
-          "count": 53
+          "count": 54
         },
         "candidate_cache/recent": {
-          "count": 52
+          "count": 53
         },
         "openalex/important/q1": {
           "count": 25,
@@ -340,5 +340,5 @@
       }
     }
   ],
-  "generated_at": "2026-12-31T06:00:02+09:00"
+  "generated_at": "2026-12-31T06:11:12+09:00"
 }
