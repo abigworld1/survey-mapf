@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Arterial: Practical and Complete Multi-Agent Path Finding in Polynomial Time | Paper Survey</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#121212; color:#e8e8e8;
+         font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;
+         line-height:1.8; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:13px; margin-bottom:20px; }
+  nav a { color:#9ad; text-decoration:none; }
+  h1 { font-size:1.5rem; line-height:1.5; margin:0 0 12px; }
+  .meta { color:#9a9a9a; font-size:13px; }
+  .links a { color:#7cc6ff; text-decoration:none; margin-right:4px; }
+  .paper-facts { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+  .chip { color:#d7dde1; background:#20272b; border:1px solid #3b4a50;
+          border-radius:999px; padding:2px 8px; font-size:11.5px; line-height:1.5; }
+  .chip.selection-important { border-color:#d9b65f; color:#f0d891; }
+  .chip.selection-recent { border-color:#4a90d9; color:#9bcfff; }
+  .chip.basis-abstract { border-color:#8a6a3a; color:#e0bc7a; }
+  .chip.reading-value { border-color:#7ec699; color:#a7dfb8; }
+  .rating-reason { flex-basis:100%; color:#b8b8b8; font-size:12.5px; margin-top:2px; }
+  .source-notice { padding:9px 12px; border-radius:6px; font-size:13px; margin:12px 0 0; }
+  .source-notice.fulltext { background:#18231d; border-left:3px solid #7ec699; color:#dceee2; }
+  .source-notice.abstract { background:#2a2117; border-left:3px solid #d9b65f; color:#edd5aa; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { color:#cfd8dc; background:#263238; border:1px solid #3b4a50;
+         border-radius:999px; padding:2px 8px; font-size:11px; line-height:1.5; }
+  .tldr { background:#1c2533; border-left:3px solid #4a90d9; padding:12px 16px;
+          border-radius:6px; margin:18px 0 26px; }
+  .qa { margin:0 0 20px; }
+  .qa h2 { font-size:1.02rem; color:#7ec699; border-bottom:1px solid #2a2a2a;
+           padding-bottom:6px; margin:0 0 8px; }
+  .qa p { margin:0; }
+  .secs-title { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                padding-bottom:6px; margin:34px 0 14px; }
+  .secsum { margin:0 0 16px; }
+  .secsum h3 { font-size:0.98rem; color:#b9c6d6; margin:0 0 6px; }
+  .secsum p { margin:0; color:#d6d6d6; }
+  .followups { margin:34px 0 8px; }
+  .followups h2 { font-size:1.1rem; color:#cda; border-bottom:1px solid #2a2a2a;
+                  padding-bottom:6px; margin:0 0 14px; }
+  .dialogue { margin:0 0 18px; }
+  .turn { display:grid; grid-template-columns:32px 1fr; gap:9px; margin:9px 0; }
+  .speaker { width:28px; height:28px; border-radius:50%; display:flex; align-items:center;
+             justify-content:center; font-size:12px; font-weight:700; }
+  .turn.question .speaker { background:#263238; color:#b9d8e6; }
+  .turn.answer .speaker { background:#1f3327; color:#a7dfb8; }
+  .bubble { background:#181d20; border:1px solid #2d383d; border-radius:8px;
+            padding:9px 11px; color:#d8d8d8; }
+  .bubble h3 { font-size:0.98rem; color:#b9c6d6; margin:0.8em 0 0.35em; }
+  .bubble h3:first-child { margin-top:0; }
+  .bubble p { margin:0 0 0.65em; }
+  .bubble p:last-child { margin-bottom:0; }
+  .bubble ul { margin:0.35em 0 0.65em 1.25em; padding:0; }
+  .bubble li { margin:0.2em 0; }
+  .bubble .table-wrap { overflow-x:auto; margin:0.45em 0 0.8em; }
+  .bubble table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  .bubble th, .bubble td { border:1px solid #2d383d; padding:6px 8px; vertical-align:top; }
+  .bubble th { background:#20282c; color:#dce7ed; font-weight:700; }
+  .bubble code { background:#11181b; border:1px solid #2b363a; border-radius:4px;
+                 padding:0 0.25em; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .turn.question .bubble { color:#e6edf0; }
+  .dialogue-meta { color:#888; font-size:12px; margin:5px 0 0 41px; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #2a2a2a;
+           color:#888; font-size:12px; }
+  mjx-container { max-width:100%; overflow-x:auto; overflow-y:hidden;
+                  box-sizing:border-box; -webkit-overflow-scrolling:touch; }
+  mjx-container[display="true"] { display:block; padding:0.2em 0; }
+  mjx-container[jax="SVG"] > svg { max-width:none !important; }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← この分野の一覧</a> ・ <a href="../index.html">Paper Survey トップ</a> ・ <a href="2612.48637.en.html" lang="en">English</a></nav>
+  <h1>Arterial: Practical and Complete Multi-Agent Path Finding in Polynomial Time</h1>
+<p class="meta">Arterial: 多項式時間で動作する実用的かつ完全なマルチエージェント経路探索</p>
+  <div class="meta">Andy Li, Daniel Harabor<br>採択先: 未取得 ・ 2026-12-30 ・ source: arxiv</div>
+  <div class="links"><a href="http://arxiv.org/abs/2612.48637v1" target="_blank" rel="noopener">原典</a> ・ <a href="https://arxiv.org/pdf/2612.48637v1" target="_blank" rel="noopener">PDF</a></div>
+  <div class="paper-facts"><span class="chip selection-important">重要論文</span><span class="chip">公開日 2026-12-30</span><span class="chip keyword-match">キーワード一致 2</span><span class="chip">被引用 0</span><span class="chip">関連度 5</span><span class="chip basis-fulltext">本文(arXiv)</span><span class="chip reading-value">読む価値 4/5</span><div class="rating-reason">被引用数、本文取得状況、要約量から推定した暫定評価。</div></div>
+  <div class="source-notice fulltext">本文取得済み: 本文(arXiv)を根拠に要約しています。</div>
+<div class="tags"><span class="tag">Multi-Agent Path Finding</span><span class="tag">MAPF</span></div>
+  <div class="tldr"><strong>一言で:</strong> Arterialは、多項式時間での動作と完全性を両立させ、従来のルールベース手法よりも大幅に低コストな解を提供する新しいMAPFアルゴリズムです。</div>
+<section class="qa"><h2>どんなもの？</h2><p>マルチエージェント経路探索（MAPF）において、既存のアルゴリズムには「計算時間が非多項式時間である（LaCAM2など）」、あるいは「解の完結性が保証されない（PIBTなど）」というトレードオフが存在します。特に大規模で高密度な環境では、既存の完全な手法は計算コストやメモリ消費が膨大になる課題がありました。本研究は、これらの課題を解決する新しいアプローチを提案しています。</p></section>
+<section class="qa"><h2>先行研究と比べてどこがすごい？</h2><p>本論文の主な貢献は、多項式時間での実行、すべての連結有限グラフにおける完全性の保証、そして最適解に近い高品質な解の生成を同時に実現した点にあります。既存の完全なルールベース手法（TASSやPMR）と比較して、解のコストを数千倍から数万倍も削減することに成功しました。また、最大50万エージェントという極めて大規模な設定においても、メモリ不足に陥ることなく動作する高いスケーラビリティを実証しました。</p></section>
+<section class="qa"><h2>技術や手法のキモはどこ？</h2><p>Arterialは、グラフを「TECC（最大2-辺連結成分）」と「ブランチ（橋からなる部分グラフ）」に分解する階層的なアプローチを採用しています。まず、グラフを構成するスケルトンツリー（骨格木）に沿ってエージェントを目的地に近いコンポーネントへと導く「ハイレベル・ポリシー」を実行します。次に、各コンポーネント内では、目的地または次の分岐へとエージェントを誘導する「ローレベル・ポリシー」を適用します。この階層構造により、局所的な衝突回避と大局的な経路確保を効率的に両立させています。</p></section>
+<section class="qa"><h2>どうやって有効だと検証した？</h2><p>5つの標準的なMAPFドメイン（warehouse, rooms, city, game, maze）を用い、計407,500件のインスタンスで評価を行いました。比較対象として、PIBT（ポリシーベース）、PIBT+PMR（ハイブリッド）、およびLaCAM2（探索ベース）を使用しています。結果として、ArterialはPIBTが解けなかったケースを含む全インスタンスを解決し、PMRよりも劇的に低いコストを達成しました。また、50万エージェント規模のテストでは、LaCAM2がメモリ不足で停止する中で、Arterialは安定して動作しました。</p></section>
+<section class="qa"><h2>議論はある？（限界・課題）</h2><p>Arterialは、計算効率と解の品質のバランスにおいて優れた特性を示していますが、非常に高密度な環境ではPIBTのような単純なポリシーベース手法よりも計算時間がわずかに増加する傾向があります。しかし、そのオーバーヘッドは数パーセント程度と極めて軽微です。本手法は、大規模な自動倉庫や都市部の自動運転車のような、数万から数十万規模のエージェントを扱う実社会のアプリケーションに非常に適しています。</p></section>
+
+<h2 class="secs-title">セクション別の詳細要約</h2>
+<section class="secsum"><h3>研究背景</h3><p>MAPFは、衝突を避けながら複数のエージェントを始点から終点まで移動させる問題です。産業界では、数千台のロボットが稼働する倉庫や、都市部の数万台の自動運転車などの制御にMAPFの技術が求められています。従来の解法は、最適性を追求すると計算量が爆発し、計算速度を優先すると解の品質が著しく低下するという問題に直面していました。</p></section>
+<section class="secsum"><h3>既存研究の問題点</h3><p>既存のMAPFアルゴリズムは、計算量、完全性、解の品質の3つの要素のすべてを同時に満たすことが困難でした。探索ベースの手法は最適に近い解を出しますが、大規模問題ではメモリや時間の制約で解を見つけられません。一方で、ルールベースの手法は高速ですが、エージェントが渋滞に巻き込まれた際に非常に長い経路（高コストな解）を生成してしまう欠点がありました。</p></section>
+<section class="secsum"><h3>技術的なポイント</h3><p>本手法の核心は、グラフのトポロジーに基づいた階層的な分解にあります。Tarjanのアルゴリズムを用いて橋（bridge）を特定し、グラフをTECCとブランチに分割することで、エージェントの移動を「大局的な移動」と「局所的な移動」に分離しています。これにより、複雑なネットワーク構造においても、エージェントがデッドロックに陥ることなく、効率的に目的地へ到達できる理論的な保証を与えています。</p></section>
+<section class="secsum"><h3>実験内容</h3><p>実験では、標準的なベンチマークに加え、新たに生成された高密度な環境も使用しました。エージェント数は1,000から400,000、さらには500,000に及ぶ極端な設定まで検証しています。計算リソースはAMD EPYCサーバーを使用し、実行時間は90秒の制限を設けて評価しました。</p></section>
+<section class="secsum"><h3>実験結果</h3><p>Arterialは、PIBTが58.2%しか解けない問題群に対し、100%の成功率を記録しました。コスト面では、PMRと比較して中央値で1,238倍も低いコストを実現しています。また、LaCAM2が2万エージェント付近でメモリ不足に陥るのに対し、Arterialは50万エージェントでも31.1 GiBのメモリで完遂しました。</p></section>
+<section class="secsum"><h3>結論</h3><p>Arterialは、効率的なオンライン計画と完全性を維持するリファインメント段階を組み合わせた、実用的なMAPFアルゴリズムです。大規模かつ高密度な環境においても、高いスケーラビリティと優れた解の品質を両立しており、次世代のマルチエージェントシステムにおける強力な基盤技術となり得ます。</p></section>
+<section class="secsum"><h3>限界・課題</h3><p>本論文の範囲内では、動的に変化するグラフ構造や、エージェントの移動コストが一定でないケースについての詳細な分析は行われていません。また、非常に高密度な環境では、PIBTと比較してわずかな計算オーバーヘッドが発生することが示されています。</p></section>
+<section class="secsum"><h3>MAPF研究者にとっての重要性</h3><p>本研究は、MAPFの理論的な完全性と実用的なスケーラビリティの間の溝を埋める重要な成果です。特に、数万から数十万のエージェントを扱う必要がある自動化社会のインフラにおいて、信頼性と効率性を両立した解法を提供します。</p></section>
+<section class="secsum"><h3>どんな人が読むべきか</h3><p>大規模なマルチエージェントシステムの経路計画を必要とする研究者、自動倉庫や自動運転の制御アルゴリズムを開発するエンジニア、およびMAPFの理論的限界に挑む計算機科学者。</p></section>
+
+
+  <footer>
+    ⚠ このページは <strong>AIによる自動生成・要約</strong>です（誤りを含む可能性があります）。正確な内容は必ず原典をご確認ください。<br>
+    情報源: 本文(arXiv) ・ 要約エンジン: local-llm:gemma-4-26b-a4b-it ・ 生成日: 2027-01-01
+  </footer>
+</div>
+</body>
+</html>

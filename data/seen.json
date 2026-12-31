@@ -11086,6 +11086,40 @@
       "url": "http://arxiv.org/abs/2612.44327v1",
       "venue": ""
     },
+    "arxiv:2612.48637": {
+      "added": "2027-01-01",
+      "added_at": "2027-01-01T06:24:52.865193",
+      "arxiv_id": "2612.48637",
+      "authors": [
+        "Andy Li",
+        "Daniel Harabor"
+      ],
+      "basis": "fulltext(arxiv)",
+      "citations": 0,
+      "date": "2026-12-30",
+      "doi": "",
+      "engine": "local-llm:gemma-4-26b-a4b-it",
+      "file": "mapf-mapd-warehouse/2612.48637.html",
+      "file_en": "mapf-mapd-warehouse/2612.48637.en.html",
+      "matched_keywords": [
+        "Multi-Agent Path Finding",
+        "MAPF"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.48637v1",
+      "reading_value": 4,
+      "reading_value_reason": "被引用数、本文取得状況、要約量から推定した暫定評価。",
+      "relevance": 5,
+      "selection": "important",
+      "selection_label": "重要論文",
+      "source_quality": "fulltext",
+      "title": "Arterial: Practical and Complete Multi-Agent Path Finding in Polynomial Time",
+      "title_en": "Arterial: Practical and Complete Multi-Agent Path Finding in Polynomial Time",
+      "title_ja": "Arterial: 多項式時間で動作する実用的かつ完全なマルチエージェント経路探索",
+      "tldr": "Arterialは、多項式時間での動作と完全性を両立させ、従来のルールベース手法よりも大幅に低コストな解を提供する新しいMAPFアルゴリズムです。",
+      "tldr_en": "Arterial is a new MAPF algorithm that achieves polynomial-time execution and completeness guarantees while producing solutions with costs significantly lower than existing rule-based methods.",
+      "url": "http://arxiv.org/abs/2612.48637v1",
+      "venue": ""
+    },
     "doi:10.1007/978-3-031-68416-6_18": {
       "added": "2026-10-13",
       "added_at": "2026-10-13T11:26:08.148914",
